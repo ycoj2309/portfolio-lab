@@ -23,3 +23,6 @@ desktop.ini
 
 # Node
 node_modules/
+
+# Confidential (Safran) — never publish
+6 Projets/SAFRAN GMAO/

@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#020509">
-<meta name="description" content="Portfolio de Jahdiel Kinvi — Data Analyst & Coordinateur de Projets IA. Projets NBA Scraping, Olist, PayFit GEO/SEO, Mirakl Hackathon, Todomaking AI Agent.">
+<meta name="description" content="Portfolio de Jahdiel Kinvi — Data Analyst & Coordinateur de Projets IA (MSc AI Applied to Business, Eugenia School). Vainqueur du hackathon SEO for PayFit 2026. 7 projets : H Sentinel (agents computer-use, H Company), NBA Analytics, Olist BI, PayFit GEO/SEO, Mirakl agentique, agent IA Todomaking, GMAO Safran.">
 <meta name="author" content="Jahdiel Kinvi">
 <meta name="robots" content="index, follow">
 <!-- Open Graph / LinkedIn / Twitter -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ycoj2309.github.io/portfolio-lab/kinvi_kcss_portfolio.html">
 <meta property="og:title" content="Jahdiel Kinvi — Cognitive Space Station Portfolio">
-<meta property="og:description" content="Data Analyst & Coordinateur de Projets IA. 6 projets réels : NBA Analytics, Olist BI, PayFit GEO/SEO, Mirakl Agentic, Todomaking AI Agent.">
+<meta property="og:description" content="Data Analyst & Coordinateur de Projets IA. Vainqueur du hackathon SEO for PayFit 2026. 7 projets réels : H Sentinel (agents computer-use), NBA Analytics, Olist BI, PayFit GEO/SEO, Mirakl agentique, Todomaking AI Agent, GMAO Safran.">
 <meta property="og:image" content="https://ycoj2309.github.io/portfolio-lab/jcss_logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Jahdiel Kinvi — JCSS Portfolio">
@@ -77,13 +77,31 @@ body.over-interact{cursor:pointer}
   100%{ opacity:0; }
 }
 #portal-bg{
-  position:fixed;inset:0;z-index:0;
-  background:url('portal_bg.png') no-repeat center 80%/cover;
+  position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;
+  background:url('portal_clean.jpg') no-repeat center top/100% 100%;
   transition:opacity .8s ease;
   pointer-events:none;
   animation:portal-breathe 12s ease-in-out infinite, portal-flicker 20s linear infinite;
-  transform-origin:center center;
+  transform-origin:var(--pbg-ox,50%) var(--pbg-oy,80%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 58%,rgba(0,0,0,.35) 84%,transparent 100%),linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,#000 0,#000 58%,rgba(0,0,0,.35) 84%,transparent 100%),linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);
+  mask-composite:intersect;
+  will-change:transform,filter;
 }
+/* Dive into the portal (cinematic start) */
+@keyframes portal-dive{
+  0%  { transform:scale(1);   filter:brightness(1.5) saturate(1.5); }
+  55% { transform:scale(1.7); filter:brightness(2.1) saturate(1.7); }
+  100%{ transform:scale(3.4); filter:brightness(3.2) saturate(1.3) blur(5px); }
+}
+#portal-bg.portal-diving{animation:portal-dive 2.5s cubic-bezier(.6,0,.75,.25) forwards !important}
+/* Light bloom coming out of the portal */
+.portal-bloom{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at var(--pcx-px,50%) var(--pcy-px,40%),rgba(240,253,255,.98) 0,rgba(150,230,255,.7) calc(var(--pr,150px)*.6),rgba(40,140,220,.25) calc(var(--pr,150px)*1.6),rgba(2,8,20,0) calc(var(--pr,150px)*3.2));
+  transform-origin:var(--pcx-px,50%) var(--pcy-px,40%)}
+.portal-bloom.on{animation:portal-bloom 2.9s cubic-bezier(.5,0,.6,1) forwards}
+@keyframes portal-bloom{0%{opacity:0;transform:scale(.5)}45%{opacity:.55;transform:scale(1.2)}78%{opacity:1;transform:scale(4)}100%{opacity:0;transform:scale(6)}}
 #portal-bg.portal-charging{
   animation:portal-charge 1.3s ease-in forwards !important;
 }
@@ -95,20 +113,7 @@ body.over-interact{cursor:pointer}
   transition:opacity .5s ease;
 }
 /* Gradient overlay — portal ring stays crisp, all embedded UI text fully hidden */
-#portal-bg::after{
-  content:'';
-  position:absolute;inset:0;
-  background:linear-gradient(
-    to bottom,
-    rgba(1,3,6,0.12) 0%,
-    transparent      10%,
-    transparent      46%,   /* portal opening fully visible */
-    rgba(1,3,6,0.45) 51%,
-    rgba(1,3,6,0.90) 56%,
-    rgba(1,3,6,1.00) 59%,   /* fully opaque — hides all embedded text */
-    rgba(1,3,6,1.00) 100%
-  );
-}
+
 
 #stage{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1}
 
@@ -144,12 +149,19 @@ body.over-interact{cursor:pointer}
 @keyframes blink{0%,100%{opacity:.4}50%{opacity:1}}
 
 /* Center prompt */
-.prompt{position:fixed;left:50%;top:56%;transform:translate(-50%,-50%);z-index:8;text-align:center;font-family:var(--mono);pointer-events:none;transition:opacity .6s ease,transform .8s ease}
-.prompt.gone{opacity:0;transform:translate(-50%,-50%) scale(.92);pointer-events:none}
+.prompt{position:fixed;left:50%;top:var(--prompt-top,58%);transform:translate(-50%,0);z-index:8;text-align:center;font-family:var(--mono);pointer-events:none;transition:opacity .6s ease,transform .8s ease,filter .6s ease;width:min(92vw,760px)}
+.prompt.gone{opacity:0;transform:translate(-50%,14px) scale(.94);pointer-events:none;filter:blur(3px)}
+.prompt>*{opacity:0;animation:prompt-in .9s cubic-bezier(.2,.8,.2,1) forwards}
+.prompt>.badge{animation-delay:1.25s}
+.prompt>.title{animation-delay:1.4s}
+.prompt>.sub{animation-delay:1.6s}
+.prompt>.cta{animation-delay:1.8s}
+.prompt>.pulse-hint{animation:prompt-in .9s cubic-bezier(.2,.8,.2,1) 2.05s forwards,pulse-hint 3s ease-in-out 3s infinite}
+@keyframes prompt-in{from{opacity:0;transform:translateY(16px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
 
 /* ── Skill detail popup (mid-screen on crystal click) ── */
-#skill-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.92);z-index:50;background:rgba(2,8,20,.97);border:1px solid rgba(74,200,255,.45);backdrop-filter:blur(18px);padding:36px 44px 28px;width:min(340px,88vw);text-align:center;font-family:var(--mono);pointer-events:auto;opacity:0;transition:opacity .28s ease,transform .28s ease;display:none}
-#skill-popup.show{display:block;opacity:1;transform:translate(-50%,-50%) scale(1)}
+#skill-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.92);z-index:50;background:rgba(2,8,20,.97);border:1px solid rgba(74,200,255,.45);backdrop-filter:blur(18px);padding:36px 44px 28px;width:min(340px,88vw);text-align:center;font-family:var(--mono);pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .28s ease,transform .28s ease,visibility 0s linear .28s}
+#skill-popup.show{visibility:visible;opacity:1;transform:translate(-50%,-50%) scale(1);transition:opacity .3s ease,transform .45s cubic-bezier(.2,.9,.3,1.25),visibility 0s}
 #skill-popup .sp-logo{width:88px;height:88px;margin:0 auto 18px;border-radius:50%;object-fit:contain;display:block;border:2px solid var(--sp-color,rgba(74,200,255,.6));box-shadow:0 0 22px var(--sp-glow,rgba(74,200,255,.3))}
 #skill-popup .sp-logo.hidden{display:none}
 #skill-popup .sp-name{font-size:13px;letter-spacing:.32em;color:rgba(220,235,250,.96);margin-bottom:6px;text-transform:uppercase}
@@ -159,16 +171,20 @@ body.over-interact{cursor:pointer}
 #skill-popup .sp-close:hover{color:#4ae3ff;border-color:#4ae3ff;background:rgba(74,200,255,.06)}
 
 /* KCSS emblem (portal idle) */
-.kcss-emblem{width:min(350px,36vh);height:min(350px,36vh);position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);z-index:8;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 28px rgba(2,6,14,0.78),0 0 60px rgba(74,200,255,.55),0 0 120px rgba(74,200,255,.28),inset 0 0 0 3px rgba(74,200,255,.55);opacity:0;pointer-events:none;animation:emblem-in 1.4s ease forwards .3s,emblem-pulse 4s ease-in-out infinite 2s}
+.kcss-emblem{width:calc(var(--pr,150px)*2);height:calc(var(--pr,150px)*2);position:fixed;left:var(--pcx-px,50%);top:var(--pcy-px,42%);transform:translate(-50%,-50%);z-index:8;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 40px rgba(74,200,255,.45),0 0 110px rgba(74,200,255,.22),inset 0 0 0 2px rgba(74,200,255,.5);opacity:0;pointer-events:none;animation:emblem-in 1.6s cubic-bezier(.2,.8,.2,1) forwards .35s,emblem-pulse 4s ease-in-out infinite 2.2s}
+.kcss-emblem::before,.kcss-emblem::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+.kcss-emblem::before{inset:-12px;border:1px dashed rgba(120,220,255,.45);animation:emblem-orbit 38s linear infinite}
+.kcss-emblem::after{inset:-22px;border:1px solid transparent;border-top-color:rgba(160,235,255,.85);border-right-color:rgba(74,200,255,.25);filter:drop-shadow(0 0 6px rgba(74,200,255,.9));animation:emblem-orbit 6s linear infinite reverse}
+@keyframes emblem-orbit{to{transform:rotate(360deg)}}
 .emblem-frag{position:fixed;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 36px rgba(74,200,255,.45);pointer-events:none;z-index:8}
 .emblem-frag-l{clip-path:polygon(0 0,50% 0,50% 100%,0 100%)}
 .emblem-frag-r{clip-path:polygon(50% 0,100% 0,100% 100%,50% 100%)}
-@keyframes emblem-split-l{0%{transform:translateX(0);opacity:1;filter:brightness(1)}20%{filter:brightness(2.8)}100%{transform:translateX(-145px) scale(.7);opacity:0}}
-@keyframes emblem-split-r{0%{transform:translateX(0);opacity:1;filter:brightness(1)}20%{filter:brightness(2.8)}100%{transform:translateX(145px) scale(.7);opacity:0}}
-.emblem-frag.fly-l{animation:emblem-split-l .85s cubic-bezier(.4,0,.8,.6) forwards}
-.emblem-frag.fly-r{animation:emblem-split-r .85s cubic-bezier(.4,0,.8,.6) forwards}
-@keyframes emblem-in{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:.95;transform:translate(-50%,-50%) scale(1)}}
-@keyframes emblem-pulse{0%,100%{box-shadow:0 0 0 28px rgba(2,6,14,0.78),0 0 32px rgba(74,200,255,.32),0 0 64px rgba(74,200,255,.18),inset 0 0 0 2px rgba(74,200,255,.4)}50%{box-shadow:0 0 0 28px rgba(2,6,14,0.78),0 0 42px rgba(74,200,255,.55),0 0 90px rgba(74,200,255,.28),inset 0 0 0 2px rgba(74,200,255,.7)}}
+@keyframes emblem-split-l{0%{transform:translateX(0);opacity:1;filter:brightness(1)}22%{transform:translateX(-4%);filter:brightness(2.4)}100%{transform:translateX(-70%) rotate(-10deg);opacity:0;filter:brightness(1.3) blur(2px)}}
+@keyframes emblem-split-r{0%{transform:translateX(0);opacity:1;filter:brightness(1)}22%{transform:translateX(4%);filter:brightness(2.4)}100%{transform:translateX(70%) rotate(10deg);opacity:0;filter:brightness(1.3) blur(2px)}}
+.emblem-frag.fly-l{animation:emblem-split-l 1.15s cubic-bezier(.65,0,.35,1) forwards}
+.emblem-frag.fly-r{animation:emblem-split-r 1.15s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes emblem-in{0%{opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-25deg);filter:blur(8px) brightness(2)}60%{filter:blur(0) brightness(1.3)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0);filter:none}}
+@keyframes emblem-pulse{0%,100%{box-shadow:0 0 32px rgba(74,200,255,.35),0 0 80px rgba(74,200,255,.16),inset 0 0 0 2px rgba(74,200,255,.4)}50%{box-shadow:0 0 52px rgba(74,200,255,.6),0 0 130px rgba(74,200,255,.3),inset 0 0 0 2px rgba(74,200,255,.75)}}
 
 /* ── Iris portal canvas (portail 2 – camera aperture) ── */
 #iris-portal{position:fixed;inset:0;z-index:4;pointer-events:none;display:block}
@@ -411,7 +427,36 @@ body.over-interact{cursor:pointer}
 .research-data::-webkit-scrollbar-track{background:rgba(8,18,34,.5)}
 .research-data::-webkit-scrollbar-thumb{background:var(--mod-color-soft,rgba(74,200,255,.3));border-radius:3px}
 
-.r-section{display:flex;flex-direction:column;gap:6px}
+.r-section{display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(10px)}
+.research.show .r-section{animation:rsec-in .55s cubic-bezier(.2,.8,.2,1) forwards}
+.research.show .r-section:nth-child(1){animation-delay:.10s}
+.research.show .r-section:nth-child(2){animation-delay:.18s}
+.research.show .r-section:nth-child(3){animation-delay:.26s}
+.research.show .r-section:nth-child(4){animation-delay:.34s}
+.research.show .r-section:nth-child(5){animation-delay:.42s}
+.research.show .r-section:nth-child(6){animation-delay:.50s}
+.research.show .r-section:nth-child(7){animation-delay:.58s}
+.research.show .r-section:nth-child(8){animation-delay:.66s}
+.research.show .r-section:nth-child(9){animation-delay:.74s}
+@keyframes rsec-in{to{opacity:1;transform:none}}
+.r-app-cta{display:flex;align-items:center;gap:14px;padding:14px 18px;text-decoration:none;color:#fff;background:linear-gradient(90deg,var(--mod-color,var(--cyan)),rgba(2,8,18,.2) 140%);border:1px solid var(--mod-color,var(--cyan));box-shadow:0 0 26px var(--mod-glow,rgba(74,200,255,.35));position:relative;overflow:hidden;transition:transform .2s,box-shadow .25s}
+.r-app-cta:hover{transform:translateY(-2px);box-shadow:0 0 40px var(--mod-color,var(--cyan))}
+.r-app-cta::after{content:'';position:absolute;top:0;bottom:0;width:35%;left:-40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 2.6s ease-in-out .6s infinite}
+.r-app-dot{width:9px;height:9px;border-radius:50%;background:#7dffb2;box-shadow:0 0 10px #7dffb2;animation:blink 1.2s ease-in-out infinite;flex-shrink:0}
+.r-app-txt{display:flex;flex-direction:column;gap:3px;flex:1}
+.r-app-txt strong{font-size:12px;letter-spacing:.24em;font-weight:700;color:#1a0410}
+.r-app-txt small{font-size:9px;letter-spacing:.14em;color:rgba(26,4,16,.75)}
+.r-app-arrow{font-size:20px;color:#1a0410}
+.proj-card-app{position:absolute;bottom:6px;right:6px;font-size:7.5px;letter-spacing:.18em;padding:3px 7px;background:#ff5c8a;color:#1a0410;font-weight:700;text-decoration:none}
+.proj-card-app:hover{background:#fff}
+.r-highlight{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--mod-color,var(--cyan));background:linear-gradient(90deg,var(--mod-glow,rgba(74,200,255,.14)),transparent);font-size:10.5px;letter-spacing:.16em;color:var(--ink);position:relative;overflow:hidden;line-height:1.5}
+.r-highlight::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);animation:shine 3.2s ease-in-out 1s infinite}
+@keyframes shine{0%{left:-40%}60%,100%{left:120%}}
+.r-highlight .rh-ico{font-size:16px;color:var(--mod-color,var(--cyan))}
+.r-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.r-kpi{padding:10px 12px;border:1px solid var(--mod-color-soft,rgba(74,200,255,.3));background:rgba(2,8,18,.45)}
+.r-kpi .k-val{font-size:19px;font-weight:300;color:var(--mod-color,var(--cyan));letter-spacing:.04em;text-shadow:0 0 14px var(--mod-glow,rgba(74,200,255,.4))}
+.r-kpi .k-lbl{font-size:8.5px;letter-spacing:.2em;color:var(--ink-soft);margin-top:4px;line-height:1.4}
 .r-section .r-lbl{font-size:9px;letter-spacing:.32em;color:var(--mod-color,var(--cyan));font-weight:600}
 .r-section .r-lbl::before{content:'> '}
 .r-section .r-txt{font-size:12px;line-height:1.55;color:var(--ink-dim);font-family:var(--serif);font-style:italic;letter-spacing:.02em;min-height:1.4em}
@@ -533,13 +578,30 @@ body.over-interact{cursor:pointer}
 .hud-aux .btn-analytics:hover{background:rgba(74,200,255,.15);border-color:rgba(74,200,255,.8);box-shadow:0 0 12px rgba(74,200,255,.3)}
 
 /* ── Project Shelf ── */
-.proj-shelf{position:fixed;bottom:-260px;left:50%;transform:translateX(-50%);width:min(920px,96vw);background:rgba(3,8,20,.95);border:1px solid rgba(74,200,255,.2);border-bottom:none;backdrop-filter:blur(16px);z-index:15;padding:14px 18px 16px;font-family:var(--mono);transition:bottom .45s cubic-bezier(.2,.9,.3,1.1),opacity .45s;pointer-events:none;opacity:0}
+.proj-shelf{position:fixed;bottom:-120%;max-height:86vh;overflow-y:auto;left:50%;transform:translateX(-50%);width:min(920px,96vw);background:rgba(3,8,20,.95);border:1px solid rgba(74,200,255,.2);border-bottom:none;backdrop-filter:blur(16px);z-index:15;padding:14px 18px 16px;font-family:var(--mono);transition:bottom .45s cubic-bezier(.2,.9,.3,1.1),opacity .45s;pointer-events:none;opacity:0}
 .proj-shelf.show{bottom:0;pointer-events:auto;opacity:1}
 .proj-shelf-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:9px;letter-spacing:.35em;color:rgba(74,200,255,.7);padding-bottom:9px;border-bottom:1px solid rgba(74,200,255,.1)}
 .proj-shelf-close{width:22px;height:22px;background:none;border:1px solid rgba(74,200,255,.25);color:rgba(220,235,250,.6);font-size:13px;cursor:pointer;font-family:var(--mono);display:flex;align-items:center;justify-content:center;transition:all .2s}
 .proj-shelf-close:hover{border-color:rgba(74,200,255,.8);color:#dff2ff}
-.proj-shelf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.proj-card{cursor:pointer;border:1px solid rgba(255,255,255,.07);overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s;background:rgba(6,14,28,.9)}
+.proj-shelf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.proj-shelf.show .proj-card{animation:card-in .5s cubic-bezier(.2,.8,.2,1) both}
+.proj-shelf.show .proj-card:nth-child(2){animation-delay:.05s}.proj-shelf.show .proj-card:nth-child(3){animation-delay:.1s}
+.proj-shelf.show .proj-card:nth-child(4){animation-delay:.15s}.proj-shelf.show .proj-card:nth-child(5){animation-delay:.2s}
+.proj-shelf.show .proj-card:nth-child(6){animation-delay:.25s}
+@keyframes card-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.proj-card-badge{position:absolute;top:6px;left:6px;font-size:7.5px;letter-spacing:.2em;padding:3px 6px;background:rgba(255,179,71,.92);color:#1a0e00;font-weight:700}
+.proj-card-visited{position:absolute;top:6px;right:6px;font-size:8px;letter-spacing:.18em;padding:2px 6px;border:1px solid var(--card-color);color:var(--card-color);background:rgba(2,8,18,.75)}
+.proj-card-desc{font-size:8.5px;line-height:1.5;letter-spacing:.04em;color:var(--ink-soft);margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shelf-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.shelf-who{font-size:10px;letter-spacing:.12em;color:var(--ink-dim);line-height:1.6}
+.shelf-who strong{color:var(--ink);font-weight:600}
+.shelf-who .win{color:#ffb347}
+.shelf-links{display:flex;flex-wrap:wrap;gap:6px}
+.shelf-link{font-family:var(--mono);font-size:9px;letter-spacing:.2em;padding:6px 10px;border:1px solid rgba(74,200,255,.35);color:var(--ink);text-decoration:none;background:rgba(74,200,255,.06);transition:all .2s}
+.shelf-link:hover{background:var(--cyan);color:#021018;box-shadow:0 0 14px rgba(74,200,255,.5)}
+.shelf-link.primary{border-color:rgba(255,179,71,.6);background:rgba(255,179,71,.1)}
+.shelf-link.primary:hover{background:#ffb347;box-shadow:0 0 14px rgba(255,179,71,.5)}
+.proj-card{position:relative;cursor:pointer;border:1px solid rgba(255,255,255,.07);overflow:hidden;transition:border-color .2s,box-shadow .2s,transform .2s;background:rgba(6,14,28,.9)}
 .proj-card:hover{border-color:var(--card-color,rgba(74,200,255,.5));box-shadow:0 0 18px var(--card-glow,rgba(74,200,255,.2));transform:translateY(-2px)}
 .proj-card-thumb{width:100%;aspect-ratio:16/9;background:#020810;overflow:hidden;position:relative}
 .proj-card-thumb img{width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .25s}
@@ -548,7 +610,7 @@ body.over-interact{cursor:pointer}
 .proj-card-info{padding:8px 10px;border-top:2px solid var(--card-color,rgba(74,200,255,.4))}
 .proj-card-title{font-size:9px;letter-spacing:.2em;color:rgba(220,235,250,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .proj-card-domain{font-size:7.5px;letter-spacing:.18em;color:var(--card-color,rgba(74,200,255,.7));margin-top:3px}
-@media(max-width:700px){.proj-shelf-grid{grid-template-columns:repeat(2,1fr)}.proj-shelf{bottom:-400px}}
+@media(max-width:700px){.proj-shelf-grid{grid-template-columns:repeat(2,1fr)}}
 
 /* ── Analytics Panel ── */
 .analytics-panel{position:fixed;right:-290px;top:80px;width:260px;background:rgba(3,8,20,.95);border:1px solid rgba(74,200,255,.2);border-right:none;backdrop-filter:blur(16px);z-index:15;padding:16px 18px 14px;font-family:var(--mono);transition:right .4s cubic-bezier(.2,.9,.3,1.1),opacity .4s;pointer-events:none;opacity:0}
@@ -587,7 +649,8 @@ body.over-interact{cursor:pointer}
 /* ── RESEARCH GALLERY (multi-image carousel inside research modal) ── */
 .research-gallery{display:flex;flex-direction:column;gap:8px;width:100%;height:100%;padding:14px}
 .gal-main-wrap{position:relative;flex:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(2,8,18,.6),rgba(2,8,18,.85));border:1px solid var(--mod-color-soft,rgba(74,200,255,.3));overflow:hidden;min-height:0}
-.gal-main{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;transition:opacity .3s}
+.gal-main{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;transition:opacity .28s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.gal-main.swapping{opacity:0;transform:scale(.985)}
 .gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:60px;background:rgba(2,8,18,.7);border:1px solid var(--mod-color-soft,rgba(74,200,255,.5));color:var(--mod-color,var(--cyan));font-size:24px;font-family:var(--mono);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-weight:bold}
 .gal-nav:hover{background:var(--mod-color,var(--cyan));color:#021018;box-shadow:0 0 18px var(--mod-glow,rgba(74,200,255,.4))}
 .gal-prev{left:8px}.gal-next{right:8px}
@@ -722,6 +785,49 @@ body.over-interact{cursor:pointer}
 .plv-lbl{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:6.5px;letter-spacing:.2em;color:rgba(74,200,255,.36);text-transform:uppercase;white-space:nowrap;pointer-events:none;background:rgba(1,4,12,.5);padding:1px 6px;border-radius:2px}
 @media(max-width:520px){.proj-live-wrap{margin-top:5px;border-radius:3px}.plv-lbl{font-size:5.5px;letter-spacing:.14em}}
 
+/* ── Autopilot (computer-use style agent cursor) ── */
+.pill-auto{border-color:rgba(255,92,138,.55)}
+.pill-auto[aria-pressed="true"]{background:rgba(255,92,138,.18);border-color:#ff5c8a;color:#fff}
+#ap-cursor{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;opacity:0;transition:opacity .35s ease;will-change:transform}
+#ap-cursor.on{opacity:1}
+#ap-cursor svg{display:block;width:24px;height:24px;fill:#eafaff;stroke:#ff5c8a;stroke-width:1.3;filter:drop-shadow(0 0 6px rgba(255,92,138,.85));transition:transform .15s ease;transform-origin:3px 2px}
+#ap-cursor.clicking svg{transform:scale(.78)}
+#ap-cursor::before{content:'';position:absolute;left:-13px;top:-13px;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,92,138,.75);animation:ap-halo 1.6s ease-in-out infinite}
+@keyframes ap-halo{0%,100%{transform:scale(.8);opacity:.9}50%{transform:scale(1.15);opacity:.35}}
+.ap-bubble{position:absolute;left:26px;top:22px;white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#1a0410;background:#ff8fb0;padding:6px 10px;box-shadow:0 0 18px rgba(255,92,138,.45);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s}
+.ap-bubble.show{opacity:1;transform:none}
+#ap-cursor.flip .ap-bubble{left:auto;right:14px}
+.ap-ripple{position:fixed;width:10px;height:10px;border:2px solid #ff5c8a;border-radius:50%;transform:translate(-50%,-50%);z-index:999;pointer-events:none;animation:ap-rip .7s ease-out forwards}
+@keyframes ap-rip{to{width:76px;height:76px;opacity:0;border-width:1px}}
+.ap-focus{outline:2px solid #ff5c8a !important;outline-offset:3px;transition:outline-color .2s}
+@media (max-width: 720px){
+  .pill [data-i18n="quick_label"], .pill [data-i18n="autopilot_label"], .pill [data-i18n="sound_label"]{display:none}
+  .hud-emblem{left:12px;top:8px;width:34px;height:34px}
+  .hud-top .logo-mark{display:none}
+  .hud-top .branding{padding-left:38px}
+}
+@media (max-width: 480px){
+  .hud-top .branding-id{display:none}
+  .hud-aux{top:58px}
+}
+
+/* ── Lock-on reticle (computer-vision style) ── */
+.holo-reticle{position:fixed;z-index:20;pointer-events:none;opacity:0;transition:opacity .2s ease;--rc:#4ae3ff}
+.holo-reticle.on{opacity:1}
+.holo-reticle .rt-c{position:absolute;width:22px;height:22px;border-color:var(--rc);border-style:solid;border-width:0;filter:drop-shadow(0 0 6px var(--rc));transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}
+.holo-reticle .tl{left:0;top:0;border-top-width:2px;border-left-width:2px;transform:translate(-26px,-26px)}
+.holo-reticle .tr{right:0;top:0;border-top-width:2px;border-right-width:2px;transform:translate(26px,-26px)}
+.holo-reticle .bl{left:0;bottom:0;border-bottom-width:2px;border-left-width:2px;transform:translate(-26px,26px)}
+.holo-reticle .br{right:0;bottom:0;border-bottom-width:2px;border-right-width:2px;transform:translate(26px,26px)}
+.holo-reticle.on .rt-c{transform:none}
+.holo-reticle .rt-scan{position:absolute;left:4px;right:4px;height:1px;top:0;background:linear-gradient(90deg,transparent,var(--rc),transparent);opacity:0}
+.holo-reticle.on .rt-scan{animation:rt-scan 1.6s ease-in-out .25s infinite}
+@keyframes rt-scan{0%{top:4%;opacity:0}15%{opacity:.9}85%{opacity:.9}100%{top:96%;opacity:0}}
+.holo-reticle .rt-tag{position:absolute;left:0;top:calc(100% + 10px);display:flex;flex-direction:column;gap:3px;font-family:var(--mono);white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .3s .2s,transform .3s .2s}
+.holo-reticle.on .rt-tag{opacity:1;transform:none}
+.holo-reticle .rt-lbl{font-size:10px;letter-spacing:.22em;color:#021018;background:var(--rc);padding:4px 8px;font-weight:700}
+.holo-reticle .rt-sub{font-size:8.5px;letter-spacing:.3em;color:var(--rc)}
+
 /* ── Loading screen ── */
 #loading-screen{position:fixed;inset:0;z-index:999;background:#010306;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .9s ease}
 #loading-screen.hidden{opacity:0;pointer-events:none}
@@ -779,6 +885,18 @@ body.over-interact{cursor:pointer}
     </div>
   </div>
   <div class="toggles">
+    <button id="quick-toggle" class="pill pill-quick" aria-label="Quick view: all projects, CV and contacts">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      </span>
+      <span data-i18n="quick_label">QUICK VIEW</span>
+    </button>
+    <button id="autopilot-toggle" class="pill pill-auto" aria-pressed="false" aria-label="Autopilot: an AI agent browses the portfolio for you">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" stroke-linejoin="round"/></svg>
+      </span>
+      <span data-i18n="autopilot_label">AUTOPILOT</span>
+    </button>
     <button id="lang-toggle" class="pill" aria-pressed="false" aria-label="Toggle language">
       <span class="icon" aria-hidden="true">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
@@ -799,6 +917,7 @@ body.over-interact{cursor:pointer}
 <canvas id="iris-portal" aria-hidden="true"></canvas>
 
 <!-- Center prompt (initial) -->
+<div class="portal-bloom" id="portal-bloom" aria-hidden="true"></div>
 <div class="kcss-emblem" id="kcss-emblem-portal"></div>
 <div class="prompt" id="prompt">
   <div class="badge"><span class="dot"></span><span data-i18n="badge_status">PORTAL · STANDBY</span></div>
@@ -838,8 +957,8 @@ body.over-interact{cursor:pointer}
 <div class="hud-emblem" id="hud-emblem" title="JAHDIEL COGNITIVE SPACE STATION" role="img" aria-label="JCSS emblem"></div>
 
 <div class="hud-aux">
-  <button class="btn-projects" id="btn-projects" aria-label="Project catalog"><span>⊞ PROJETS</span></button>
-  <button class="btn-analytics" id="btn-analytics" aria-label="Session analytics"><span>◎ ANALYTICS</span></button>
+  <button class="btn-projects" id="btn-projects" aria-label="Project catalog"><span data-i18n="hud_projects">⊞ PROJECTS</span></button>
+  <button class="btn-analytics" id="btn-analytics" aria-label="Session analytics"><span data-i18n="hud_analytics">◎ ANALYTICS</span></button>
   <button class="btn-future" id="btn-future" aria-label="Open future projects chamber"><span data-i18n="hud_future">◆ FUTURE</span></button>
   <button class="btn-finale" id="btn-finale" aria-label="View mission complete"><span data-i18n="hud_finale">★ MISSION</span></button>
 </div>
@@ -847,8 +966,17 @@ body.over-interact{cursor:pointer}
 <!-- Project Shelf — miniatures catalog -->
 <div class="proj-shelf" id="proj-shelf">
   <div class="proj-shelf-head">
-    <span>◈ PROJECT CATALOG — 5 NODES</span>
+    <span data-i18n="shelf_title">◈ QUICK VIEW — 7 RESEARCH NODES</span>
     <button class="proj-shelf-close" id="proj-shelf-close" aria-label="Close project shelf">×</button>
+  </div>
+  <div class="shelf-intro">
+    <div class="shelf-who" data-i18n="shelf_who"><strong>Jahdiel Kinvi</strong> · Data Analyst &amp; AI Project Coordinator · MSc AI Applied to Business<br><span class="win">★ Winner — Hackathon SEO for PayFit (Mar. 2026)</span></div>
+    <div class="shelf-links">
+      <a class="shelf-link primary" href="https://drive.google.com/file/d/1Dz14cxhgZ7nxHi-MS4XNVsAVVZQszdat/view" target="_blank" rel="noopener" data-i18n="shelf_cv">⬇ CV</a>
+      <a class="shelf-link" href="https://www.linkedin.com/in/jahdiel-k" target="_blank" rel="noopener">LINKEDIN</a>
+      <a class="shelf-link" href="https://github.com/ycoj2309" target="_blank" rel="noopener">GITHUB</a>
+      <a class="shelf-link" href="mailto:jkinvi@eugeniaschool.com">EMAIL</a>
+    </div>
   </div>
   <div class="proj-shelf-grid" id="proj-shelf-grid"></div>
 </div>
@@ -856,18 +984,18 @@ body.over-interact{cursor:pointer}
 <!-- Analytics Panel -->
 <div class="analytics-panel" id="analytics-panel">
   <div class="analytics-head">
-    <span>◎ SESSION ANALYTICS</span>
+    <span data-i18n="an_title">◎ SESSION ANALYTICS</span>
     <button class="analytics-close" id="analytics-close" aria-label="Close analytics">×</button>
   </div>
-  <div class="analytics-row"><span>TEMPS EN STATION</span><span class="a-val" id="a-time">00:00</span></div>
+  <div class="analytics-row"><span data-i18n="an_time">TIME ON STATION</span><span class="a-val" id="a-time">00:00</span></div>
   <div class="analytics-bar-row">
-    <div class="analytics-bar-lbl">MODULES EXPLORÉS</div>
+    <div class="analytics-bar-lbl" data-i18n="an_explored">MODULES EXPLORED</div>
     <div class="analytics-bar-track"><div class="analytics-bar-fill" id="a-bar" style="width:0%"></div></div>
   </div>
-  <div class="analytics-row"><span>PROJETS VISITÉS</span><span class="a-val" id="a-modules">0 / 5</span></div>
-  <div class="analytics-row"><span>CRATE OUVERTE</span><span class="a-val" id="a-crate">0×</span></div>
-  <div class="analytics-row"><span>PROFIL SCANNÉ</span><span class="a-val" id="a-profile">—</span></div>
-  <div class="analytics-row"><span>LANGUE</span><span class="a-val" id="a-lang">EN</span></div>
+  <div class="analytics-row"><span data-i18n="an_visited">PROJECTS VISITED</span><span class="a-val" id="a-modules">0 / 7</span></div>
+  <div class="analytics-row"><span data-i18n="an_crate">CRATE OPENED</span><span class="a-val" id="a-crate">0×</span></div>
+  <div class="analytics-row"><span data-i18n="an_profile">PROFILE SCANNED</span><span class="a-val" id="a-profile">—</span></div>
+  <div class="analytics-row"><span data-i18n="an_lang">LANGUAGE</span><span class="a-val" id="a-lang">EN</span></div>
 </div>
 
 <!-- Room HUD (shows once inside) -->
@@ -879,7 +1007,7 @@ body.over-interact{cursor:pointer}
   </div>
   <div class="corner tr">
     <span data-i18n="room_core">CORE:</span><span class="v" data-i18n="room_core_v">ONLINE</span><br>
-    <span data-i18n="room_mods">MODULES:</span><span class="v">5 / 5</span><br>
+    <span data-i18n="room_mods">MODULES:</span><span class="v">7 / 7</span><br>
     <span data-i18n="room_link">LINK:</span><span class="v">STABLE</span>
   </div>
 </div>
@@ -897,7 +1025,7 @@ body.over-interact{cursor:pointer}
   <div id="sp-name" class="sp-name"></div>
   <div id="sp-cat" class="sp-cat"></div>
   <div id="sp-desc" class="sp-desc"></div>
-  <button class="sp-close" id="sp-close">◈ FERMER</button>
+  <button class="sp-close" id="sp-close" data-i18n="sp_close">◈ CLOSE</button>
 </div>
 
 <!-- Profile modal -->
@@ -944,8 +1072,12 @@ body.over-interact{cursor:pointer}
           <span class="val">Eugenia School<span class="dim" data-i18n="prof_edu_sub"> — MSc AI Applied to Business</span></span>
         </div>
         <div class="data-row">
+          <span class="lbl" data-i18n="prof_track_lbl">TRACK RECORD</span>
+          <span class="val"></span>
+        </div>
+        <div class="data-row">
           <span class="lbl" data-i18n="prof_status_lbl">STATUS</span>
-          <span class="val" data-i18n="prof_status_val">Active Cognitive Node — Kinvi Cognitive Space Station</span>
+          <span class="val" data-i18n="prof_status_val">Open to data &amp; AI opportunities — Jahdiel Cognitive Space Station</span>
         </div>
         <div class="profile-summary">
           <span class="sumlbl" data-i18n="prof_sum_lbl">PROFILE SUMMARY</span>
@@ -954,6 +1086,13 @@ body.over-interact{cursor:pointer}
       </div>
     </div>
   </div>
+</div>
+
+<!-- Lock-on reticle over the hovered hologram -->
+<div class="holo-reticle" id="holo-reticle" aria-hidden="true">
+  <span class="rt-c tl"></span><span class="rt-c tr"></span><span class="rt-c bl"></span><span class="rt-c br"></span>
+  <span class="rt-scan"></span>
+  <div class="rt-tag"><span class="rt-lbl"></span><span class="rt-sub"></span></div>
 </div>
 
 <!-- Module info tooltip -->
@@ -1027,10 +1166,10 @@ body.over-interact{cursor:pointer}
     <h2 class="finale-title" id="finale-title" data-i18n="finale_title">MISSION COMPLETE</h2>
     <div class="finale-subtitle" data-i18n="finale_subtitle">JCSS · END OF TRANSMISSION</div>
     <p class="finale-body" data-i18n="finale_body">You've reached the end of the cognitive perimeter. Thank you for orbiting the station — for inspecting each research node, for unlocking the cargo, for tracing every signal back to the source. The data you've reviewed is real, the workflows are auditable, and the curiosity that brought you here is exactly what builds the next layer of work. The station remains open. Signals stay live.</p>
-    <div class="finale-sig" data-i18n="finale_sig">JAHDIEL JAHDIEL · COGNITIVE NODE 01</div>
+    <div class="finale-sig" data-i18n="finale_sig">JAHDIEL KINVI · COGNITIVE NODE 01</div>
     <div class="finale-actions">
       <button class="finale-btn" id="finale-restart"><span aria-hidden="true">↺</span><span data-i18n="finale_btn_restart">RETURN TO PORTAL</span></button>
-      <a class="finale-btn" href="https://drive.google.com/file/d/1Dz14cxhgZ7nxHi-MS4XNVsAVVZQszdat/view" target="_blank" rel="noopener"><span aria-hidden="true">⬇</span><span data-i18n="finale_btn_cv">TÉLÉCHARGER CV</span></a>
+      <a class="finale-btn" href="https://drive.google.com/file/d/1Dz14cxhgZ7nxHi-MS4XNVsAVVZQszdat/view" target="_blank" rel="noopener"><span aria-hidden="true">⬇</span><span data-i18n="finale_btn_cv">DOWNLOAD CV</span></a>
       <a class="finale-btn alt" href="mailto:jkinvi@eugeniaschool.com"><span aria-hidden="true">✉</span><span data-i18n="finale_btn_contact">OPEN A CHANNEL</span></a>
     </div>
   </div>
@@ -1138,8 +1277,18 @@ ASSETS.galleries.mirakl = [
   '6%20Projets/HACKATHON%20MIRAKL/Photos/Image%204.webp',
 ];
 
-/* Olist: custom 2D Tableau dashboard injected in openResearch */
-ASSETS.galleries.olist = [];
+/* H Sentinel: the verification chain (the live agent replay is drawn in openResearch) */
+ASSETS.galleries.hsentinel = [
+  '6%20Projets/HSENTINEL/schema-chaine.png',
+];
+
+/* Olist: the 4 views of the published Tableau dashboard */
+ASSETS.galleries.olist = [
+  '6%20Projets/Olist%20Dashboard/Images/olist_3.jpg',
+  '6%20Projets/Olist%20Dashboard/Images/olist_1.jpg',
+  '6%20Projets/Olist%20Dashboard/Images/olist_4.jpg',
+  '6%20Projets/Olist%20Dashboard/Images/olist_2.jpg',
+];
 /* Todomaking: 8 real project images (Gantt, progression, etc.) */
 ASSETS.galleries.todomaking = [
   '6%20Projets/Todomaking/1.Progression%20comparative/Image%201.png',
@@ -1159,6 +1308,36 @@ Object.entries(ASSETS.logos || {}).forEach(([label, dataUri]) => {
   img.src = dataUri;
   LOGO_IMG[label] = img;
 });
+
+/* ── Portal geometry — background image, emblem, ring FX and prompt share one layout ──
+   portal_clean.jpg is the cockpit image cropped above its baked-in UI; the emblem centre
+   and radius below are measured on that image (in image pixels). */
+const PORTAL_IMG = { w: 1008, h: 630, cx: 505, cy: 503, r: 126 };
+function layoutPortal(){
+  const W = window.innerWidth, H = window.innerHeight;
+  if (!(W > 0 && H > 0)) return;
+  const portrait = W < H * 0.8;
+  const pr = Math.round(Math.max(62, Math.min(W * (portrait ? 0.2 : 0.115), H * 0.17)));
+  const s = pr / PORTAL_IMG.r;
+  const cx = W / 2, cy = Math.round(H * (portrait ? 0.32 : 0.355));
+  const bg = document.getElementById('portal-bg');
+  if (bg){
+    bg.style.width  = (PORTAL_IMG.w * s) + 'px';
+    bg.style.height = (PORTAL_IMG.h * s) + 'px';
+    bg.style.left   = (cx - PORTAL_IMG.cx * s) + 'px';
+    bg.style.top    = (cy - PORTAL_IMG.cy * s) + 'px';
+    bg.style.setProperty('--pbg-ox', (PORTAL_IMG.cx / PORTAL_IMG.w * 100) + '%');
+    bg.style.setProperty('--pbg-oy', (PORTAL_IMG.cy / PORTAL_IMG.h * 100) + '%');
+  }
+  const rs = document.documentElement.style;
+  rs.setProperty('--pcx-px', cx + 'px');
+  rs.setProperty('--pcy-px', cy + 'px');
+  rs.setProperty('--pr', pr + 'px');
+  rs.setProperty('--prompt-top', Math.round(cy + pr + Math.max(26, pr * 0.28)) + 'px');
+  window._portalGeom = { cx, cy, r: pr };
+}
+layoutPortal();
+window.addEventListener('resize', layoutPortal);
 
 /* ── JCSS logo override ── */
 (function(){
@@ -1243,20 +1422,36 @@ const I18N = {
     finale_tag: 'TRANSMISSION · INBOUND',
     finale_title: 'MISSION COMPLETE',
     finale_subtitle: 'JCSS · END OF TRANSMISSION',
-    finale_body: "You have explored every research node of this station — from <strong>508 NBA players</strong> to <strong>99,441 marketplace orders</strong>, through <strong>cognitive automation</strong>, <strong>LLM visibility audits</strong>, and <strong>agentic commerce</strong>. Each project is auditable end-to-end. Each result, measurable. Each workflow, designed to ship.",
+    finale_body: "You have explored every research node of this station — from <strong>508 NBA players</strong> to <strong>99,441 marketplace orders</strong>, through <strong>cognitive automation</strong>, <strong>LLM visibility audits</strong>, <strong>agentic commerce</strong> and an <strong>industrial GMAO migration at Safran</strong> — including a <strong>hackathon win at PayFit</strong> and <strong>computer-use agents that prove security flaws</strong> with H Company. Each project is auditable end-to-end. Each result, measurable. Each workflow, designed to ship.",
     finale_sig: 'SIGNED · <strong>JAHDIEL KINVI</strong> · DATA ANALYST &amp; PROJECT COORDINATOR · MSc AI APPLIED TO BUSINESS',
     finale_btn_restart: 'RETURN TO PORTAL',
     finale_btn_contact: 'OPEN A CHANNEL',
+    finale_btn_cv: 'DOWNLOAD CV',
+    quick_label: 'QUICK VIEW',
+    autopilot_label: 'AUTOPILOT',
+    hud_projects: '⊞ PROJECTS',
+    hud_analytics: '◎ ANALYTICS',
+    shelf_title: '◈ QUICK VIEW — 7 RESEARCH NODES',
+    shelf_who: '<strong>Jahdiel Kinvi</strong> · Data Analyst &amp; AI Project Coordinator · MSc AI Applied to Business<br><span class="win">★ Winner — Hackathon SEO for PayFit (March 2026)</span>',
+    shelf_cv: '⬇ DOWNLOAD CV',
+    an_title: '◎ SESSION ANALYTICS', an_time: 'TIME ON STATION', an_explored: 'MODULES EXPLORED',
+    an_visited: 'PROJECTS VISITED', an_crate: 'CRATE OPENED', an_profile: 'PROFILE SCANNED', an_lang: 'LANGUAGE', an_yes: '✓ YES',
+    sp_close: '◈ CLOSE',
+    prof_track_lbl: 'TRACK RECORD',
+    prof_track_val: 'Winner — Hackathon SEO for PayFit',
+    prof_track_sub: ' · March 2026 · computer-use agents with H Company · 7 projects shipped',
+    status_winner: '★ HACKATHON WINNER',
+    r_highlight: 'HIGHLIGHT', r_kpis: 'KEY FIGURES',
     finale_trigger: 'MISSION COMPLETE ↗',
     future_tag: 'FUTURE CHAMBER · UPCOMING NODES',
     future_title: 'PROJECTS IN ORBIT',
     future_body: 'This chamber will host upcoming professional and personal projects in development. Each future node will dock here as it reaches operational status — research, prototypes, deployments and case studies.',
-    future_slot_1: 'NODE 06 — RESERVED',
-    future_slot_2: 'NODE 07 — RESERVED',
-    future_slot_3: 'NODE 08 — RESERVED',
-    future_slot_4: 'NODE 09 — RESERVED',
-    future_slot_5: 'NODE 10 — RESERVED',
-    future_slot_6: 'NODE 11 — RESERVED',
+    future_slot_1: 'NODE 08 — RESERVED',
+    future_slot_2: 'NODE 09 — RESERVED',
+    future_slot_3: 'NODE 10 — RESERVED',
+    future_slot_4: 'NODE 11 — RESERVED',
+    future_slot_5: 'NODE 12 — RESERVED',
+    future_slot_6: 'NODE 13 — RESERVED',
     future_slot_sub: 'Incoming',
     future_foot: 'DOCKING SCHEDULE · 2026 — ONGOING',
     future_trigger: 'FUTURE CHAMBER ↗',
@@ -1273,7 +1468,7 @@ const I18N = {
     cap_arrival: ['COGNITIVE CHAMBER','SECTOR 01 — ENTERING'],
     /* room HUD */
     room_loc: 'LOCATION:', room_loc_v: 'COGNITIVE CHAMBER',
-    room_temp: 'TEMP:', room_pres: 'PRESS:',
+    room_temp: 'TEMP:', room_pres: 'PRESSURE:',
     room_core: 'CORE:', room_core_v: 'ONLINE',
     room_mods: 'MODULES:', room_link: 'LINK:',
     cabin_hint: '▸ TAP THE IDENTIFICATION UNIT TO BEGIN SCAN',
@@ -1285,13 +1480,20 @@ const I18N = {
     prof_role_lbl: 'ROLE', prof_role_val: 'Data Analyst & Project Coordinator',
     prof_org_lbl: 'ORGANIZATION', prof_org_sub: ' — Commercial Network Development',
     prof_edu_lbl: 'EDUCATION', prof_edu_sub: ' — MSc AI Applied to Business',
-    prof_status_lbl: 'STATUS', prof_status_val: 'Active Cognitive Node — Kinvi Cognitive Space Station',
+    prof_status_lbl: 'STATUS', prof_status_val: 'Open to data & AI opportunities — Jahdiel Cognitive Space Station',
     prof_sum_lbl: 'PROFILE SUMMARY',
-    prof_sum_val: "Specialized in data-driven decision systems and AI applied to business operations. Currently contributing to PMU's commercial network optimization and analytics. Focused on building hybrid Data + Business intelligence frameworks for scalable impact.",
+    prof_sum_val: "From industrial maintenance to data & AI: I build decision systems that business teams actually use. At PMU I analyse and optimise the commercial network; before that I prepared a GMAO migration at Safran. MSc AI Applied to Business at Eugenia School and winner of the PayFit SEO hackathon (2026) — I ship auditable data pipelines, dashboards and AI agents — including computer-use agents built with H Company — with measurable impact.",
     /* room voice */
-    voice_arrival: 'Cognitive chamber. Welcome aboard.',
-    voice_profile: 'Holographic scan active. Identity confirmed.',
-    voice_skill: 'Skill matrix online. Four orbital systems engaged.',
+    voice_arrival: 'Welcome aboard. To begin, select the identification unit in front of you.',
+    voice_profile: 'Identity confirmed. Jahdiel Kinvi, data analyst and A.I. project coordinator.',
+    voice_skill: 'Skills unlocked. Select a crystal to see what it covers.',
+    voice_cap_open: 'Airlock opening.',
+    voice_cap_grant: 'Access granted.',
+    voice_core: 'Station online. Seven project doors surround you. The crate on the left holds the skills; the panels on the right are the contacts.',
+    voice_finale: 'Mission complete. Thank you for your visit. The C.V. and the contacts are one click away.',
+    voice_future: 'Future chamber. The next projects will dock here.',
+    voice_autopilot: 'Autopilot engaged. Like the agents of H Sentinel, I will browse this portfolio for you. Click anywhere to take back control.',
+    voice_autopilot_end: 'Tour complete. Next step: download the C.V.',
     /* Skill Matrix */
     skill_launcher: '◈ SKILL MATRIX',
     skill_tag: 'SKILL MATRIX · COGNITIVE TOPOLOGY',
@@ -1303,33 +1505,6 @@ const I18N = {
     ring_4: 'COGNITIVE ABILITIES',
     /* Research modal misc */
     research_github: 'GITHUB ACCESS',
-    /* HUD aux buttons */
-    hud_future: '◆ FUTURE',
-    hud_finale: '★ MISSION',
-    nav_history: 'BACK',
-    /* Floor triggers */
-    future_trigger: 'FUTURE CHAMBER ↗',
-    finale_trigger: 'MISSION COMPLETE ↗',
-    /* Future chamber modal */
-    future_tag: 'FUTURE CHAMBER · UPCOMING NODES',
-    future_title: 'PROJECTS IN ORBIT',
-    future_body: 'This chamber will host upcoming professional and personal projects in development. Each future node will dock here as it reaches operational status — research, prototypes, deployments and case studies.',
-    future_slot_1: 'NODE 06 — RESERVED',
-    future_slot_2: 'NODE 07 — RESERVED',
-    future_slot_3: 'NODE 08 — RESERVED',
-    future_slot_4: 'NODE 09 — RESERVED',
-    future_slot_5: 'NODE 10 — RESERVED',
-    future_slot_6: 'NODE 11 — RESERVED',
-    future_slot_sub: 'Incoming',
-    future_foot: 'DOCKING SCHEDULE · 2026 — ONGOING',
-    /* Finale (mission complete) */
-    finale_tag: 'TRANSMISSION · INBOUND',
-    finale_title: 'MISSION COMPLETE',
-    finale_subtitle: 'JCSS · END OF TRANSMISSION',
-    finale_body: 'You\'ve reached the end of the cognitive perimeter. Thank you for orbiting the station — for inspecting each research node, for unlocking the cargo, for tracing every signal back to the source. The data you\'ve reviewed is real, the workflows are auditable, and the curiosity that brought you here is exactly what builds the next layer of work. The station remains open. Signals stay live.',
-    finale_sig: 'JAHDIEL JAHDIEL · COGNITIVE NODE 01',
-    finale_btn_restart: 'RETURN TO PORTAL',
-    finale_btn_contact: 'OPEN A CHANNEL',
   },
   fr: {
     brand_id: 'JAHDIEL · NŒUD COGNITIF 01',
@@ -1360,20 +1535,36 @@ const I18N = {
     finale_tag: 'TRANSMISSION · ENTRANTE',
     finale_title: 'MISSION ACCOMPLIE',
     finale_subtitle: 'JCSS · FIN DE TRANSMISSION',
-    finale_body: "Vous avez exploré tous les nœuds de recherche de cette station — de <strong>508 joueurs NBA</strong> à <strong>99 441 commandes marketplace</strong>, en passant par <strong>l'automatisation cognitive</strong>, <strong>l'audit de visibilité LLM</strong> et <strong>le commerce agentique</strong>. Chaque projet est auditable de bout en bout. Chaque résultat, mesurable. Chaque workflow, conçu pour être livré.",
+    finale_body: "Vous avez exploré tous les nœuds de recherche de cette station — de <strong>508 joueurs NBA</strong> à <strong>99 441 commandes marketplace</strong>, en passant par <strong>l'automatisation cognitive</strong>, <strong>l'audit de visibilité LLM</strong>, <strong>le commerce agentique</strong> et une <strong>migration GMAO industrielle chez Safran</strong> — dont une <strong>victoire au hackathon PayFit</strong> et des <strong>agents computer-use qui prouvent des failles</strong> avec H Company. Chaque projet est auditable de bout en bout. Chaque résultat, mesurable. Chaque workflow, conçu pour être livré.",
     finale_sig: 'SIGNÉ · <strong>JAHDIEL KINVI</strong> · DATA ANALYST &amp; CHEF DE PROJET · MSc IA APPLIQUÉE AU BUSINESS',
     finale_btn_restart: 'RETOUR AU PORTAIL',
     finale_btn_contact: 'OUVRIR UN CANAL',
+    finale_btn_cv: 'TÉLÉCHARGER LE CV',
+    quick_label: 'ACCÈS RAPIDE',
+    autopilot_label: 'PILOTE AUTO',
+    hud_projects: '⊞ PROJETS',
+    hud_analytics: '◎ ANALYTICS',
+    shelf_title: '◈ ACCÈS RAPIDE — 7 NŒUDS DE RECHERCHE',
+    shelf_who: '<strong>Jahdiel Kinvi</strong> · Data Analyst &amp; Coordinateur de projets IA · MSc IA appliquée au business<br><span class="win">★ Vainqueur — Hackathon SEO for PayFit (mars 2026)</span>',
+    shelf_cv: '⬇ TÉLÉCHARGER LE CV',
+    an_title: '◎ ANALYTICS DE SESSION', an_time: 'TEMPS EN STATION', an_explored: 'MODULES EXPLORÉS',
+    an_visited: 'PROJETS VISITÉS', an_crate: 'CAISSE OUVERTE', an_profile: 'PROFIL SCANNÉ', an_lang: 'LANGUE', an_yes: '✓ OUI',
+    sp_close: '◈ FERMER',
+    prof_track_lbl: 'FAITS MARQUANTS',
+    prof_track_val: 'Vainqueur — Hackathon SEO for PayFit',
+    prof_track_sub: ' · mars 2026 · agents computer-use avec H Company · 7 projets livrés',
+    status_winner: '★ VAINQUEUR DU HACKATHON',
+    r_highlight: 'POINT FORT', r_kpis: 'CHIFFRES CLÉS',
     finale_trigger: 'MISSION ACCOMPLIE ↗',
     future_tag: 'CHAMBRE FUTURE · NŒUDS À VENIR',
     future_title: 'PROJETS EN ORBITE',
     future_body: 'Cette chambre accueillera les futurs projets professionnels et personnels en développement. Chaque nœud futur viendra s\'amarrer ici dès qu\'il atteint un statut opérationnel — recherche, prototypes, déploiements et études de cas.',
-    future_slot_1: 'NŒUD 06 — RÉSERVÉ',
-    future_slot_2: 'NŒUD 07 — RÉSERVÉ',
-    future_slot_3: 'NŒUD 08 — RÉSERVÉ',
-    future_slot_4: 'NŒUD 09 — RÉSERVÉ',
-    future_slot_5: 'NŒUD 10 — RÉSERVÉ',
-    future_slot_6: 'NŒUD 11 — RÉSERVÉ',
+    future_slot_1: 'NŒUD 08 — RÉSERVÉ',
+    future_slot_2: 'NŒUD 09 — RÉSERVÉ',
+    future_slot_3: 'NŒUD 10 — RÉSERVÉ',
+    future_slot_4: 'NŒUD 11 — RÉSERVÉ',
+    future_slot_5: 'NŒUD 12 — RÉSERVÉ',
+    future_slot_6: 'NŒUD 13 — RÉSERVÉ',
     future_slot_sub: 'En approche',
     future_foot: 'CALENDRIER D\'AMARRAGE · 2026 — EN COURS',
     future_trigger: 'CHAMBRE FUTURE ↗',
@@ -1389,7 +1580,7 @@ const I18N = {
     cap_corr: ['COULOIR PRESSURISÉ','APPROCHE INSIDE — VEUILLEZ PATIENTER'],
     cap_arrival: ['SALLE COGNITIVE','SECTEUR 01 — ENTRÉE'],
     room_loc: 'LIEU :', room_loc_v: 'SALLE COGNITIVE',
-    room_temp: 'TEMP :', room_pres: 'PRESS :',
+    room_temp: 'TEMP :', room_pres: 'PRESSION :',
     room_core: 'NOYAU :', room_core_v: 'EN LIGNE',
     room_mods: 'MODULES :', room_link: 'LIEN :',
     cabin_hint: "▸ TAPEZ L'UNITÉ D'IDENTIFICATION POUR LANCER LE SCAN",
@@ -1399,13 +1590,20 @@ const I18N = {
     prof_id_lbl: 'IDENTITÉ', prof_id_sub: ' — Nœud 01',
     prof_role_lbl: 'RÔLE', prof_role_val: 'Data Analyst & Coordinateur de Projets',
     prof_org_lbl: 'ORGANISATION', prof_org_sub: ' — Développement Réseau Commercial',
-    prof_edu_lbl: 'FORMATION', prof_edu_sub: ' — MSc AI Applied to Business',
-    prof_status_lbl: 'STATUT', prof_status_val: 'Nœud Cognitif Actif — Kinvi Cognitive Space Station',
+    prof_edu_lbl: 'FORMATION', prof_edu_sub: ' — MSc IA appliquée au business',
+    prof_status_lbl: 'STATUT', prof_status_val: 'Ouvert aux opportunités data & IA — Jahdiel Cognitive Space Station',
     prof_sum_lbl: 'RÉSUMÉ DU PROFIL',
-    prof_sum_val: "Spécialisé dans les systèmes de décision data-driven et l'IA appliquée aux opérations business. Contribue actuellement à l'optimisation et à l'analytique du réseau commercial de PMU. Focalisé sur la construction de frameworks hybrides Data + Business intelligence à fort impact mesurable.",
-    voice_arrival: 'Salle cognitive. Bienvenue à bord.',
-    voice_profile: 'Scan holographique actif. Identité confirmée.',
-    voice_skill: 'Matrice de compétences en ligne. Quatre systèmes orbitaux engagés.',
+    prof_sum_val: "De la maintenance industrielle à la data et l'IA : je construis des systèmes de décision que les équipes métier utilisent vraiment. Chez PMU, j'analyse et j'optimise le réseau commercial ; avant cela, j'ai préparé une migration GMAO chez Safran. MSc IA appliquée au business à Eugenia School et vainqueur du hackathon SEO for PayFit (2026) — je livre des pipelines data, des dashboards et des agents IA auditables — dont des agents computer-use construits avec H Company — à impact mesurable.",
+    voice_arrival: "Bienvenue à bord. Pour commencer, sélectionnez l'unité d'identification devant vous.",
+    voice_profile: 'Identité confirmée. Jahdiel Kinvi, data analyste et coordinateur de projets I.A.',
+    voice_skill: 'Compétences déverrouillées. Sélectionnez un cristal pour voir ce qu\'il couvre.',
+    voice_cap_open: 'Ouverture du sas.',
+    voice_cap_grant: 'Accès autorisé.',
+    voice_core: 'Station en ligne. Sept portes de projets vous entourent. La caisse, à gauche, contient les compétences ; les panneaux, à droite, sont les contacts.',
+    voice_finale: 'Mission accomplie. Merci pour votre visite. Le C.V. et les contacts sont à un clic.',
+    voice_future: 'Chambre future. Les prochains projets viendront s\'amarrer ici.',
+    voice_autopilot: "Pilote automatique activé. Comme les agents de H Sentinel, je parcours ce portfolio pour vous. Cliquez n'importe où pour reprendre la main.",
+    voice_autopilot_end: 'Visite terminée. Prochaine étape : télécharger le C.V.',
     skill_launcher: '◈ MATRICE DE COMPÉTENCES',
     skill_tag: 'MATRICE DE COMPÉTENCES · TOPOLOGIE COGNITIVE',
     skill_title: 'SYSTÈME ORBITAL À 4 ANNEAUX',
@@ -1415,37 +1613,13 @@ const I18N = {
     ring_3: 'WEB · PRODUIT',
     ring_4: 'CAPACITÉS COGNITIVES',
     research_github: 'ACCÈS GITHUB',
-    /* HUD aux buttons */
-    hud_future: '◆ FUTUR',
-    hud_finale: '★ MISSION',
-    nav_history: 'RETOUR',
-    /* Floor triggers */
-    future_trigger: 'CHAMBRE FUTURE ↗',
-    finale_trigger: 'MISSION ACCOMPLIE ↗',
-    /* Future chamber modal */
-    future_tag: 'CHAMBRE FUTURE · NŒUDS À VENIR',
-    future_title: 'PROJETS EN ORBITE',
-    future_body: 'Cette chambre accueillera les prochains projets professionnels et personnels en développement. Chaque nouveau nœud viendra s\'amarrer ici dès qu\'il atteindra le statut opérationnel — recherche, prototypes, déploiements et études de cas.',
-    future_slot_1: 'NŒUD 06 — RÉSERVÉ',
-    future_slot_2: 'NŒUD 07 — RÉSERVÉ',
-    future_slot_3: 'NŒUD 08 — RÉSERVÉ',
-    future_slot_4: 'NŒUD 09 — RÉSERVÉ',
-    future_slot_5: 'NŒUD 10 — RÉSERVÉ',
-    future_slot_6: 'NŒUD 11 — RÉSERVÉ',
-    future_slot_sub: 'À venir',
-    future_foot: 'CALENDRIER D\'AMARRAGE · 2026 — EN COURS',
-    /* Finale (mission complete) */
-    finale_tag: 'TRANSMISSION · ENTRANTE',
-    finale_title: 'MISSION ACCOMPLIE',
-    finale_subtitle: 'JCSS · FIN DE TRANSMISSION',
-    finale_body: 'Vous avez atteint la fin du périmètre cognitif. Merci d\'avoir orbité la station — d\'avoir inspecté chaque nœud de recherche, déverrouillé le cargo, et tracé chaque signal jusqu\'à la source. Les données examinées sont réelles, les workflows sont auditables, et la curiosité qui vous a mené ici est exactement ce qui construit la couche de travail suivante. La station reste ouverte. Les signaux restent actifs.',
-    finale_sig: 'JAHDIEL JAHDIEL · NŒUD COGNITIF 01',
-    finale_btn_restart: 'RETOUR AU PORTAIL',
-    finale_btn_contact: 'OUVRIR UN CANAL',
   }
 };
 
 const PROJECTS = [
+  { id:'hsentinel',  title:'H Sentinel — Computer-Use Agents', domain:'ai', status:'completed', tags:['H Agents API','Computer use','Pentest IDOR','n8n','Supabase'],
+    desc_en:'Hackathon Build The Future (H Company × Eugenia, Nov. 2026) · AI agents browse a site like a human, code proves the flaws · 59/60 IDOR flaws proven, 0 false positive.',
+    desc_fr:'Hackathon Build The Future (H Company × Eugenia, nov. 2026) · des agents IA naviguent comme un humain, le code prouve les failles · 59/60 failles IDOR prouvées, 0 faux positif.' },
   { id:'nba',        title:'NBA Scraping & Analytics', domain:'data',     status:'completed', tags:['Python','Selenium','Pandas','Stats'],
     desc_en:'Scraping HoopsHype + NBA Stuffer · 508 players · 44 variables · Pearson r=0.815 salary ↔ points.',
     desc_fr:'Scraping HoopsHype + NBA Stuffer · 508 joueurs · 44 variables · Pearson r=0.815 salaire ↔ points.' },
@@ -1455,12 +1629,15 @@ const PROJECTS = [
   { id:'olist',      title:'Olist Business Case',      domain:'business', status:'completed', tags:['SQL','BI','Python','Funnel'],
     desc_en:'Brazilian e-commerce business case · 99,441 orders · funnel, payments, delivery analysis.',
     desc_fr:'Business case e-commerce brésilien · 99 441 commandes · analyse funnel, paiements, livraison.' },
-  { id:'payfit',     title:'Payfit GEO/SEO Pipeline',  domain:'ai',       status:'completed', tags:['LLM','GEO/SEO','Prompt Eng','Make'],
-    desc_en:'LLM visibility pipeline · 20 simulators audited · consensus / divergence / blind-spots mapping · GEO roadmap 0-3-6-12mo.',
-    desc_fr:'Pipeline de visibilité LLM · 20 simulateurs audités · cartographie consensus / divergences / angles morts · roadmap GEO 0-3-6-12mois.' },
+  { id:'payfit',     title:'PayFit GEO/SEO Pipeline',  domain:'ai',       status:'completed', winner:true, tags:['LLM','GEO/SEO','Dust','Make'],
+    desc_en:'★ Hackathon winner (March 2026) · LLM visibility pipeline · 20 simulators audited · consensus / divergence / blind-spots · GEO roadmap 0-3-6-12mo.',
+    desc_fr:'★ Vainqueur du hackathon (mars 2026) · pipeline de visibilité LLM · 20 simulateurs audités · consensus / divergences / angles morts · roadmap GEO 0-3-6-12 mois.' },
   { id:'mirakl',     title:'Mirakl UC2 — BDR Outreach',domain:'ai',       status:'completed', tags:['Agentic','n8n','Dust','Personalization'],
     desc_en:'Agentic prospection · seller catalog → marketplace fit → personalized 1:1 outreach with auditable matching.',
     desc_fr:'Prospection agentique · catalogue vendeur → fit marketplace → outreach 1:1 personnalisé avec matching auditable.' },
+  { id:'safran',     title:'Safran — GMAO Migration',  domain:'industry', status:'completed', tags:['GMAO','AMDEC','Data migration','Maintenance'],
+    desc_en:'Industrial internship (2025) · preventive maintenance plans, AMDEC criticality analysis, GMAO data export & migration to a new CMMS.',
+    desc_fr:'Stage industriel (2025) · plans de maintenance préventive, analyse de criticité AMDEC, export et migration des données GMAO vers un nouvel outil.' },
 ];
 
 function t(key){ return (I18N[STATE.lang] && I18N[STATE.lang][key]) || I18N.en[key] || key; }
@@ -1729,11 +1906,12 @@ const Audio = (() => {
     const voices = window.speechSynthesis.getVoices();
     if (!voices.length) return null;
     /* Priority list: premium / neural voices known for warmth */
+    /* Neural / "Natural" voices first (Edge, Windows 11, macOS Premium & Enhanced), then Google, then system voices */
     const premiumPatterns = lang === 'fr'
-      ? [/Thomas.*Premium/i, /Amelie.*Premium/i, /Audrey.*Premium/i, /Google français/i, /Microsoft.*Henri/i, /Microsoft.*Julie/i, /Thomas/i, /Amelie/i, /Audrey/i]
-      : [/Daniel.*Premium/i, /Alex.*Premium/i, /Daniel \(/i, /Microsoft David/i, /Microsoft Mark/i, /Microsoft Guy/i, /Google US English/i, /Daniel/i, /Alex/i];
+      ? [/Henri.*Natural/i, /Denise.*Natural/i, /Remy.*Natural/i, /Vivienne.*Natural/i, /Eloise.*Natural/i, /Natural/i, /(Thomas|Amelie|Audrey).*(Premium|Enhanced)/i, /Google français/i, /Microsoft (Paul|Julie|Hortense)/i, /Thomas|Amelie|Audrey/i]
+      : [/(Guy|Andrew|Christopher|Eric).*Natural/i, /(Aria|Jenny|Ava|Emma).*Natural/i, /Natural/i, /(Daniel|Alex|Samantha).*(Premium|Enhanced)/i, /Google UK English Male/i, /Google US English/i, /Microsoft (Mark|David|Zira)/i, /Daniel|Alex|Samantha/i];
     for (const pattern of premiumPatterns){
-      const v = voices.find(v => v.lang.startsWith(lang) && pattern.test(v.name));
+      const v = voices.find(v => v.lang.toLowerCase().startsWith(lang) && pattern.test(v.name));
       if (v){ cachedVoice[lang] = v; return v; }
     }
     /* fallback: any voice in target language */
@@ -1742,22 +1920,53 @@ const Audio = (() => {
     return voices[0];
   }
 
+  /* Short two-note "comms open" chime — clean, not buzzy */
+  function commsChime(){
+    if (!ctx || !STATE.soundOn) return;
+    const t0 = ctx.currentTime;
+    [[1046.5, 0], [1568, 0.09]].forEach(([fq, dl]) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = fq;
+      g.gain.setValueAtTime(0, t0 + dl);
+      g.gain.linearRampToValueAtTime(0.06, t0 + dl + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dl + 0.32);
+      o.connect(g).connect(master); o.start(t0 + dl); o.stop(t0 + dl + 0.35);
+    });
+  }
+  /* Lower the ambience while the narrator speaks, so every word is clear */
+  function duck(on){
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [[ambientGain, 0.18], [roomAmbientGain, 0.15]].forEach(([g, base]) => {
+      if (!g) return;
+      g.gain.cancelScheduledValues(now);
+      g.gain.setValueAtTime(g.gain.value, now);
+      g.gain.linearRampToValueAtTime(on ? base * 0.35 : base, now + (on ? 0.25 : 0.8));
+    });
+  }
+  let lastLine = '', lastAt = 0;
   async function voice(text){
-    if (!STATE.soundOn || !('speechSynthesis' in window)) return;
+    if (!STATE.soundOn || !('speechSynthesis' in window) || !text) return;
+    /* the same sentence twice in a row (double events) is spoken once */
+    if (text === lastLine && performance.now() - lastAt < 4000) return;
+    lastLine = text; lastAt = performance.now();
     try {
-      window.speechSynthesis.cancel();
-      /* 1. Warm-up tone — opens the chest cavity feel before words */
-      await voiceWarmup(620);
-      /* 2. Speech utterance — warm baritone profile */
+      const synth = window.speechSynthesis;
+      synth.cancel();             /* the newest, most relevant line wins */
+      ensure(); commsChime();
+      await new Promise(r => setTimeout(r, 260));
       const u = new SpeechSynthesisUtterance(text);
-      u.rate = 0.88;        /* deliberate but not slow */
-      u.pitch = 0.75;       /* lower for resonance */
-      u.volume = 0.8;       /* full body */
       const lang = STATE.lang === 'fr' ? 'fr' : 'en';
       const v = pickVoice(lang);
       if (v) u.voice = v;
-      u.lang = STATE.lang === 'fr' ? 'fr-FR' : 'en-US';
-      window.speechSynthesis.speak(u);
+      u.lang = lang === 'fr' ? 'fr-FR' : 'en-GB';
+      const natural = v && /Natural|Premium|Enhanced|Google/i.test(v.name);
+      u.rate = natural ? 1.0 : 0.96;   /* clear, conversational pace */
+      u.pitch = natural ? 1.0 : 0.95;  /* no artificial deepening: it hurts intelligibility */
+      u.volume = 1;
+      u.onstart = () => duck(true);
+      u.onend = u.onerror = () => duck(false);
+      synth.speak(u);
     } catch(e) {}
   }
 
@@ -1799,6 +2008,8 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setClearColor(0x010306, 0); /* transparent during portal idle – concept bg shows through */
 /* Hide loading screen after first render frame */
 requestAnimationFrame(() => requestAnimationFrame(() => { if(window._hideLoadScreen) window._hideLoadScreen(); }));
+/* Fallback: rAF never fires in a background tab — don't leave the loader up forever */
+setTimeout(() => { if (window._hideLoadScreen && document.getElementById('loading-screen')) window._hideLoadScreen(); }, 3500);
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x020608, 0.014);
@@ -2210,10 +2421,13 @@ portal.add(energy);
 
   function resize(){
     W = window.innerWidth; H = window.innerHeight;
-    CX = W * 0.5;
-    CY = H * 0.42;                      /* matches emblem/ring vertical center */
-    R_RING = Math.min(W,H) * 0.198;     /* inner glowing ring radius */
-    R_OPEN = R_RING * 0.60;             /* portal opening radius */
+    if (!(W > 0 && H > 0)) return;      /* hidden pane / zero-size iframe */
+    layoutPortal();
+    const g = window._portalGeom || { cx: W * 0.5, cy: H * 0.4, r: Math.min(W, H) * 0.16 };
+    CX = g.cx;                          /* centred on the emblem */
+    CY = g.cy;
+    R_RING = g.r * 1.32;                /* glowing ring just outside the emblem */
+    R_OPEN = g.r * 0.85;                /* particles get swallowed behind the emblem */
     cv.width = W; cv.height = H;
     parts.forEach(p => spawnParticle(p, true));
   }
@@ -2312,6 +2526,7 @@ portal.add(energy);
   function frame(){
     requestAnimationFrame(frame);
     if(!running) return;
+    if(!(R_RING > 0) || !(W > 0)){ resize(); return; }
     const ctx = cv.getContext('2d');
     ctx.clearRect(0,0,W,H);
     tick++;
@@ -2370,7 +2585,7 @@ portal.add(energy);
     for(const p of parts){
       p.age++; p.x+=p.vx; p.y+=p.vy;
       const dist=Math.hypot(p.x-CX, p.y-CY);
-      if(p.age>=p.ttl || dist<R_OPEN*.10 || dist>R_RING*2.4){
+      if(!isFinite(dist) || p.age>=p.ttl || dist<R_OPEN*.10 || dist>R_RING*2.4){
         spawnParticle(p,false); continue;
       }
       const lt=p.age/p.ttl;
@@ -2812,7 +3027,7 @@ inside.add(modulesGroup);
 const moduleMeshes = [];     /* door Groups */
 const doorHitAreas = [];     /* raycaster targets */
 
-const ROMAN = ['I','II','III','IV','V','VI'];
+const ROMAN = ['I','II','III','IV','V','VI','VII','VIII'];
 
 function getProjectColor(p){
   switch(p && p.id){
@@ -2821,6 +3036,8 @@ function getProjectColor(p){
     case 'olist':      return 0x6ee7b7;
     case 'payfit':     return 0xffb347;
     case 'mirakl':     return 0xa78bfa;
+    case 'safran':     return 0xff8a5c;
+    case 'hsentinel':  return 0xff5c8a;
     default:           return 0x4ae3ff;
   }
 }
@@ -2854,141 +3071,178 @@ function makeDoorLabel(spec){
   return new THREE.CanvasTexture(c);
 }
 
-/* Build a single sci-fi airlock door */
+/* ── HOLOGRAPHIC PROJECT SCREENS ─────────────────────────────────────────
+   Each project floats as a hologram showing a real visual of the work,
+   linked to the cognitive core by a data beam. The object keeps the old
+   "door" contract (spec, openState, accents, innerGlow, innerLight, label,
+   hitArea, isPanel blades) so open/close, restart and raycasting still work. */
+const HOLO_COVERS = {
+  hsentinel:  '6%20Projets/HSENTINEL/logo-hsentinel.png',
+  payfit:     '6%20Projets/HACKATHON%20PAYFIT/dashboard%20images/Image1dashboardsPayFit.png',
+  mirakl:     '6%20Projets/HACKATHON%20MIRAKL/Workflows%20images/Workflow%201.png',
+  todomaking: '6%20Projets/Todomaking/1.Progression%20comparative/Image%201.png',
+  nba:        '6%20Projets/NBA%20Scraping/Images/01_salary_vs_points.png',
+  olist:      '6%20Projets/Olist%20Dashboard/Images/olist_3.jpg',
+};
+const HOLO_W = 3.5, HOLO_H = 2.23;
+
+function paintHoloScreen(cv, spec, img){
+  const x = cv.getContext('2d'), W = cv.width, H = cv.height;
+  const col = '#' + spec.color.toString(16).padStart(6, '0');
+  const p = spec.project;
+  x.clearRect(0, 0, W, H);
+  /* glass body */
+  const bg = x.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, 'rgba(6,18,34,.92)'); bg.addColorStop(1, 'rgba(2,8,18,.96)');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  /* visual of the project */
+  const vh = H * 0.66;
+  if (img && img.naturalWidth){
+    const contain = p.id === 'hsentinel';
+    const s = contain ? Math.min(W / img.naturalWidth, vh / img.naturalHeight) * 0.8 : Math.max(W / img.naturalWidth, vh / img.naturalHeight);
+    const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
+    x.save(); x.beginPath(); x.rect(0, 0, W, vh); x.clip();
+    x.globalAlpha = contain ? 1 : 0.78;
+    x.drawImage(img, (W - dw) / 2, contain ? (vh - dh) / 2 : 0, dw, dh);
+    x.restore(); x.globalAlpha = 1;
+  } else if (VisualRender[p.id]){
+    const off = document.createElement('canvas'); off.width = 600; off.height = 400;
+    VisualRender[p.id](off.getContext('2d'), 600, 400, col);
+    x.drawImage(off, 0, 0, W, vh);
+  }
+  /* colour grade + fade into the caption band */
+  const tint = x.createLinearGradient(0, 0, 0, vh);
+  tint.addColorStop(0, 'rgba(2,8,18,0)'); tint.addColorStop(0.65, 'rgba(2,8,18,.15)'); tint.addColorStop(1, 'rgba(2,8,18,.95)');
+  x.fillStyle = tint; x.fillRect(0, 0, W, vh);
+  x.globalCompositeOperation = 'color'; x.fillStyle = col; x.globalAlpha = 0.16; x.fillRect(0, 0, W, vh);
+  x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
+  /* scanlines */
+  x.fillStyle = 'rgba(255,255,255,.035)';
+  for (let yy = 0; yy < H; yy += 3) x.fillRect(0, yy, W, 1);
+  /* caption band */
+  x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+  x.fillStyle = col; x.font = '300 46px Georgia, serif';
+  x.fillText(spec.roman, 22, H - 34);
+  const tx = 22 + x.measureText(spec.roman).width + 18;
+  x.fillStyle = '#eaf7ff'; x.font = '600 25px "JetBrains Mono", monospace';
+  const title = p.title.split(' — ')[0];
+  x.fillText(title.length > 24 ? title.slice(0, 23) + '…' : title, tx, H - 58);
+  x.fillStyle = col; x.font = '500 15px "JetBrains Mono", monospace';
+  const meta = (SHELF_META[p.id] && SHELF_META[p.id].domain) || p.domain.toUpperCase();
+  x.fillText(meta, tx, H - 32);
+  if (p.winner){
+    x.fillStyle = '#ffb347'; x.fillRect(W - 150, 16, 134, 30);
+    x.fillStyle = '#1a0e00'; x.font = '700 14px "JetBrains Mono", monospace'; x.fillText('★ WINNER', W - 138, 37);
+  }
+  if (MODULE_DETAILS[p.id] && MODULE_DETAILS[p.id].app){
+    x.fillStyle = '#ff5c8a'; x.fillRect(W - 150, 16, 134, 30);
+    x.fillStyle = '#1a0410'; x.font = '700 14px "JetBrains Mono", monospace'; x.fillText('● LIVE APP', W - 140, 37);
+  }
+  /* frame + corner brackets */
+  x.strokeStyle = col; x.globalAlpha = 0.55; x.lineWidth = 2; x.strokeRect(1, 1, W - 2, H - 2); x.globalAlpha = 1;
+  x.lineWidth = 5;
+  [[0,0,1,1],[W,0,-1,1],[0,H,1,-1],[W,H,-1,-1]].forEach(([cx, cy, sx, sy]) => {
+    x.beginPath(); x.moveTo(cx + sx * 3, cy + sy * 34); x.lineTo(cx + sx * 3, cy + sy * 3); x.lineTo(cx + sx * 34, cy + sy * 3); x.stroke();
+  });
+}
+
 function buildSpaceDoor(spec){
   const door = new THREE.Group();
   door.userData.spec = spec;
   if (spec.project) door.userData.project = spec.project;
   door.userData.action = spec.action;
   door.userData.openProgress = 0;
-  door.userData.openState = 'closed'; /* closed | opening | open | closing */
+  door.userData.openState = 'closed';
+  const add = THREE.AdditiveBlending;
 
-  /* Outer alloy frame — white matte aerospace alloy */
-  const frameMat = new THREE.MeshStandardMaterial({
-    color: 0xeaeef2, metalness: 0.32, roughness: 0.45,
-    emissive: 0x141a22, emissiveIntensity: 0.12,
-  });
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.7, 0.18), frameMat);
-  door.add(frame);
-
-  /* Inner recess (slightly smaller, darker) */
-  const recessMat = new THREE.MeshStandardMaterial({
-    color: 0xc0c8d0, metalness: 0.3, roughness: 0.5,
-    emissive: 0x080c12, emissiveIntensity: 0.2,
-  });
-  const recess = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.35, 0.04), recessMat);
-  recess.position.z = 0.08;
-  door.add(recess);
-
-  /* 2 sliding center panels (split door) */
-  const panelMatBase = new THREE.MeshStandardMaterial({
-    color: 0xdae0e6, metalness: 0.4, roughness: 0.45,
-    emissive: spec.color, emissiveIntensity: 0.04,
-  });
-  const panelLeft = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.2, 0.06), panelMatBase.clone());
-  panelLeft.position.set(-0.45, 0, 0.13);
-  panelLeft.userData.basePosX = -0.45;
-  panelLeft.userData.isPanel = true;
-  door.add(panelLeft);
-  const panelRight = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.2, 0.06), panelMatBase.clone());
-  panelRight.position.set(0.45, 0, 0.13);
-  panelRight.userData.basePosX = 0.45;
-  panelRight.userData.isPanel = true;
-  door.add(panelRight);
-
-  /* Black slot/viewer in center-right panel */
-  const slot = new THREE.Mesh(
-    new THREE.BoxGeometry(0.08, 0.36, 0.04),
-    new THREE.MeshStandardMaterial({ color: 0x040810, emissive: 0x040810 })
-  );
-  slot.position.set(0.22, 0, 0.05); /* local to panelRight */
-  panelRight.add(slot);
-
-  /* Red corner accents (top-left, top-right) */
-  const accMat = new THREE.MeshBasicMaterial({
-    color: 0xff3742, transparent: true, opacity: 0.85,
-    blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false,
-  });
-  const accGeo = new THREE.PlaneGeometry(0.13, 0.13);
-  const accLeft  = new THREE.Mesh(accGeo, accMat);
-  accLeft.position.set(-0.92, 0.6, 0.11);
-  accLeft.rotation.z = Math.PI / 4;
-  door.add(accLeft);
-  const accRight = new THREE.Mesh(accGeo, accMat.clone());
-  accRight.position.set(0.92, 0.6, 0.11);
-  accRight.rotation.z = Math.PI / 4;
-  door.add(accRight);
-  door.userData.accents = [accLeft, accRight];
-
-  /* Side sensors (small black boxes on left/right edges) */
-  const sensorMat = new THREE.MeshStandardMaterial({
-    color: 0x141820, metalness: 0.7, roughness: 0.4,
-  });
-  const sensorL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.24, 0.06), sensorMat);
-  sensorL.position.set(-1.18, 0, 0.11);
-  door.add(sensorL);
-  const sensorR = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.24, 0.06), sensorMat.clone());
-  sensorR.position.set(1.18, 0, 0.11);
-  door.add(sensorR);
-
-  /* 4 floor magnetic locks (bottom strip) */
-  const lockMatBase = new THREE.MeshStandardMaterial({
-    color: 0xaab0b8, metalness: 0.55, roughness: 0.4,
-  });
-  const locks = [];
-  for (let i = 0; i < 4; i++){
-    const lock = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.07, 0.12), lockMatBase.clone());
-    lock.position.set(-0.6 + i * 0.4, -0.84, 0.1);
-    door.add(lock);
-    locks.push(lock);
+  /* hologram screen (canvas texture repainted once the project image arrives) */
+  const cv = document.createElement('canvas'); cv.width = 640; cv.height = 408;
+  const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
+  /* painted after the script has fully run (it reads SHELF_META / MODULE_DETAILS / VisualRender) */
+  let loadedImg = null;
+  const repaint = () => { paintHoloScreen(cv, spec, loadedImg); tex.needsUpdate = true; };
+  setTimeout(repaint, 0);
+  door.userData.repaint = repaint;
+  const src = HOLO_COVERS[spec.project.id];
+  if (src){
+    const im = new Image();
+    im.onload = () => { loadedImg = im; setTimeout(repaint, 0); };
+    im.src = src;
   }
-  door.userData.locks = locks;
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(HOLO_W, HOLO_H),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.94, depthWrite: false, side: THREE.DoubleSide }));
+  door.add(screen);
+  door.userData.label = screen;
 
-  /* Inner glow (becomes visible when door opens) */
-  const innerGlow = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.95, 1.15),
-    new THREE.MeshBasicMaterial({
-      color: spec.color, transparent: true, opacity: 0,
-      blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false,
-    })
-  );
-  innerGlow.position.set(0, 0, 0.06);
+  /* soft halo behind the glass */
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(HOLO_W * 1.25, HOLO_H * 1.35),
+    new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: 0.12, blending: add, depthWrite: false, side: THREE.DoubleSide }));
+  halo.position.z = -0.05;
+  door.add(halo);
+
+  /* light rails top & bottom — pulse like the old corner accents */
+  const railMat = new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: 0.85, blending: add, depthWrite: false });
+  const railT = new THREE.Mesh(new THREE.PlaneGeometry(HOLO_W * 0.92, 0.025), railMat);
+  railT.position.set(0, HOLO_H / 2 + 0.07, 0.01);
+  const railB = new THREE.Mesh(new THREE.PlaneGeometry(HOLO_W * 0.92, 0.025), railMat.clone());
+  railB.position.set(0, -HOLO_H / 2 - 0.07, 0.01);
+  door.add(railT); door.add(railB);
+  door.userData.accents = [railT, railB];
+
+  /* side light blades = the "panels" that slide apart when the node opens */
+  const bladeMat = new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: 0.9, blending: add, depthWrite: false });
+  [-1, 1].forEach(dir => {
+    const blade = new THREE.Mesh(new THREE.PlaneGeometry(0.035, HOLO_H * 1.06), bladeMat.clone());
+    blade.position.set(dir * (HOLO_W / 2 + 0.06), 0, 0.02);
+    blade.userData.basePosX = dir * (HOLO_W / 2 + 0.06);
+    blade.userData.isPanel = true;
+    door.add(blade);
+  });
+
+  /* projector emitter + light cone under the hologram */
+  const emitter = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.24, 32),
+    new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: 0.9, blending: add, depthWrite: false, side: THREE.DoubleSide }));
+  emitter.rotation.x = -Math.PI / 2; emitter.position.y = -HOLO_H / 2 - 0.55;
+  door.add(emitter);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(HOLO_W * 0.42, 0.55, 32, 1, true),
+    new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: 0.08, blending: add, depthWrite: false, side: THREE.DoubleSide }));
+  cone.rotation.x = Math.PI; cone.position.y = -HOLO_H / 2 - 0.27; cone.scale.z = 0.25;
+  door.add(cone);
+
+  /* flash plane when the node opens */
+  const innerGlow = new THREE.Mesh(new THREE.PlaneGeometry(HOLO_W, HOLO_H),
+    new THREE.MeshBasicMaterial({ color: spec.color, transparent: true, opacity: 0, blending: add, side: THREE.DoubleSide, depthWrite: false }));
+  innerGlow.position.z = 0.03;
   door.add(innerGlow);
   door.userData.innerGlow = innerGlow;
 
-  /* Inner point light (off when closed) */
-  const innerLight = new THREE.PointLight(spec.color, 0, 4);
-  innerLight.position.set(0, 0, 0.5);
+  const innerLight = new THREE.PointLight(spec.color, 0, 5);
+  innerLight.position.set(0, 0, 0.8);
   door.add(innerLight);
   door.userData.innerLight = innerLight;
 
-  /* Label texture (Roman numeral + name + tag) */
-  const labelTex = makeDoorLabel(spec);
-  const label = new THREE.Mesh(
-    new THREE.PlaneGeometry(0.95, 0.65),
-    new THREE.MeshBasicMaterial({
-      map: labelTex, transparent: true, opacity: 0.92,
-      depthWrite: false, side: THREE.DoubleSide,
-    })
-  );
-  label.position.set(0, 0, 0.11);
-  door.add(label);
-  door.userData.label = label;
-
-  /* Hit area for raycaster */
-  const hitArea = new THREE.Mesh(
-    new THREE.BoxGeometry(2.5, 1.8, 0.5),
-    new THREE.MeshBasicMaterial({ visible: false })
-  );
+  const hitArea = new THREE.Mesh(new THREE.BoxGeometry(HOLO_W * 1.05, HOLO_H * 1.1, 0.3),
+    new THREE.MeshBasicMaterial({ visible: false }));
   hitArea.userData.doorRef = door;
   hitArea.userData.spec = spec;
   door.add(hitArea);
   door.userData.hitArea = hitArea;
-
   return door;
 }
 
-/* Door specs: 5 projects only (Skill Matrix is now an in-room crate) */
+/* data beams core → hologram, with a travelling pulse */
+const holoBeams = [];
+function buildHoloBeam(door){
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+  const line = new THREE.Line(geom, new THREE.LineBasicMaterial({ color: door.userData.spec.color, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const pulse = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 10),
+    new THREE.MeshBasicMaterial({ color: door.userData.spec.color, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
+  modulesGroup.add(line); modulesGroup.add(pulse);
+  holoBeams.push({ door, line, pulse });
+}
+
+/* One hologram per project */
 const DOOR_SPECS = PROJECTS.map((p, i) => ({
   project: p,
   action: 'research',
@@ -2998,12 +3252,23 @@ const DOOR_SPECS = PROJECTS.map((p, i) => ({
   tag: 'MODULE.0' + (i+1) + ' · NODE 01',
 }));
 
-/* Position 6 doors on an orbital ring */
-const ORBIT_RADIUS = 6.8;
+/* Holograms form a crown behind and around the core, facing the visitor */
+const ORBIT_RADIUS = 9.2;
+function holoSlot(i, n, now){
+  const u = n > 1 ? i / (n - 1) : 0.5;
+  const ang = -Math.PI + 0.22 + u * (Math.PI - 0.44) + Math.sin(now * 0.11) * 0.05;
+  const R = ORBIT_RADIUS * (window.innerWidth < window.innerHeight ? 0.6 : 1);   /* tighter crown on portrait screens */
+  return {
+    x: Math.cos(ang) * R,
+    z: Math.sin(ang) * R * 0.62 - 0.6,
+    y: -0.6 + Math.sin(u * Math.PI) * 3.6 + (i % 2 ? 0.45 : -0.45),
+  };
+}
 DOOR_SPECS.forEach((spec, i) => {
-  const ang = (i / DOOR_SPECS.length) * Math.PI * 2 - Math.PI / 2;
+  const s0 = holoSlot(i, DOOR_SPECS.length, 0);
+  const ang = Math.atan2(s0.z, s0.x);
   const door = buildSpaceDoor(spec);
-  const baseY = Math.sin(ang * 1.5) * 0.55;
+  const baseY = s0.y;
   door.userData.baseAng = ang;
   door.userData.baseY = baseY;
   const x = Math.cos(ang) * ORBIT_RADIUS;
@@ -3013,6 +3278,7 @@ DOOR_SPECS.forEach((spec, i) => {
   modulesGroup.add(door);
   moduleMeshes.push(door);
   doorHitAreas.push(door.userData.hitArea);
+  buildHoloBeam(door);
 });
 
 /* Door open/close animations (airlock split) */
@@ -3119,11 +3385,7 @@ setOpacity(modulesGroup, 0);
 /* Refresh door labels on language change */
 window._refreshModuleLabels = function(){
   moduleMeshes.forEach(door => {
-    const spec = door.userData.spec;
-    const newTex = makeDoorLabel(spec);
-    if (door.userData.label.material.map) door.userData.label.material.map.dispose();
-    door.userData.label.material.map = newTex;
-    door.userData.label.material.needsUpdate = true;
+    if (door.userData.repaint) door.userData.repaint();   /* holograms repaint their own canvas */
   });
 };
 
@@ -3866,7 +4128,7 @@ function toggleCrate(){
     CRATE_OPEN_COUNT++;
     Audio.blip(220, 0.12, 'square', 0.18);
     setTimeout(() => Audio.hydraulic(1.2, 0.16), 180);
-    setTimeout(() => Audio.voice(STATE.lang === 'fr' ? 'Cargo déverrouillé. Cristaux compétences révélés.' : 'Cargo unlocked. Skill crystals revealed.'), 350);
+    setTimeout(() => Audio.voice(t('voice_skill')), 350);
   } else {
     if (crateGroup.userData.intLight) crateGroup.userData.intLight.intensity = 0;
     btnFace.material.color.setHex(0x882020);
@@ -4061,8 +4323,10 @@ function setCaption(key, withVoice=false){
   const arr = t(key);
   if (Array.isArray(arr)){ captionText.textContent = arr[0]; captionLine.textContent = arr[1]; }
   captionEl.classList.add('show');
-  if (withVoice) Audio.voice(arr[0]);
+  const line = I18N.en['voice_' + key] ? t('voice_' + key) : null;
+  if (line && (withVoice || CINE.active) && !spokenCaps.has(key)){ spokenCaps.add(key); Audio.voice(line); }
 }
+const spokenCaps = new Set();
 function clearCaption(){ captionEl.classList.remove('show'); lastCapKey = null; }
 
 
@@ -4081,12 +4345,15 @@ function startRoomTransition(){
   ROOM_TRANS.active = true;
   ROOM_TRANS.startTime = performance.now() / 1000;
   STATE.phase = 'room_arrival';
-  setCaption('cap_arrival', true);
+  spokenCaps.clear();
+  setCaption('cap_arrival');
+  setTimeout(() => Audio.voice(t('voice_arrival')), 900);
   Audio.startRoomAmbient();
 }
 
 function finishRoomTransition(){
   ROOM_TRANS.active = false;
+  document.body.classList.remove('transit');
   STATE.phase = 'room';
   STATE.roomEntered = true;
   ROOM_HUD.classList.add('show');
@@ -4170,6 +4437,8 @@ function startCinematic(originX, originY){
 }
 
 function _portalChargeUp(originX, originY){
+  document.body.classList.add('transit');
+  closeProjShelf(); closeAnalyticsPanel();
   /* ── Phase 0 : hide prompt immediately ── */
   const _promptEl = document.getElementById('prompt');
   if(_promptEl) _promptEl.classList.add('gone');
@@ -4217,13 +4486,20 @@ function _portalChargeUp(originX, originY){
 }
 function _startCinematicCore(originX, originY){
   if (CINE.active || STATE.roomEntered) return;
-  /* Fade out portal concept background + dynamics, switch renderer to opaque */
+  /* Dive into the portal: the cockpit image zooms toward the opening while a light bloom
+     floods out of it, then the 3D corridor takes over (no more black gap). */
   const pbg = document.getElementById('portal-bg');
-  if(pbg){ pbg.style.opacity = '0'; }
+  const bloom = document.getElementById('portal-bloom');
   const pdyn = document.getElementById('portal-dynamic');
-  if(pdyn){ pdyn.style.opacity = '0'; }
-  if(window._portalDynamics) window._portalDynamics.pause();
-  renderer.setClearColor(0x010306, 1);
+  if (pbg){ pbg.classList.remove('portal-charging'); pbg.classList.add('portal-diving'); }
+  if (bloom){ bloom.classList.remove('on'); void bloom.offsetWidth; bloom.classList.add('on'); }
+  if (pdyn){ pdyn.style.transition = 'opacity 1.2s ease'; pdyn.style.opacity = '0'; }
+  clearTimeout(window._diveTimer); clearTimeout(window._diveTimer2);
+  window._diveTimer = setTimeout(() => {
+    if (pbg){ pbg.style.transition = 'opacity .9s ease'; pbg.style.opacity = '0'; }
+    if (window._portalDynamics) window._portalDynamics.pause();
+  }, 2100);
+  window._diveTimer2 = setTimeout(() => { if (STATE.phase !== 'idle') renderer.setClearColor(0x010306, 1); }, 2900);
   triggerEmblemSplit();
   Audio.ensure();
   Audio.startAmbient();
@@ -4255,6 +4531,11 @@ function endCinematic(){
 
 function skipCinematic(){
   if (!CINE.active) return;
+  clearTimeout(window._diveTimer); clearTimeout(window._diveTimer2);
+  const pbg = document.getElementById('portal-bg');
+  if (pbg) pbg.style.opacity = '0';
+  if (window._portalDynamics) window._portalDynamics.pause();
+  renderer.setClearColor(0x010306, 1);
   scanProgress = 1; pistonProgress = 1; coreIntensity = 1;
   shutterProgress = 1; cameraDolly = 1;
   CINE.startTime = performance.now() / 1000 - CINE.duration;
@@ -4356,14 +4637,14 @@ function checkRoomHover(){
       const p = spec.project;
       const desc = STATE.lang === 'fr' ? p.desc_fr : p.desc_en;
       const statusCls = p.status === 'completed' ? 'completed' : p.status === 'experimental' ? 'experimental' : 'development';
-      const statusLabel = p.status === 'completed' ? (STATE.lang==='fr'?'NŒUD COMPLÉTÉ':'COMPLETED NODE') : p.status === 'experimental' ? (STATE.lang==='fr'?'NŒUD EXPÉRIMENTAL':'EXPERIMENTAL NODE') : (STATE.lang==='fr'?'EN DÉVELOPPEMENT':'IN DEVELOPMENT');
+      const statusLabel = p.winner ? t('status_winner') : p.status === 'completed' ? (STATE.lang==='fr'?'NŒUD COMPLÉTÉ':'COMPLETED NODE') : p.status === 'experimental' ? (STATE.lang==='fr'?'NŒUD EXPÉRIMENTAL':'EXPERIMENTAL NODE') : (STATE.lang==='fr'?'EN DÉVELOPPEMENT':'IN DEVELOPMENT');
       info.innerHTML = `
         <div class="mtitle">${spec.roman} · ${p.title}</div>
         <div class="mstatus ${statusCls}">${statusLabel}</div>
         <div class="mdesc">${desc}</div>
         <div class="mtags">${p.tags.map(tg => `<span class="mtag">${tg}</span>`).join('')}</div>
       `;
-      info.classList.add('show');
+      /* the lock-on reticle replaces the tooltip for holograms */
       Audio.blip(1500, 0.04, 'sine', 0.05);
     } else if (!foundCrystal && foundContactIdx < 0){
       info.classList.remove('show');
@@ -4414,6 +4695,8 @@ function onSceneClick(e){
         const spec = door.userData.spec;
         Audio.blip(1800, 0.08, 'sine', 0.16);
         activeDoor = door;
+        STATE.camFocus = door;          /* camera starts flying in while the node opens */
+        document.getElementById('module-info').classList.remove('show');
         openDoor(door);
         setTimeout(() => openResearch(spec.project.id), 750);
         return;
@@ -4424,6 +4707,9 @@ function onSceneClick(e){
 
 function onAnyClick(e){
   if (e.target.closest('.pill') || e.target.closest('.skip') || e.target.closest('.profile-card') || e.target.closest('.profile-close') || e.target.closest('.module-info')) return;
+  /* UI layers (HUD buttons, panels, modals, links) must never fall through to the 3D scene or start the cinematic */
+  if (!e.target.closest('#initiate-btn') && e.target.closest('button, a, .research, .proj-shelf, .finale, .future-modal, .profile, #skill-popup, .analytics-panel, #room-guide, .hud-aux')) return;
+  if (MODAL_PHASES.includes(STATE.phase)) return;
   if (STATE.phase === 'room'){ onSceneClick(e); return; }
   if (CINE.active || STATE.phase === 'corridor_drift' || STATE.roomEntered) return;
   startCinematic(e.clientX, e.clientY);
@@ -4431,7 +4717,9 @@ function onAnyClick(e){
 
 document.addEventListener('click', onAnyClick);
 document.addEventListener('keydown', (e) => {
-  if ((e.code === 'Space' || e.code === 'Enter') && !document.getElementById('profile').classList.contains('show')){
+  const onControl = e.target && e.target.closest && e.target.closest('button, a, input, textarea, select');
+  const uiOpen = document.querySelector('.research.show, .profile.show, .finale.show, .future-modal.show, .proj-shelf.show, #skill-popup.show');
+  if ((e.code === 'Space' || e.code === 'Enter') && !onControl && !uiOpen){
     if (e.code === 'Space') e.preventDefault();
     if (!CINE.active && STATE.phase === 'idle') startCinematic(window.innerWidth/2, window.innerHeight/2);
   }
@@ -4448,7 +4736,8 @@ document.addEventListener('keydown', (e) => {
     else if (finaleMod   && finaleMod.classList.contains('show'))   { try{ closeFinale();   }catch(ex){} }
     else if (futureMod   && futureMod.classList.contains('show'))   { try{ closeFuture();   }catch(ex){} }
     else if (document.getElementById('profile').classList.contains('show')) closeProfile();
-    else if (projShelf   && projShelf.classList.contains('show'))   { document.getElementById('proj-shelf-close').click(); }
+    else if (projShelf   && projShelf.classList.contains('show'))   { closeProjShelf(); }
+    else if (document.getElementById('analytics-panel').classList.contains('show')) { closeAnalyticsPanel(); }
     else if (roomGuide   && roomGuide.classList.contains('show'))   { roomGuide.classList.remove('show'); }
     else if (CINE.active) skipCinematic();
   }
@@ -4456,6 +4745,7 @@ document.addEventListener('keydown', (e) => {
   if (e.code === 'ArrowLeft' || e.code === 'ArrowRight'){
     const rm = document.getElementById('research-modal');
     if (rm && rm.classList.contains('show')){
+      e.preventDefault();
       const btn = rm.querySelector(e.code === 'ArrowLeft' ? '#gal-prev' : '#gal-next');
       if (btn) btn.click();
     }
@@ -4473,12 +4763,13 @@ function refreshNavBack(){
   const researchModal = document.getElementById('research-modal');
   const finaleModal = document.getElementById('finale-modal');
   const futureModal = document.getElementById('future-modal');
+  const backLbl = STATE._returnPhase === 'idle' ? t('nav_back') : t('nav_room');
   if (researchModal && researchModal.classList.contains('show')){
-    label = t('nav_room'); visible = true; action = 'closeResearch';
+    label = backLbl; visible = true; action = 'closeResearch';
   } else if (finaleModal && finaleModal.classList.contains('show')){
-    label = t('nav_room'); visible = true; action = 'closeFinale';
+    label = backLbl; visible = true; action = 'closeFinale';
   } else if (futureModal && futureModal.classList.contains('show')){
-    label = t('nav_room'); visible = true; action = 'closeFuture';
+    label = backLbl; visible = true; action = 'closeFuture';
   } else if (document.getElementById('profile').classList.contains('show')){
     label = t('nav_close'); visible = true; action = 'closeProfile';
   } else if (STATE.phase === 'room'){
@@ -4576,6 +4867,19 @@ function restartExperience(){
   document.body.appendChild(fl);
   requestAnimationFrame(() => fl.style.opacity = '1');
   setTimeout(() => {
+    /* close every overlay that may still be open */
+    ['research-modal','profile','finale-modal','future-modal','skill-popup','room-guide','module-info']
+      .forEach(id => { const el = document.getElementById(id); if (el) el.classList.remove('show', 'scan-active', 'scan-silhouette', 'scan-resolved'); });
+    if (window._lvd){ window._lvd(); window._lvd = null; }
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    clearTimeout(window._diveTimer); clearTimeout(window._diveTimer2);
+    const bloomEl = document.getElementById('portal-bloom');
+    if (bloomEl) bloomEl.classList.remove('on');
+    const pbgEl = document.getElementById('portal-bg');
+    if (pbgEl) pbgEl.classList.remove('portal-diving', 'portal-charging');
+    document.body.classList.remove('transit', 'over-interact');
+    STATE._returnPhase = null;
+    STATE.camFocus = null;
     /* hard reset state */
     STATE.phase = 'idle';
     STATE.cinematic = false;
@@ -4808,7 +5112,8 @@ async function revealProfileTyped(){
     { row: rows[1], main: t('prof_role_val'), dim: '' },
     { row: rows[2], main: 'PMU', dim: t('prof_org_sub') },
     { row: rows[3], main: 'Eugenia School', dim: t('prof_edu_sub') },
-    { row: rows[4], main: t('prof_status_val'), dim: '' },
+    { row: rows[4], main: t('prof_track_val'), dim: t('prof_track_sub') },
+    { row: rows[5], main: t('prof_status_val'), dim: '' },
   ];
   for (let i = 0; i < rowsData.length; i++){
     if (!profileEl.classList.contains('show')) return;
@@ -4832,7 +5137,7 @@ async function revealProfileTyped(){
 function openProfile(){
   PROFILE_SCANNED = true;
   profileEl.classList.add('show');
-  STATE.phase = 'profile_open';
+  enterModalPhase('profile_open');
   /* Reset rows to empty so the typewriter can re-write each time */
   profileEl.querySelectorAll('.data-row .val').forEach(v => v.innerHTML = '<span class="type-cursor">▍</span>');
   const sumValEl = profileEl.querySelector('.profile-summary span:not(.sumlbl)');
@@ -4877,7 +5182,7 @@ function closeProfile(){
     }
     setScanStage(0);
   }, 700);
-  STATE.phase = 'room';
+  leaveModalPhase();
   if (window.speechSynthesis) window.speechSynthesis.cancel();
   if (CIU_STATE.phase === 'active' && !CIU_STATE.hasActivatedGlobe){
     CIU_STATE.hasActivatedGlobe = true;
@@ -4893,14 +5198,44 @@ document.getElementById('profile-bg').addEventListener('click', closeProfile);
    10.bis. RESEARCH MODULE DETAILS — per-project universe
    ════════════════════════════════════════════════════════════════════════════ */
 const MODULE_DETAILS = {
+  hsentinel: {
+    color: '#ff5c8a', glow: 'rgba(255,92,138,.18)', soft: 'rgba(255,92,138,.42)',
+    domainLabel: { en: 'COMPUTER-USE AI · SECURITY & QA', fr: 'IA COMPUTER-USE · SÉCURITÉ & QA' },
+    statusLabel: { en: 'HACKATHON BUILD THE FUTURE · NOV. 2026', fr: 'HACKATHON BUILD THE FUTURE · NOV. 2026' },
+    visCap: { en: 'The agent shows, the code decides — verification chain from deployment to GitHub alert', fr: "L'agent montre, le code décide — chaîne de vérification, de la mise en ligne à l'alerte GitHub" },
+    app: { href: 'https://hsentinel-console.vercel.app', en: 'OPEN THE H SENTINEL APP', fr: "OUVRIR L'APPLICATION H SENTINEL", note: { en: 'live console · team access code on request', fr: "console en ligne · code d'accès de l'équipe sur demande" } },
+    winner: { en: 'Built in 5 days with H Company, Vercel & Hugging Face — agents that see the screen, click and type on real sites, with no API', fr: "Construit en 5 jours avec H Company, Vercel et Hugging Face — des agents qui voient l'écran, cliquent et tapent sur de vrais sites, sans API" },
+    kpis: [['59 / 60', { en:'IDOR FLAWS PROVEN · 10 AUDITS', fr:'FAILLES IDOR PROUVÉES · 10 AUDITS' }], ['0', { en:'FALSE POSITIVE', fr:'FAUX POSITIF' }], ['6 / 6', { en:'LIVE AUDIT · 283 s · $0.215', fr:'AUDIT EN LIGNE · 283 s · 0,215 $' }], ['10 / 10', { en:'GUIDED QA · 29 s · $0.007', fr:'QA GUIDÉ · 29 s · 0,007 $' }]],
+    files: [
+      { type: 'github', label: 'GitHub — hsentinel-alertes', href: 'https://github.com/jkinvi-byte/hsentinel-alertes' },
+      { type: 'app',    label: 'Console (code on request)',  href: 'https://hsentinel-console.vercel.app' },
+      { type: 'app',    label: 'IDOR test bench',            href: 'https://hsentinel-banc.vercel.app' },
+    ],
+    en: {
+      ctx: "Teams ship every week, often with AI-written code. Tests check the code, not what a user can actually do online: does the journey still work? Can one user read or modify another user's data? (broken access control = #1 in the OWASP Top 10 2025).",
+      obj: 'Let H Company agents test an authorised site like a human (log in, navigate, click, observe the screen), then let code decide on evidence only — every proven flaw becomes a GitHub ticket.',
+      results: ['IDOR bench: 59 of 60 flaws proven over 10 audits, 0 false positive', 'Live on Vercel: 6/6 in 283 s for $0.215 — ground truth passes 21/21 checks, three times', 'Guided QA on a real site: 10/10, 29 s and $0.007 on average', 'My part — CDO & alerting: measurements and ground truth, n8n workflows (proven flaw → GitHub ticket + e-mail, nightly pentest, audit on deployment), Supabase alert schema'],
+      stack: [['H Agents API',85],['n8n',95],['Supabase / SQL',85],['Hugging Face',70],['Next.js · Vercel',65]],
+      skills: ['Computer-Use Agents','Security Testing','Workflow Automation','Evidence-Based Metrics'],
+    },
+    fr: {
+      ctx: "Les équipes livrent chaque semaine, souvent avec du code écrit par l'IA. Les tests vérifient le code, pas ce qu'un utilisateur peut faire en ligne : le parcours marche-t-il encore ? Un utilisateur peut-il lire ou modifier les données d'un autre ? (contrôle d'accès défaillant = n° 1 du Top 10 OWASP 2025).",
+      obj: "Laisser des agents H Company tester un site autorisé comme un humain (connexion, navigation, clics, lecture de l'écran), puis laisser le code trancher sur des preuves — chaque faille prouvée devient un ticket GitHub.",
+      results: ['Banc IDOR : 59 failles prouvées sur 60 en 10 audits, 0 faux positif', 'En ligne sur Vercel : 6/6 en 283 s pour 0,215 $ — vérité terrain 21/21 contrôles, trois fois de suite', 'QA guidé sur un vrai site : 10/10, 29 s et 0,007 $ en moyenne', "Mon rôle — CDO & alertes : mesures et vérité terrain, workflows n8n (faille prouvée → ticket GitHub + e-mail, pentest de nuit, audit à chaque mise en ligne), schéma d'alertes Supabase"],
+      stack: [['H Agents API',85],['n8n',95],['Supabase / SQL',85],['Hugging Face',70],['Next.js · Vercel',65]],
+      skills: ['Agents computer-use','Tests de sécurité','Automatisation de workflows','Mesures fondées sur la preuve'],
+    },
+  },
   nba: {
     color: '#4ae3ff', glow: 'rgba(74,227,255,.18)', soft: 'rgba(74,227,255,.4)',
     domainLabel: { en: 'DATA ANALYTICS', fr: 'ANALYSE DE DONNÉES' },
     statusLabel: { en: 'COMPLETED RESEARCH NODE', fr: 'NŒUD DE RECHERCHE COMPLÉTÉ' },
     visCap: { en: 'Salary vs Performance — 508 NBA players · 44 variables · Pearson r=0.815', fr: 'Salaire vs Performance — 508 joueurs NBA · 44 variables · Pearson r=0,815' },
+    kpis: [['508', { en:'PLAYERS SCRAPED', fr:'JOUEURS SCRAPÉS' }], ['44', { en:'VARIABLES MERGED', fr:'VARIABLES FUSIONNÉES' }], ['r = 0.815', { en:'SALARY ↔ POINTS', fr:'SALAIRE ↔ POINTS' }]],
     files: [
-      { type: 'github', label: 'GitHub Repo', href: 'https://github.com/ycoj2309/portfolio-lab' },
       { type: 'pdf',    label: 'Livrable PDF', href: 'https://drive.google.com/file/d/1gA3Y1yFAOinVcGl2WQ3oULv4zDM0mZls/view' },
+      { type: 'data',   label: 'Dataset (Excel)', href: '6%20Projets/NBA%20Scraping/Projet%20NBA%20Salary%20vs%20Performance.xlsx' },
+      { type: 'github', label: 'GitHub Repo', href: 'https://github.com/ycoj2309/portfolio-lab' },
     ],
     en: {
       ctx: 'Identify undervalued NBA players relative to their on-court performance — bridging public salary data with statistical performance metrics.',
@@ -4922,7 +5257,12 @@ const MODULE_DETAILS = {
     domainLabel: { en: 'AI · COGNITIVE AUTOMATION', fr: 'IA · AUTOMATISATION COGNITIVE' },
     statusLabel: { en: 'OPERATIONAL', fr: 'OPÉRATIONNEL' },
     visCap: { en: 'Email → Structured tasks · semantic parsing', fr: 'Email → Tâches structurées · parsing sémantique' },
-    files: [],
+    kpis: [['-2h30', { en:'PER WEEK / USER', fr:'PAR SEMAINE / UTILISATEUR' }], ['100%', { en:'ACTIONABLE TASKS CAPTURED', fr:'TÂCHES ACTIONNABLES CAPTURÉES' }], ['3', { en:'GANTT / TRACKING VIEWS', fr:'VUES GANTT / SUIVI' }]],
+    files: [
+      { type: 'pdf', label: 'Présentation @Todomaking', href: '6%20Projets/Todomaking/Presentation_Todomaking.pdf' },
+      { type: 'pdf', label: 'Gantt — tâches emails', href: '6%20Projets/Todomaking/GanttTachesEmails.pdf' },
+      { type: 'pdf', label: 'Progression comparative', href: '6%20Projets/Todomaking/ProgressionComparative.pdf' },
+    ],
     en: {
       ctx: 'Manual triage of emails / minutes / reports into actionable tasks is repetitive and error-prone — coverage drops over time.',
       obj: 'Build a Dust-based agent that reads any text input and extracts every actionable task with semantic parsing — auditable, deterministic outputs only.',
@@ -4943,8 +5283,10 @@ const MODULE_DETAILS = {
     domainLabel: { en: 'BUSINESS INTELLIGENCE', fr: 'BUSINESS INTELLIGENCE' },
     statusLabel: { en: 'COMPLETED RESEARCH NODE', fr: 'NŒUD DE RECHERCHE COMPLÉTÉ' },
     visCap: { en: 'Olist marketplace · 99,441 orders · funnel & payments', fr: 'Marketplace Olist · 99 441 commandes · funnel & paiements' },
+    kpis: [['99,441', { en:'ORDERS ANALYSED', fr:'COMMANDES ANALYSÉES' }], ['3', { en:'DATASETS JOINED', fr:'DATASETS JOINTS' }], ['4', { en:'DASHBOARD VIEWS', fr:'VUES DE DASHBOARD' }]],
     files: [
-      { type: 'tableau', label: 'Tableau Dashboard', href: 'https://public.tableau.com/app/profile/jahdiel.kinvi/viz/Business_Case_Olist/DashboardOlist?publish=yes' },
+      { type: 'tableau', label: 'Tableau Public — live', href: 'https://public.tableau.com/app/profile/jahdiel.kinvi/viz/Business_Case_Olist/DashboardOlist?publish=yes' },
+      { type: 'pdf',     label: 'Dashboard (PDF)', href: '6%20Projets/Olist%20Dashboard/Assets/Business_Case_Olist.pdf' },
     ],
     en: {
       ctx: 'Brazilian e-commerce marketplace dataset — 99,441 orders covering customers, payments and delivery — full funnel auditing required.',
@@ -4964,11 +5306,14 @@ const MODULE_DETAILS = {
   payfit: {
     color: '#ffb347', glow: 'rgba(255,179,71,.18)', soft: 'rgba(255,179,71,.4)',
     domainLabel: { en: 'AI FOR BUSINESS · GEO/SEO', fr: 'IA POUR BUSINESS · GEO/SEO' },
-    statusLabel: { en: 'COMPLETED RESEARCH NODE', fr: 'NŒUD DE RECHERCHE COMPLÉTÉ' },
+    statusLabel: { en: '★ HACKATHON WINNER', fr: '★ VAINQUEUR DU HACKATHON' },
     visCap: { en: 'LLM visibility audit · 20 simulators · GEO roadmap', fr: 'Audit visibilité LLM · 20 simulateurs · roadmap GEO' },
+    winner: { en: 'WINNER — Hackathon SEO for PayFit · 6 March 2026 · jury: PayFit, Dust, Make, Eugenia School', fr: 'VAINQUEUR — Hackathon SEO for PayFit · 6 mars 2026 · jury : PayFit, Dust, Make, Eugenia School' },
+    kpis: [['#1', { en:'HACKATHON RANKING', fr:'CLASSEMENT DU HACKATHON' }], ['20', { en:'SIMULATORS AUDITED', fr:'SIMULATEURS AUDITÉS' }], ['3', { en:'LLM ENGINES COMPARED', fr:'MOTEURS LLM COMPARÉS' }]],
     files: [
-      { type: 'pdf', label: 'HACKATHON PAYFIT', href: 'https://drive.google.com/file/d/16NWPC7bmb6JkOXP1vo-QRFbco4U_ce3N/view' },
-      { type: 'pdf', label: 'Certificat Vainqueur', href: 'https://drive.google.com/file/d/1Cy-Ej1fx2KlC5eNf0Gl1TFg6lPISyhKU/view' },
+      { type: 'pdf',   label: 'Certificat vainqueur', href: 'https://drive.google.com/file/d/1Cy-Ej1fx2KlC5eNf0Gl1TFg6lPISyhKU/view' },
+      { type: 'pdf',   label: 'Livrable hackathon', href: 'https://drive.google.com/file/d/16NWPC7bmb6JkOXP1vo-QRFbco4U_ce3N/view' },
+      { type: 'agent', label: 'GEO Analyst agent (YAML)', href: '6%20Projets/HACKATHON%20PAYFIT/%C3%A9tapes%20agents%20IA/GEO_Analyst_agent.yaml' },
     ],
     en: {
       ctx: 'Payfit needs to know how it shows up across LLM-driven discovery (ChatGPT, Claude, Gemini) — visibility ≠ classic SEO any more.',
@@ -4990,8 +5335,10 @@ const MODULE_DETAILS = {
     domainLabel: { en: 'AGENTIC COMMERCE', fr: 'COMMERCE AGENTIQUE' },
     statusLabel: { en: 'COMPLETED RESEARCH NODE', fr: 'NŒUD DE RECHERCHE COMPLÉTÉ' },
     visCap: { en: 'BDR Outreach · seller → marketplace fit → 1:1 personalized email', fr: 'BDR Outreach · vendeur → fit marketplace → email 1:1 personnalisé' },
+    kpis: [['2', { en:'END-TO-END CAMPAIGNS', fr:'CAMPAGNES DE BOUT EN BOUT' }], ['100%', { en:'MATCHES EXPLAINED', fr:'MATCHINGS EXPLIQUÉS' }], ['LIVE', { en:'DEPLOYED WEB APP', fr:'WEB APP DÉPLOYÉE' }]],
     files: [
       { type: 'app',    label: 'Live App',                     href: 'https://mirakl.vercel.app/' },
+      { type: 'pdf',    label: 'Plan projet',                  href: '6%20Projets/HACKATHON%20MIRAKL/MIRAKL%20Plan%20Project.pdf' },
       { type: 'github', label: 'GitHub — hackathon-mirakl',    href: 'https://github.com/ycoj2309/hackathon-mirakl' },
       { type: 'github', label: 'GitHub — campaign scripts',    href: 'https://github.com/noahsgds/mirakl/tree/claude/mirakl-campaign-dashboard-qCmaU/scripts' },
       { type: 'pdf',    label: 'Mirakl Nexus (présentation)',  href: 'https://drive.google.com/file/d/1S_RY139Uv99C7hPIAOIdnUA81lBnCFFr/view' },
@@ -5014,10 +5361,54 @@ const MODULE_DETAILS = {
       skills: ['Agentic Systems','Data Enrichment','Personalization','BDR Automation'],
     },
   },
+  safran: {
+    color: '#ff8a5c', glow: 'rgba(255,138,92,.18)', soft: 'rgba(255,138,92,.4)',
+    domainLabel: { en: 'INDUSTRY · MAINTENANCE DATA', fr: 'INDUSTRIE · DONNÉES DE MAINTENANCE' },
+    statusLabel: { en: 'COMPLETED · INTERNSHIP 2025', fr: 'COMPLÉTÉ · STAGE 2025' },
+    visCap: { en: 'AMDEC criticality grid (illustrative) — source documents are Safran-confidential', fr: 'Grille de criticité AMDEC (illustrative) — documents sources confidentiels Safran' },
+    kpis: [['F × G', { en:'AMDEC CRITICALITY SCORING', fr:'COTATION DE CRITICITÉ AMDEC' }], ['CSV', { en:'GMAO DATA EXPORT', fr:'EXPORT DES DONNÉES GMAO' }], ['2025', { en:'AEROSPACE PRODUCTION SITE', fr:'SITE DE PRODUCTION AÉRONAUTIQUE' }]],
+    files: [],
+    en: {
+      ctx: 'Aerospace electromechanical production site preparing to replace its maintenance management software (GMAO / CMMS): unreliable data, low operator adoption, no shared KPIs.',
+      obj: 'Understand the existing tool, collect needs, take part in the benchmark of other Safran sites, prepare the data migration and import into the new database.',
+      results: ['GMAO data exported to CSV and restructured', 'Equipment tree template (typology) built for the new tool', 'Preventive maintenance plans and routines drafted', 'AMDEC criticality analysis on CNC machine components', 'Operating instructions + breakdown intervention reports'],
+      stack: [['GMAO / CMMS',85],['AMDEC',90],['Excel / CSV',85],['Project management',80]],
+      skills: ['Data Migration','Reliability Analysis','Change Management','Industrial Methods'],
+    },
+    fr: {
+      ctx: "Site de production électromécanique aéronautique qui prépare le remplacement de son logiciel de maintenance (GMAO) : données peu fiables, faible adhésion des opérateurs, pas de KPI partagés.",
+      obj: "Comprendre l'outil existant, recueillir les besoins, participer au benchmark des autres sites Safran, préparer la migration des données et l'import dans la nouvelle base.",
+      results: ['Données GMAO exportées en CSV et restructurées', "Trame d'arborescence (typologie) des équipements pour le nouvel outil", 'Plans et gammes de maintenance préventive rédigés', 'Analyse de criticité AMDEC sur des organes de machines CN', "Consignes d'exploitation + rapports d'intervention sur pannes"],
+      stack: [['GMAO',85],['AMDEC',90],['Excel / CSV',85],['Gestion de projet',80]],
+      skills: ['Migration de données','Analyse de fiabilité','Conduite du changement','Méthodes industrielles'],
+    },
+  },
 };
 
 /* ── Per-project canvas visual generators ── */
 const VisualRender = {
+  safran: (ctx, w, h, color) => {
+    /* AMDEC criticality matrix — illustrative (occurrence F × severity G) */
+    ctx.fillStyle = '#040a18'; ctx.fillRect(0,0,w,h);
+    const ox = 70, oy = 40, gw = w - 110, gh = h - 90, n = 5, cw = gw / n, ch = gh / n;
+    for (let f = 1; f <= n; f++) for (let g = 1; g <= n; g++){
+      const crit = f * g, x = ox + (f-1) * cw, y = oy + (n-g) * ch;
+      const a = crit >= 12 ? .55 : crit >= 6 ? .3 : .12;
+      ctx.fillStyle = crit >= 12 ? `rgba(255,90,70,${a})` : crit >= 6 ? `rgba(255,179,71,${a})` : `rgba(74,223,160,${a})`;
+      ctx.fillRect(x + 2, y + 2, cw - 4, ch - 4);
+      ctx.fillStyle = 'rgba(220,235,250,.55)'; ctx.font = '500 10px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+      ctx.fillText(crit, x + cw/2, y + ch/2 + 4);
+    }
+    ctx.textAlign = 'left'; ctx.fillStyle = color; ctx.font = '600 10px JetBrains Mono, monospace';
+    ctx.fillText('AMDEC · CRITICITY = F × G', ox, 26);
+    ctx.fillStyle = 'rgba(170,210,235,.7)'; ctx.font = '500 9px JetBrains Mono, monospace';
+    ctx.fillText('OCCURRENCE (F) →', ox, h - 22);
+    ctx.save(); ctx.translate(30, oy + gh/2 + 50); ctx.rotate(-Math.PI/2); ctx.fillText('SEVERITY (G) →', 0, 0); ctx.restore();
+    [[3,4],[4,3],[4,3.3],[1,5]].forEach(([fx,gy]) => {
+      const x = ox + (fx - .5) * cw, y = oy + (n - gy + .5) * ch;
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI*2); ctx.stroke();
+    });
+  },
   nba: (ctx, w, h, color) => {
     /* Scatter plot stylized: salary X axis, points Y axis */
     ctx.fillStyle = '#040a18'; ctx.fillRect(0,0,w,h);
@@ -5256,9 +5647,28 @@ const researchEl = document.getElementById('research-modal');
 const researchBg = document.getElementById('research-bg');
 const researchClose = document.getElementById('research-close');
 
+/* Modals can be opened from the room or straight from the portal (QUICK VIEW):
+   remember where we came from so closing never strands the visitor in a wrong phase. */
+const MODAL_PHASES = ['research_open','profile_open','finale_open','future_open'];
+function enterModalPhase(phase){
+  if (!MODAL_PHASES.includes(STATE.phase)) STATE._returnPhase = STATE.phase;
+  STATE.phase = phase;
+}
+function leaveModalPhase(){
+  const anyOpen = ['research-modal','profile','finale-modal','future-modal']
+    .some(id => { const el = document.getElementById(id); return el && el.classList.contains('show'); });
+  if (anyOpen) return;
+  STATE.phase = STATE._returnPhase || 'room';
+  STATE._returnPhase = null;
+}
+function isInTransit(){
+  return CINE.active || STATE.phase === 'corridor_drift' || STATE.phase === 'room_arrival' || ROOM_TRANS.active || document.body.classList.contains('transit');
+}
+
 function openResearch(projectId){
   const proj = PROJECTS.find(p => p.id === projectId);
   if (!proj) return;
+  pushPhase(STATE.phase);
   const det = MODULE_DETAILS[projectId];
   const lang = STATE.lang;
   const local = det[lang] || det.en;
@@ -5304,17 +5714,31 @@ function openResearch(projectId){
     const mainImg = galContainer.querySelector('#gal-main-img');
     const counter = galContainer.querySelector('#gal-counter');
     const thumbs = galContainer.querySelectorAll('.gal-thumb');
+    let swapTimer = null;
     function showImg(idx){
       galIdx = (idx + gallery.length) % gallery.length;
-      mainImg.src = gallery[galIdx];
       if (counter) counter.textContent = `${galIdx + 1} / ${gallery.length}`;
       thumbs.forEach((th, i) => th.classList.toggle('active', i === galIdx));
+      const activeThumb = thumbs[galIdx];
+      if (activeThumb && activeThumb.scrollIntoView) activeThumb.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      /* crossfade: fade out, swap source, fade back in once decoded */
+      mainImg.classList.add('swapping');
+      clearTimeout(swapTimer);
+      swapTimer = setTimeout(() => {
+        const src = gallery[galIdx];
+        const reveal = () => mainImg.classList.remove('swapping');
+        mainImg.onload = reveal;
+        mainImg.src = src;
+        if (mainImg.complete) reveal();
+      }, 160);
     }
     galContainer.querySelector('#gal-prev').addEventListener('click', () => showImg(galIdx - 1));
     galContainer.querySelector('#gal-next').addEventListener('click', () => showImg(galIdx + 1));
     thumbs.forEach((th, i) => th.addEventListener('click', () => showImg(i)));
     /* Hide broken Drive images gracefully */
+    let galErrors = 0;
     mainImg.onerror = () => {
+      if (++galErrors >= gallery.length) { mainImg.classList.remove('swapping'); return; }
       const next = (galIdx + 1) % gallery.length;
       if(next !== galIdx) showImg(next);
     };
@@ -5358,7 +5782,7 @@ function openResearch(projectId){
     }
     /* ════ NBA ════ */
     if(pid==='nba'){
-      var d=mkC('SALARY × PERFORMANCE · 508 JOUEURS · PEARSON r=0.815',0.42);
+      var d=mkC(lang==='fr'?'SALAIRE × PERFORMANCE · 508 JOUEURS · PEARSON r=0,815':'SALARY × PERFORMANCE · 508 PLAYERS · PEARSON r=0.815',0.42);
       var c=d.ctx,W=d.W,H=d.H,ml=34,mr=8,mt=13,mb=16,pw=W-ml-mr,ph=H-mt-mb;
       var sd=1337,pts=[];
       function ng(){sd=(sd*1664525+1013904223)>>>0;return sd/4294967296;}
@@ -5385,8 +5809,7 @@ function openResearch(projectId){
     }
     /* ════ OLIST ════ */
     if(pid==='olist'){
-      var mc=vz.querySelector('#research-canvas');if(mc)mc.style.display='none';
-      var d=mkC('TABLEAU DASHBOARD · OLIST · 99 441 COMMANDES · R$16M',0.54);
+      var d=mkC(lang==='fr'?'DASHBOARD TABLEAU · OLIST · 99 441 COMMANDES · R$16M':'TABLEAU DASHBOARD · OLIST · 99,441 ORDERS · R$16M',0.54);
       var c=d.ctx,W=d.W,H=d.H;
       var kpis=[{l:'COMMANDES',v:99441,sx:'',cl:'#4adfa0'},{l:'REVENU',v:16,sx:'M R$',cl:'#4ae3ff'},{l:'LIVRAISON',v:57,sx:'%',cl:'#a060ff'},{l:'PAIEMENT',v:91.2,sx:'%',cl:'#ffb347'}];
       var funnel=[{l:'Commandé',v:100,cl:'#4ae3ff'},{l:'Confirmé',v:87,cl:'#4adfa0'},{l:'Facturé',v:79,cl:'#a060ff'},{l:'Expédié',v:71,cl:'#ffb347'},{l:'Livré',v:57,cl:'#ff6090'}];
@@ -5453,7 +5876,7 @@ function openResearch(projectId){
     }
     /* ════ TODOMAKING ════ */
     if(pid==='todomaking'){
-      var d=mkC('GANTT · DONNÉES RÉELLES · 22 JAN – 05 FÉV 2026',0.58);
+      var d=mkC(lang==='fr'?'GANTT · DONNÉES RÉELLES · 22 JAN – 05 FÉV 2026':'GANTT · REAL DATA · 22 JAN – 05 FEB 2026',0.58);
       var c=d.ctx,W=d.W,H=d.H;
       var tks=[{l:'Node.js+Chrome+Git',s:0,e:1,prog:97,cl:'#4ae3ff'},{l:'Orasio · Pro',s:0,e:1,prog:100,cl:'#4adfa0'},{l:'Prénom bébé',s:0,e:7,prog:65,cl:'#a060ff'},{l:'Retour Orasio',s:1,e:9,prog:20,cl:'#4adfa0'},{l:'Chaînes 01-01',s:1,e:3,prog:70,cl:'#4ae3ff'},{l:'Listes 01-02',s:3,e:5,prog:10,cl:'#4ae3ff'},{l:'Edusign Admin',s:0,e:2,prog:0,cl:'#ff5040'},{l:'BNP Paribas',s:3,e:14,prog:5,cl:'#ffb347'}];
       var tdays=14,ml=58,mr=6,mt=12,mb=14,pw=W-ml-mr,ph=H-mt-mb;
@@ -5472,17 +5895,69 @@ function openResearch(projectId){
       })();
       _dis.push(function(){runT=false;if(rafT)cancelAnimationFrame(rafT);if(d.el.parentNode)d.el.parentNode.removeChild(d.el);});
     }
+    /* ════ H SENTINEL — computer-use agent replay ════ */
+    if(pid==='hsentinel'){
+      var d=mkC(lang==='fr'?'AGENT COMPUTER-USE · RELECTURE ILLUSTRATIVE · BANC IDOR':'COMPUTER-USE AGENT · ILLUSTRATIVE REPLAY · IDOR BENCH',0.6);
+      var c=d.ctx,W=d.W,H=d.H,fs=Math.max(6,Math.min(9,W*0.017));
+      var bx=5,by=5,bw=W*0.6,bh=H-10,pt=by+14;
+      var cards=[[.06,.10],[.52,.10],[.06,.40],[.52,.40],[.06,.70],[.52,.70]];
+      var proven=[],logs=[],tgt=0,cxH=bx+bw/2,cyH=by+bh/2,fromX=cxH,fromY=cyH,tk=0,seg=0,rip=0,done=0;
+      var L1=lang==='fr'?['A cartographie la fiche','B ouvre la fiche de A','rejeu HTTP · similarité ≥ 0,95','agent confirme à l\'écran']:['A maps the record','B opens A\'s record','HTTP replay · similarity ≥ 0.95','agent confirms on screen'];
+      function cardXY(i){var cw=bw*0.42,ch=(bh-20)*0.24;return{x:bx+bw*cards[i][0],y:pt+(bh-20)*cards[i][1],w:cw,h:ch};}
+      var rafS=null,runS=true;
+      (function animS(){if(!runS)return;rafS=requestAnimationFrame(animS);tk++;seg++;
+        c.clearRect(0,0,W,H);c.fillStyle='#010810';c.fillRect(0,0,W,H);
+        /* browser window */
+        c.strokeStyle='rgba(255,92,138,.45)';c.lineWidth=1;rr(c,bx,by,bw,bh,4);c.stroke();
+        c.fillStyle='rgba(255,255,255,.05)';c.fillRect(bx,by,bw,12);
+        ['#ff5f57','#febc2e','#28c840'].forEach(function(col,i){c.fillStyle=col;c.beginPath();c.arc(bx+7+i*7,by+6,2,0,Math.PI*2);c.fill();});
+        c.fillStyle='rgba(170,210,235,.55)';c.font=(fs-1)+'px JetBrains Mono,monospace';c.textAlign='left';c.fillText('hsentinel-banc.vercel.app/fiches',bx+30,by+8.5);
+        for(var i=0;i<6;i++){var q=cardXY(i),pv=proven.indexOf(i)>=0;
+          c.fillStyle=pv?'rgba(255,92,138,.28)':'rgba(255,255,255,.05)';rr(c,q.x,q.y,q.w,q.h,3);c.fill();
+          c.strokeStyle=pv?'#ff5c8a':'rgba(170,210,235,.15)';c.lineWidth=pv?1.2:0.6;rr(c,q.x,q.y,q.w,q.h,3);c.stroke();
+          c.fillStyle='rgba(170,210,235,.25)';c.fillRect(q.x+5,q.y+5,q.w*0.5,2);c.fillRect(q.x+5,q.y+10,q.w*0.32,2);
+          if(pv){c.fillStyle='#ff5c8a';c.font='bold '+(fs-1)+'px JetBrains Mono,monospace';c.fillText(lang==='fr'?'PROUVÉE':'PROVEN',q.x+5,q.y+q.h-5);}}
+        /* agent cursor: ease toward the next record, click, log the evidence */
+        var q2=cardXY(tgt%6),tx=q2.x+q2.w*0.7,ty=q2.y+q2.h*0.5,p=Math.min(1,seg/55),e=1-Math.pow(1-p,3);
+        if(done<6){cxH=fromX+(tx-fromX)*e;cyH=fromY+(ty-fromY)*e;}
+        if(seg===58&&done<6){rip=1;}
+        if(seg===70&&done<6){proven.push(tgt%6);done++;logs.push('#'+done+' · '+L1[(done-1)%4]);logs.push('  → '+(lang==='fr'?'faille '+done+' prouvée':'flaw '+done+' proven'));}
+        if(seg>=95&&done<6){seg=0;fromX=cxH;fromY=cyH;tgt++;}
+        if(rip>0){c.strokeStyle='rgba(255,92,138,'+(1-rip/22)+')';c.lineWidth=1.4;c.beginPath();c.arc(cxH,cyH,3+rip*1.2,0,Math.PI*2);c.stroke();rip++;if(rip>22)rip=0;}
+        var halo=6+Math.sin(tk*0.15)*1.5;c.strokeStyle='rgba(74,227,255,.55)';c.lineWidth=1;c.beginPath();c.arc(cxH,cyH,halo,0,Math.PI*2);c.stroke();
+        c.fillStyle='#dff2ff';c.strokeStyle='#4ae3ff';c.lineWidth=0.8;c.beginPath();c.moveTo(cxH,cyH);c.lineTo(cxH+7,cyH+4);c.lineTo(cxH+3.5,cyH+5);c.lineTo(cxH+2,cyH+9);c.closePath();c.fill();c.stroke();
+        /* evidence log (the code decides) */
+        var lx=bx+bw+8,lw=W-lx-4;
+        c.fillStyle='#ff5c8a';c.font='bold '+fs+'px JetBrains Mono,monospace';c.fillText(lang==='fr'?'VERDICT · LE CODE':'VERDICT · THE CODE',lx,by+9);
+        c.font=(fs-1)+'px JetBrains Mono,monospace';
+        logs.slice(-9).forEach(function(ln,i){c.fillStyle=ln.indexOf('→')>=0?'rgba(255,140,170,.9)':'rgba(170,210,235,.6)';c.fillText(ln.length>34?ln.slice(0,33)+'…':ln,lx,by+22+i*(fs+3));});
+        c.fillStyle='#dff2ff';c.font='300 '+(fs*2.6)+'px JetBrains Mono,monospace';c.fillText(done+' / 6',lx,H-(fs*2.2));
+        c.fillStyle='rgba(170,210,235,.55)';c.font=(fs-1)+'px JetBrains Mono,monospace';
+        c.fillText(done>=6?(lang==='fr'?'0 faux positif · 283 s · 0,215 $':'0 false positive · 283 s · $0.215'):(lang==='fr'?'audit en cours…':'audit running…'),lx,H-6);
+        if(done>=6&&seg>260){proven=[];logs=[];done=0;tgt=0;seg=0;fromX=cxH;fromY=cyH;}
+      })();
+      _dis.push(function(){runS=false;if(rafS)cancelAnimationFrame(rafS);if(d.el.parentNode)d.el.parentNode.removeChild(d.el);});
+    }
     window._lvd=function(){_dis.forEach(function(fn){try{fn();}catch(e){}});};
   })(projectId,visualZone);
 
   /* Build research-data sections + files */
   const dataEl = document.getElementById('research-data');
   const lbls = lang === 'fr'
-    ? { ctx:'CONTEXTE', obj:'OBJECTIF', res:'RÉSULTATS', stack:'STACK TECHNIQUE', skills:'COMPÉTENCES', files: 'RESSOURCES & LIENS' }
-    : { ctx:'CONTEXT', obj:'OBJECTIVE', res:'RESULTS', stack:'TECHNICAL STACK', skills:'SKILLS', files: 'RESOURCES & LINKS' };
+    ? { ctx:'CONTEXTE', obj:'OBJECTIF', res:'RÉSULTATS', stack:'STACK TECHNIQUE', skills:'COMPÉTENCES', files: 'RESSOURCES & LIENS', kpis: t('r_kpis') }
+    : { ctx:'CONTEXT', obj:'OBJECTIVE', res:'RESULTS', stack:'TECHNICAL STACK', skills:'SKILLS', files: 'RESOURCES & LINKS', kpis: t('r_kpis') };
+  const winnerHtml = det.winner ? `
+    <section class="r-section">
+      <div class="r-highlight"><span class="rh-ico" aria-hidden="true">★</span><span>${det.winner[lang] || det.winner.en}</span></div>
+    </section>` : '';
+  const kpiHtml = (det.kpis && det.kpis.length) ? `
+    <section class="r-section">
+      <span class="r-lbl">${lbls.kpis}</span>
+      <div class="r-kpis">${det.kpis.map(([v, l]) => `<div class="r-kpi"><div class="k-val">${v}</div><div class="k-lbl">${l[lang] || l.en}</div></div>`).join('')}</div>
+    </section>` : '';
   let filesHtml = '';
   if (det.files && det.files.length > 0){
-    const iconMap = { github: '⌬', pdf: '◐', loom: '▶', tableau: '◢', app: '◈', other: '→' };
+    const iconMap = { github: '⌬', pdf: '◐', loom: '▶', tableau: '◢', app: '◈', data: '▦', agent: '✦', other: '→' };
     filesHtml = `
       <section class="r-section">
         <span class="r-lbl">${lbls.files}</span>
@@ -5490,7 +5965,15 @@ function openResearch(projectId){
       </section>
     `;
   }
-  dataEl.innerHTML = `
+  const appHtml = det.app ? `
+    <section class="r-section">
+      <a class="r-app-cta" href="${det.app.href}" target="_blank" rel="noopener">
+        <span class="r-app-dot" aria-hidden="true"></span>
+        <span class="r-app-txt"><strong>${det.app[lang] || det.app.en}</strong><small>${det.app.note[lang] || det.app.note.en}</small></span>
+        <span class="r-app-arrow" aria-hidden="true">↗</span>
+      </a>
+    </section>` : '';
+  dataEl.innerHTML = `${appHtml}${winnerHtml}${kpiHtml}
     <section class="r-section">
       <span class="r-lbl">${lbls.ctx}</span>
       <p class="r-txt">${local.ctx}</p>
@@ -5518,11 +6001,25 @@ function openResearch(projectId){
   const footBtn = document.getElementById('research-github');
   if (footBtn) footBtn.style.display = 'none';
 
+  dataEl.scrollTop = 0;
+  /* replay the entrance cascade even when switching project while the modal is open */
+  const wasOpen = researchEl.classList.contains('show');
+  if (wasOpen){ researchEl.classList.remove('show'); void researchEl.offsetWidth; }
+  enterModalPhase('research_open');
+  if (STATE.roomEntered){
+    const fd = moduleMeshes.find(m => m.userData.spec.project.id === projectId);
+    if (fd) STATE.camFocus = fd;
+  }
   researchEl.classList.add('show');
-  STATE.phase = 'research_open';
   Audio.cabinOpen();
   setTimeout(() => Audio.blip(2200, 0.08, 'sine', 0.1), 250);
+  if (!(window.Autopilot && Autopilot.running)){
+    const spoken = (proj.desc_fr && lang === 'fr' ? proj.desc_fr : proj.desc_en).replace(/^★\s*/, '').split(' · ')[0];
+    Audio.voice(proj.title.replace(/—/g, ',') + '. ' + spoken + '.');
+  }
+  trackProjectVisit(projectId);
   refreshNavBack();
+  refreshNavHistory();
 }
 
 /* Single-image fallback (kept for projects without gallery yet) */
@@ -5531,8 +6028,10 @@ function realVisFallback(projectId){
 }
 
 function closeResearch(){
+  if (!researchEl.classList.contains('show')) return;
   researchEl.classList.remove('show');
-  STATE.phase = 'room';
+  STATE.camFocus = null;
+  leaveModalPhase();
   Audio.blip(880, 0.06, 'sine', 0.08);
   if(window._lvd){window._lvd();window._lvd=null;}
   /* Close the door behind the modal */
@@ -5542,6 +6041,7 @@ function closeResearch(){
     setTimeout(() => closeDoor(d), 280);
   }
   refreshNavBack();
+  refreshNavHistory();
 }
 window.openResearch = openResearch;
 window.closeResearch = closeResearch;
@@ -5580,12 +6080,12 @@ function refreshAnalytics(){
   const profEl  = document.getElementById('a-profile');
   const langEl  = document.getElementById('a-lang');
   const visited = VISITED_PROJECTS.size;
-  const total   = PROJECTS.length; // 4 or 5
+  const total   = PROJECTS.length;
   if (timeEl)  timeEl.textContent  = fmtElapsed(Date.now() - SESSION_START);
   if (modEl)   modEl.textContent   = `${visited} / ${total}`;
   if (barEl)   barEl.style.width   = `${Math.round((visited / total) * 100)}%`;
   if (crateEl) crateEl.textContent = `${CRATE_OPEN_COUNT}×`;
-  if (profEl)  profEl.textContent  = PROFILE_SCANNED ? '✓ OUI' : '—';
+  if (profEl)  profEl.textContent  = PROFILE_SCANNED ? t('an_yes') : '—';
   if (langEl)  langEl.textContent  = (STATE.lang || 'en').toUpperCase();
 }
 
@@ -5609,17 +6109,20 @@ function closeAnalyticsPanel(){
    PROJECT SHELF — miniature catalog
    ════════════════════════════════════════════════════════════════════════════ */
 const SHELF_META = {
-  nba:     { color: '#4ae3ff', glyph: '⬡', domain: 'DATA · ANALYTICS' },
-  olist:   { color: '#6ee7b7', glyph: '◈', domain: 'DATA · BI' },
-  payfit:  { color: '#ffb347', glyph: '◐', domain: 'AI · GEO/SEO' },
-  mirakl:  { color: '#a78bfa', glyph: '◆', domain: 'AGENTIC AI' },
+  hsentinel:  { color: '#ff5c8a', glyph: '⌖', domain: 'COMPUTER-USE AI · SECURITY' },
+  payfit:     { color: '#ffb347', glyph: '◐', domain: 'AI · GEO/SEO' },
+  mirakl:     { color: '#a78bfa', glyph: '◆', domain: 'AGENTIC AI' },
+  todomaking: { color: '#b084ff', glyph: '✦', domain: 'AI AGENT' },
+  nba:        { color: '#4ae3ff', glyph: '⬡', domain: 'DATA · ANALYTICS' },
+  olist:      { color: '#6ee7b7', glyph: '◈', domain: 'DATA · BI' },
+  safran:     { color: '#ff8a5c', glyph: '⚙', domain: 'INDUSTRY · GMAO' },
 };
 
 function buildProjectShelf(){
   const grid = document.getElementById('proj-shelf-grid');
   if (!grid) return;
   grid.innerHTML = '';
-  PROJECTS.filter(p => SHELF_META[p.id]).forEach(proj => {
+  Object.keys(SHELF_META).map(id => PROJECTS.find(p => p.id === id)).filter(Boolean).forEach(proj => {
     const meta  = SHELF_META[proj.id];
     const imgs  = (ASSETS.galleries && ASSETS.galleries[proj.id]) || [];
     const thumb = imgs[0] || '';
@@ -5627,16 +6130,21 @@ function buildProjectShelf(){
 
     const card = document.createElement('div');
     card.className = 'proj-card';
+    card.dataset.pid = proj.id;
     card.style.setProperty('--card-color', meta.color);
     card.style.setProperty('--card-glow', meta.color + '33');
     card.innerHTML = `
       <div class="proj-card-thumb">
         ${thumb ? `<img src="${thumb}" alt="${proj.title}" loading="lazy">` : ''}
         <div class="proj-card-fallback" style="color:${meta.color};opacity:${thumb ? 0 : .55}">${meta.glyph}</div>
+        ${proj.winner ? `<span class="proj-card-badge">★ ${STATE.lang === 'fr' ? 'VAINQUEUR' : 'WINNER'}</span>` : ''}
+        ${(MODULE_DETAILS[proj.id] && MODULE_DETAILS[proj.id].app) ? `<a class="proj-card-app" href="${MODULE_DETAILS[proj.id].app.href}" target="_blank" rel="noopener" onclick="event.stopPropagation()">▶ ${STATE.lang === 'fr' ? "OUVRIR L'APP" : 'OPEN APP'}</a>` : ''}
+        ${visited ? `<span class="proj-card-visited">✓ ${STATE.lang === 'fr' ? 'VU' : 'SEEN'}</span>` : ''}
       </div>
       <div class="proj-card-info">
-        <div class="proj-card-title">${proj.title}${visited ? ' ✓' : ''}</div>
+        <div class="proj-card-title">${proj.title}</div>
         <div class="proj-card-domain">${meta.domain}</div>
+        <div class="proj-card-desc">${(STATE.lang === 'fr' ? proj.desc_fr : proj.desc_en).replace(/^★\s*/, '')}</div>
       </div>
     `;
     card.addEventListener('click', () => {
@@ -5649,7 +6157,7 @@ function buildProjectShelf(){
 
 function openProjShelf(){
   const shelf = document.getElementById('proj-shelf');
-  if (!shelf) return;
+  if (!shelf || isInTransit()) return;
   closeAnalyticsPanel();
   buildProjectShelf();
   shelf.classList.add('show');
@@ -5666,11 +6174,12 @@ function trackProjectVisit(projectId){
   /* Reveal MISSION button once at least 1 project visited */
   const btnFin = document.getElementById('btn-finale');
   const finTrig = document.getElementById('finale-trigger');
-  if (VISITED_PROJECTS.size >= 1){
+  if (VISITED_PROJECTS.size >= 1 && STATE.roomEntered && document.getElementById('btn-future').classList.contains('show')){
     if (btnFin && !btnFin.classList.contains('show')) btnFin.classList.add('show');
     if (finTrig && !finTrig.classList.contains('show')) finTrig.classList.add('show');
   }
-  /* Subtle pulse when all 5 are visited */
+  if (document.getElementById('analytics-panel').classList.contains('show')) refreshAnalytics();
+  /* Subtle pulse when every project has been visited */
   if (VISITED_PROJECTS.size >= PROJECTS.length && !finaleEverShown){
     if (btnFin){
       btnFin.style.boxShadow = '0 0 18px rgba(176,132,255,.6)';
@@ -5694,18 +6203,19 @@ function openFinale(){
   if (!m) return;
   pushPhase(STATE.phase);
   m.classList.add('show');
-  STATE.phase = 'finale_open';
+  enterModalPhase('finale_open');
   finaleEverShown = true;
   Audio.chirp(220, 880, 1.4, 0.18);
-  setTimeout(() => Audio.voice(STATE.lang === 'fr' ? 'Transmission entrante. Mission accomplie.' : 'Transmission inbound. Mission complete.'), 320);
+  setTimeout(() => Audio.voice(t('voice_finale')), 320);
   refreshNavBack();
   refreshNavHistory();
 }
 function closeFinale(){
   const m = document.getElementById('finale-modal');
   if (!m) return;
+  if (!m.classList.contains('show')) return;
   m.classList.remove('show');
-  STATE.phase = 'room';
+  leaveModalPhase();
   Audio.blip(880, 0.06, 'sine', 0.08);
   refreshNavBack();
   refreshNavHistory();
@@ -5728,17 +6238,18 @@ function openFuture(){
   if (!m) return;
   pushPhase(STATE.phase);
   m.classList.add('show');
-  STATE.phase = 'future_open';
+  enterModalPhase('future_open');
   Audio.cabinOpen();
-  setTimeout(() => Audio.voice(STATE.lang === 'fr' ? 'Chambre future déverrouillée. Nœuds entrants en attente.' : 'Future chamber unlocked. Incoming nodes pending.'), 320);
+  setTimeout(() => Audio.voice(t('voice_future')), 320);
   refreshNavBack();
   refreshNavHistory();
 }
 function closeFuture(){
   const m = document.getElementById('future-modal');
   if (!m) return;
+  if (!m.classList.contains('show')) return;
   m.classList.remove('show');
-  STATE.phase = 'room';
+  leaveModalPhase();
   Audio.blip(880, 0.06, 'sine', 0.08);
   refreshNavBack();
   refreshNavHistory();
@@ -5765,13 +6276,20 @@ if (btnAnalyticsEl) btnAnalyticsEl.addEventListener('click', openAnalyticsPanel)
 const projShelfCloseEl   = document.getElementById('proj-shelf-close');
 const analyticsCloseEl   = document.getElementById('analytics-close');
 if (projShelfCloseEl)  projShelfCloseEl.addEventListener('click', closeProjShelf);
+const quickToggleEl = document.getElementById('quick-toggle');
+if (quickToggleEl) quickToggleEl.addEventListener('click', (e) => {
+  e.stopPropagation();
+  Audio.ensure();
+  const shelf = document.getElementById('proj-shelf');
+  if (shelf.classList.contains('show')) closeProjShelf(); else openProjShelf();
+});
 if (analyticsCloseEl)  analyticsCloseEl.addEventListener('click', closeAnalyticsPanel);
 
 /* Close panels on outside click */
 document.addEventListener('click', (e) => {
   const shelf  = document.getElementById('proj-shelf');
   const aPanel = document.getElementById('analytics-panel');
-  if (shelf  && shelf.classList.contains('show')  && !shelf.contains(e.target)  && e.target !== btnProjectsEl)  closeProjShelf();
+  if (shelf  && shelf.classList.contains('show')  && !shelf.contains(e.target)  && !e.target.closest('#btn-projects,#quick-toggle,.research,.finale,.future-modal'))  closeProjShelf();
   if (aPanel && aPanel.classList.contains('show') && !aPanel.contains(e.target) && e.target !== btnAnalyticsEl) closeAnalyticsPanel();
 }, true);
 
@@ -5782,12 +6300,14 @@ if (futureTriggerEl) futureTriggerEl.addEventListener('click', openFuture);
 if (finaleTriggerEl) finaleTriggerEl.addEventListener('click', openFinale);
 
 function revealHudAux(){
-  if (btnFinaleEl)    btnFinaleEl.classList.add('show');
+  /* PROJECTS lives in the always-visible QUICK VIEW pill; MISSION waits for a first visit */
   if (btnFutureEl)    btnFutureEl.classList.add('show');
-  if (btnProjectsEl)  btnProjectsEl.classList.add('show');
   if (btnAnalyticsEl) btnAnalyticsEl.classList.add('show');
   if (futureTriggerEl) futureTriggerEl.classList.add('show');
-  if (finaleTriggerEl) finaleTriggerEl.classList.add('show');
+  if (VISITED_PROJECTS.size > 0){
+    if (btnFinaleEl)     btnFinaleEl.classList.add('show');
+    if (finaleTriggerEl) finaleTriggerEl.classList.add('show');
+  }
 }
 window.revealHudAux = revealHudAux;
 
@@ -5825,6 +6345,7 @@ function navHistoryBack(){
   if (phase === 'future_open'){ closeFuture(); return; }
   /* Otherwise: room → restart */
   if (phase === 'room'){ restartExperience(); return; }
+  if (phase === 'idle' && document.getElementById('proj-shelf').classList.contains('show')){ closeProjShelf(); return; }
 }
 
 function refreshNavHistory(){
@@ -5845,25 +6366,11 @@ if (navHistoryBtn){
 }
 
 /* Hook into modal opens to track + refresh */
-const _origOpenResearch = window.openResearch;
-window.openResearch = function(id){
-  pushPhase(STATE.phase);
-  _origOpenResearch(id);
-  trackProjectVisit(id);
-  refreshNavHistory();
-};
 const _origOpenProfile = window.openProfile;
 if (_origOpenProfile){
   window.openProfile = function(){
     pushPhase(STATE.phase);
     _origOpenProfile();
-    refreshNavHistory();
-  };
-}
-const _origCloseResearch = window.closeResearch;
-if (_origCloseResearch){
-  window.closeResearch = function(){
-    _origCloseResearch();
     refreshNavHistory();
   };
 }
@@ -5902,6 +6409,33 @@ function generateSteamSvgPuffs(){
    12. RENDER LOOP
    ════════════════════════════════════════════════════════════════════════════ */
 let prevT = performance.now() / 1000;
+const CAM_LOOK = new THREE.Vector3(0, 1.0, ROOM_Z + 8), CAM_LOOK_GOAL = new THREE.Vector3();
+const _focusV = new THREE.Vector3(), _focusDir = new THREE.Vector3();
+const _rv = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+const reticleEl = document.getElementById('holo-reticle');
+function updateReticle(){
+  const d = STATE.hoverModule;
+  if (!reticleEl) return;
+  if (!d || STATE.phase !== 'room' || STATE.camFocus){ reticleEl.classList.remove('on'); reticleEl._for = null; return; }
+  d.getWorldPosition(_rv[0]);
+  _rv[1].setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(HOLO_W * 0.5 * d.scale.x).add(_rv[0]);
+  _rv[2].setFromMatrixColumn(camera.matrixWorld, 1).multiplyScalar(HOLO_H * 0.5 * d.scale.y).add(_rv[0]);
+  const W = window.innerWidth, H = window.innerHeight;
+  const P = v => { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; };
+  const c = P(_rv[0]), r = P(_rv[1]), u = P(_rv[2]);
+  const hw = Math.abs(r[0] - c[0]) + 10, hh = Math.abs(c[1] - u[1]) + 10;
+  reticleEl.style.left = (c[0] - hw) + 'px'; reticleEl.style.top = (c[1] - hh) + 'px';
+  reticleEl.style.width = (hw * 2) + 'px'; reticleEl.style.height = (hh * 2) + 'px';
+  if (reticleEl._for !== d){
+    reticleEl._for = d;
+    const p = d.userData.spec.project;
+    reticleEl.style.setProperty('--rc', '#' + d.userData.spec.color.toString(16).padStart(6, '0'));
+    reticleEl.querySelector('.rt-lbl').textContent = (STATE.lang === 'fr' ? '◎ CIBLE VERROUILLÉE · ' : '◎ TARGET LOCKED · ') + p.title.split(' — ')[0].toUpperCase();
+    reticleEl.querySelector('.rt-sub').textContent = STATE.lang === 'fr' ? 'CLIQUEZ POUR OUVRIR' : 'CLICK TO OPEN';
+    reticleEl.classList.remove('on'); void reticleEl.offsetWidth;
+  }
+  reticleEl.classList.add('on');
+}
 
 function tick(){
   const now = performance.now() / 1000;
@@ -6014,7 +6548,7 @@ function tick(){
 
   /* ── CORRIDOR DRIFT — leads into room transition ── */
   if (STATE.phase === 'corridor_drift'){
-    camera.position.z -= dt * 14;
+    camera.position.z -= dt * 21;
     camera.position.x = Math.sin(now * 0.4) * 0.15;
     camera.position.y = Math.sin(now * 0.32) * 0.1;
     camera.lookAt(0, 0, camera.position.z - 10);
@@ -6067,7 +6601,7 @@ function tick(){
   }
 
   /* ── ROOM IDLE — orbit the cabin slowly, parallax ── */
-  if (STATE.phase === 'room' || STATE.phase === 'profile_open'){
+  if (STATE.roomEntered && (STATE.phase === 'room' || MODAL_PHASES.includes(STATE.phase))){
     // camera idle breathing + slight orbit response to mouse
     const bobX = Math.sin(now * 0.3) * 0.15 + pointer.x * 0.4;
     const bobY = Math.sin(now * 0.22) * 0.1 + pointer.y * 0.2;
@@ -6076,10 +6610,21 @@ function tick(){
     const targetX = portraitOffset + bobX;
     const targetY = 1.2 + bobY;
     const targetZ = ROOM_Z + 14;
-    camera.position.x = lerp(camera.position.x, targetX, 0.04);
-    camera.position.y = lerp(camera.position.y, targetY, 0.04);
-    camera.position.z = lerp(camera.position.z, targetZ, 0.04);
-    camera.lookAt(0, 1.0, ROOM_Z + 8);
+    let tx = targetX, ty = targetY, tz = targetZ;
+    CAM_LOOK_GOAL.set(0, 1.0, ROOM_Z + 8);
+    if (STATE.camFocus){
+      /* fly-in: stop in front of the selected hologram, looking straight at it */
+      STATE.camFocus.getWorldPosition(_focusV);
+      _focusDir.set(targetX, targetY, targetZ).sub(_focusV).normalize();
+      tx = _focusV.x + _focusDir.x * 4.4; ty = _focusV.y + _focusDir.y * 4.4 + 0.2; tz = _focusV.z + _focusDir.z * 4.4;
+      CAM_LOOK_GOAL.copy(_focusV);
+    }
+    const k = STATE.camFocus ? 0.06 : 0.04;
+    camera.position.x = lerp(camera.position.x, tx, k);
+    camera.position.y = lerp(camera.position.y, ty, k);
+    camera.position.z = lerp(camera.position.z, tz, k);
+    CAM_LOOK.lerp(CAM_LOOK_GOAL, k * 1.4);
+    camera.lookAt(CAM_LOOK);
     /* CIU-01 — descent / vibration / retraction state machine */
     if (CIU_STATE.phase === 'descending'){
       const t0 = now - CIU_STATE.descendStart;
@@ -6136,7 +6681,7 @@ function tick(){
         activationRing.material.opacity = 0;
         activationRing.scale.set(1, 1, 1);
         Audio.chirp(180, 720, 1.4, 0.22);
-        setTimeout(() => Audio.voice(STATE.lang === 'fr' ? 'Noyau cognitif activé.' : 'Cognitive core online.'), 200);
+        setTimeout(() => Audio.voice(t('voice_core')), 200);
         /* Reveal crate + contacts in same dramatic flow */
         crateGroup.userData.activated = true;
         crateGroup.userData.activationTime = now + 1.0;
@@ -6144,12 +6689,7 @@ function tick(){
         contactGroup.userData.activationTime = now + 1.4;
         /* Reveal HUD aux buttons: ◆ FUTURE chamber appears now;
            ★ MISSION appears after first project visited (via trackProjectVisit) */
-        setTimeout(() => {
-          const btnFut = document.getElementById('btn-future');
-          const futTrig = document.getElementById('future-trigger');
-          if (btnFut) btnFut.classList.add('show');
-          if (futTrig) futTrig.classList.add('show');
-        }, 1800);
+        setTimeout(() => { if (STATE.roomEntered) revealHudAux(); }, 1800);
       }
     }
 
@@ -6201,22 +6741,35 @@ function tick(){
       const p = Math.max(0, Math.min(1, t0 / 1.5));
       const ep = easeOut(p);
       setOpacity(modulesGroup, ep);
+      const nH = moduleMeshes.length;
       moduleMeshes.forEach((door, i) => {
-        const baseAng = door.userData.baseAng;
-        const ang = baseAng + now * 0.04;
-        const r = ORBIT_RADIUS;
-        const x = Math.cos(ang) * r;
-        const z = Math.sin(ang) * r;
-        const y = door.userData.baseY + Math.sin(now * 0.6 + i) * 0.12;
-        door.position.set(x, y, z);
-        door.lookAt(0, y, 0);
+        const sl = holoSlot(i, nH, now);
+        /* staggered arrival: each hologram rises from its projector */
+        const arrive = easeOut(Math.max(0, Math.min(1, (t0 - i * 0.12) / 1.1)));
+        const y = sl.y + Math.sin(now * 0.6 + i * 1.3) * 0.1 - (1 - arrive) * 1.2;
+        door.position.set(sl.x, y, sl.z);
+        door.lookAt(camera.position);
         const isHover = door === STATE.hoverModule;
+        door.rotation.z += Math.sin(now * 0.5 + i) * 0.015;
         if (door.userData.openState === 'closed'){
-          const pulse = isHover ? 0.95 : 0.5 + Math.sin(now * 1.2 + i) * 0.15;
-          door.userData.accents.forEach(a => { a.material.opacity = pulse; });
-          const target = isHover ? 1.06 : 1;
-          door.scale.setScalar(lerp(door.scale.x, target, 0.08));
+          const pulse = isHover ? 1 : 0.45 + Math.sin(now * 1.4 + i) * 0.2;
+          door.userData.accents.forEach(a => { a.material.opacity = pulse * ep; });
+          const target = (isHover ? 1.12 : 1) * (0.6 + 0.4 * arrive) * (window.innerWidth < window.innerHeight ? 0.62 : 1);
+          door.scale.setScalar(lerp(door.scale.x, target, 0.1));
+          door.userData.innerGlow.material.opacity = isHover ? 0.08 + Math.sin(now * 8) * 0.03 : 0;
         }
+      });
+      holoBeams.forEach((b, i) => {
+        const pa = b.line.geometry.attributes.position.array, d = b.door.position;
+        pa[0] = 0; pa[1] = 0; pa[2] = 0;
+        pa[3] = d.x; pa[4] = d.y - HOLO_H * 0.5 * b.door.scale.y - 0.55; pa[5] = d.z;
+        b.line.geometry.attributes.position.needsUpdate = true;
+        const hov = b.door === STATE.hoverModule;
+        b.line.material.opacity = (hov ? 0.85 : 0.22 + Math.sin(now * 2 + i) * 0.08) * ep;
+        const k = (now * (hov ? 0.9 : 0.35) + i * 0.17) % 1;
+        b.pulse.position.set(pa[3] * k, pa[4] * k, pa[5] * k);
+        b.pulse.material.opacity = Math.sin(k * Math.PI) * 0.95 * ep;
+        b.pulse.scale.setScalar(hov ? 1.6 : 1);
       });
     }
 
@@ -6315,6 +6868,7 @@ function tick(){
       checkRoomHover();
       pointerNeedsCheck = false;
     }
+    updateReticle();
   }
 
   /* ── ALWAYS ANIMATE ── */
@@ -6356,6 +6910,124 @@ function tick(){
   renderer.render(scene, camera);
   requestAnimationFrame(tick);
 }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   AUTOPILOT — a computer-use style agent browses the portfolio on its own
+   (same principle as H Sentinel: it sees the page, moves, clicks; any real
+   click or key press hands control back to the visitor)
+   ════════════════════════════════════════════════════════════════════════════ */
+const Autopilot = (() => {
+  let running = false, abort = false, cur = null, bubble = null, x = 0, y = 0;
+  const btn = document.getElementById('autopilot-toggle');
+  const L = (en, fr) => STATE.lang === 'fr' ? fr : en;
+  function wait(ms){ return new Promise((res, rej) => setTimeout(() => abort ? rej(new Error('abort')) : res(), ms)); }
+  function ensure(){
+    if (cur) return;
+    cur = document.createElement('div'); cur.id = 'ap-cursor'; cur.setAttribute('aria-hidden', 'true');
+    cur.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 2l17 9.5-7.2 1.8L9.5 21z" stroke-linejoin="round"/></svg><span class="ap-bubble"></span>';
+    document.body.appendChild(cur); bubble = cur.querySelector('.ap-bubble');
+  }
+  function say(msg){ bubble.classList.remove('show'); void bubble.offsetWidth; bubble.textContent = 'agent › ' + msg; bubble.classList.add('show'); }
+  function place(px, py, dur){
+    cur.style.transition = 'opacity .35s ease, transform ' + dur + 'ms cubic-bezier(.45,0,.2,1)';
+    cur.style.transform = `translate(${px}px,${py}px)`;
+    cur.classList.toggle('flip', px > window.innerWidth - 300);
+    x = px; y = py;
+  }
+  async function moveTo(el, msg){
+    if (!el) throw new Error('abort');
+    if (msg) say(msg);
+    const r = el.getBoundingClientRect();
+    const tx = r.left + Math.min(r.width * 0.5, 120), ty = r.top + r.height * 0.55;
+    const dist = Math.hypot(tx - x, ty - y), dur = Math.max(450, Math.min(1100, dist * 1.1));
+    place(tx, ty, dur);
+    el.classList.add('ap-focus');
+    await wait(dur + 120);
+  }
+  async function click(el){
+    cur.classList.add('clicking');
+    const rp = document.createElement('div'); rp.className = 'ap-ripple'; rp.style.left = x + 'px'; rp.style.top = y + 'px';
+    document.body.appendChild(rp); setTimeout(() => rp.remove(), 750);
+    Audio.blip(1900, 0.04, 'sine', 0.07);
+    await wait(170);
+    cur.classList.remove('clicking'); el.classList.remove('ap-focus');
+    el.click();
+    await wait(380);
+  }
+  async function readModal(ms){
+    const data = document.getElementById('research-data');
+    await wait(700);
+    if (data) data.scrollTo({ top: data.scrollHeight * 0.45, behavior: 'smooth' });
+    await wait(ms / 2);
+    if (data) data.scrollTo({ top: data.scrollHeight, behavior: 'smooth' });
+    await wait(ms / 2);
+  }
+  async function visit(id, msg, ms){
+    const shelf = document.getElementById('proj-shelf');
+    if (!shelf.classList.contains('show')){
+      await moveTo(document.getElementById('quick-toggle'), L('opening quick view', "ouverture de l'accès rapide"));
+      await click(document.getElementById('quick-toggle'));
+      await wait(500);
+    }
+    const card = [...document.querySelectorAll('.proj-card')].find(c => c.dataset.pid === id);
+    await moveTo(card, msg);
+    await click(card);
+    await wait(500);
+    const next = document.getElementById('gal-next');
+    if (next && next.offsetParent){ await moveTo(next, L('checking the evidence', 'je vérifie les preuves')); await click(next); }
+    say(L('reading results', 'lecture des résultats'));
+    await readModal(ms);
+    await moveTo(document.getElementById('research-close'), L('next node', 'nœud suivant'));
+    await click(document.getElementById('research-close'));
+    await wait(350);
+  }
+  async function run(){
+    ensure();
+    running = true; abort = false; btn.setAttribute('aria-pressed', 'true');
+    document.querySelectorAll('.ap-focus').forEach(e => e.classList.remove('ap-focus'));
+    place(window.innerWidth * 0.5, window.innerHeight * 0.62, 10);
+    await wait(30); cur.classList.add('on');
+    say(L('computer-use agent online · I drive, you watch', 'agent computer-use en ligne · je pilote, vous regardez'));
+    Audio.voice(t('voice_autopilot'));
+    await wait(2200);
+    try {
+      await visit('hsentinel', L('inspecting H Sentinel — agents like me', 'inspection de H Sentinel — des agents comme moi'), 4200);
+      await visit('payfit', L('opening the hackathon win', 'ouverture de la victoire au hackathon'), 3400);
+      await visit('mirakl', L('agentic commerce pipeline', 'pipeline de commerce agentique'), 2600);
+      if (!document.getElementById('proj-shelf').classList.contains('show')){
+        await moveTo(document.getElementById('quick-toggle'), L('back to the dossier', 'retour au dossier'));
+        await click(document.getElementById('quick-toggle'));
+        await wait(400);
+      }
+      const cv = document.querySelector('.shelf-link.primary');
+      await moveTo(cv, L('next step for you: download the CV', 'prochaine étape pour vous : le CV'));
+      Audio.voice(t('voice_autopilot_end'));
+      await wait(3200);
+    } catch(e) { /* handed back to the visitor */ }
+    stop(true);
+  }
+  function stop(quiet){
+    abort = true; running = false;
+    if (btn) btn.setAttribute('aria-pressed', 'false');
+    document.querySelectorAll('.ap-focus').forEach(e => e.classList.remove('ap-focus'));
+    if (cur){ if (!quiet) say(L('control handed back to you', 'je vous rends la main')); setTimeout(() => cur && cur.classList.remove('on'), quiet ? 0 : 900); }
+  }
+  /* any genuine interaction hands control back */
+  ['pointerdown', 'keydown', 'wheel'].forEach(ev => window.addEventListener(ev, (e) => {
+    if (!running || !e.isTrusted) return;
+    if (e.target && e.target.closest && e.target.closest('#autopilot-toggle')) return;
+    stop(false);
+  }, true));
+  if (btn) btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    Audio.ensure();
+    if (running){ stop(false); return; }
+    if (isInTransit()) return;
+    run();
+  });
+  return { run, stop, get running(){ return running; } };
+})();
+window.Autopilot = Autopilot;
 
 applyI18n();
 refreshSoundUI();
