@@ -34,7 +34,12 @@ sk = re.sub(r'\n\s*/\*[^\n]*\*/', '', sk)
 sk = re.sub(r'\n\s*geomFactory:[^\n]*', '', sk)
 parts.append(sk)
 a = re.search(r'<script id="assets-data" type="application/json">(.*?)</script>', src, re.S)
-parts.append('const LOGOS = ' + json.dumps(json.loads(a.group(1))['logos']) + ';')
+logos = json.loads(a.group(1))['logos']
+# logos du dossier logos/ pour les compétences qui n'en avaient pas
+EXTRA = {'SQL': 'logos/SQL%20logo.webp', 'Tableau': 'logos/image%20tableau%20logo.jpeg', 'APIFY': 'logos/Apify_Logo.svg.png'}
+for k, v in EXTRA.items():
+    logos.setdefault(k, v)
+parts.append('const LOGOS = ' + json.dumps(logos) + ';')
 data = '\n'.join(parts)
 
 tpl = (HERE / 'template.html').read_text(encoding='utf-8')
