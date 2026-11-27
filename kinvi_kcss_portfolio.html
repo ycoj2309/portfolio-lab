@@ -977,6 +977,42 @@ html,body{background:var(--bg-0)}
 .finale-rank:empty{display:none}
 .confetti{position:fixed;width:7px;height:12px;z-index:96;pointer-events:none;animation:confetti 1.8s cubic-bezier(.2,.6,.4,1) forwards}
 @keyframes confetti{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+/* ── Story in 3 steps ── */
+.story{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:16px}
+.story-rail{position:absolute;left:8%;right:8%;top:4px;height:2px;background:linear-gradient(90deg,var(--mod-color-soft,rgba(74,200,255,.3)),rgba(255,255,255,.06));overflow:visible}
+.story-orb{position:absolute;top:50%;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 10px #fff,0 0 22px var(--mod-color,var(--cyan)),0 0 44px var(--mod-color,var(--cyan));opacity:0}
+.research.show .story-orb{animation:orb-run 2.4s var(--e-io) .55s forwards,orb-pulse 1.6s ease-in-out 3s infinite}
+@keyframes orb-run{0%{left:0;opacity:0}8%{opacity:1}100%{left:100%;opacity:1}}
+@keyframes orb-pulse{50%{box-shadow:0 0 14px #fff,0 0 30px var(--mod-color,var(--cyan)),0 0 60px var(--mod-color,var(--cyan))}}
+.st{position:relative;padding:12px 12px 14px;border:1px solid rgba(255,255,255,.08);border-radius:40px 40px 4px 4px;background:rgba(2,8,18,.35);display:flex;flex-direction:column;gap:7px;min-height:120px}
+.st::after{content:'';position:absolute;left:8%;right:8%;bottom:-14px;height:12px;border-radius:50%;background:radial-gradient(ellipse at center,var(--mod-color,var(--cyan)),transparent 70%);opacity:0;filter:blur(4px)}
+.st .st-n{font-size:8.5px;letter-spacing:.26em;color:var(--ink-soft);text-align:center}
+.st p{font-size:10.5px;line-height:1.5;color:var(--ink-dim);text-align:center;font-family:var(--serif);font-style:italic;margin:0}
+.st-big{display:block;text-align:center;font-size:24px;font-weight:300;color:var(--mod-color,var(--cyan));text-shadow:0 0 18px var(--mod-glow,rgba(74,200,255,.5));letter-spacing:.04em}
+.research.show .st{animation:arch-on .7s var(--e-out) both}
+.research.show .st::after{animation:arch-reflect .9s ease both}
+.research.show .st:nth-of-type(2){animation-delay:.7s}.research.show .st:nth-of-type(2)::after{animation-delay:.7s}
+.research.show .st:nth-of-type(3){animation-delay:1.5s}.research.show .st:nth-of-type(3)::after{animation-delay:1.5s}
+.research.show .st:nth-of-type(4){animation-delay:2.3s}.research.show .st:nth-of-type(4)::after{animation-delay:2.3s}
+@keyframes arch-on{0%{border-color:rgba(255,255,255,.06);box-shadow:none;opacity:.35}60%{border-color:var(--mod-color,var(--cyan));box-shadow:0 0 26px var(--mod-glow,rgba(74,200,255,.5)),inset 0 0 18px var(--mod-glow,rgba(74,200,255,.2));opacity:1}100%{border-color:var(--mod-color-soft,rgba(74,200,255,.5));box-shadow:0 0 12px var(--mod-glow,rgba(74,200,255,.25));opacity:1}}
+@keyframes arch-reflect{from{opacity:0}to{opacity:.45}}
+.st-r{background:linear-gradient(180deg,var(--mod-glow,rgba(74,200,255,.12)),rgba(2,8,18,.35))}
+@media (max-width:760px){.story{grid-template-columns:1fr}.story-rail{display:none}.st{min-height:0;border-radius:24px 24px 4px 4px}}
+/* ── Path arches in the profile ── */
+.path{margin-top:6px;margin-bottom:18px}
+.path-lbl{display:block;font-size:9px;letter-spacing:.32em;color:var(--cyan);margin-bottom:10px}
+.path-lbl::before{content:'> '}
+.path-row{display:flex;gap:8px;align-items:flex-end}
+.arch{flex:1;min-width:0;position:relative;padding:22px 6px 9px;border:1px solid rgba(255,255,255,.07);border-bottom:none;border-radius:60px 60px 0 0;text-align:center;opacity:.25;height:calc(70px + var(--i) * 9px);display:flex;flex-direction:column;justify-content:flex-end;gap:3px}
+.arch::after{content:'';position:absolute;left:10%;right:10%;bottom:-8px;height:8px;border-radius:50%;background:radial-gradient(ellipse,var(--violet),transparent 70%);opacity:0;filter:blur(3px)}
+.arch-k{font-size:9px;letter-spacing:.12em;color:var(--ink);font-weight:600;line-height:1.3}
+.arch-s{font-size:7.5px;letter-spacing:.08em;color:var(--ink-soft);line-height:1.35}
+.profile.scan-resolved .arch{animation:path-on .8s var(--e-out) calc(1.2s + var(--i) * .38s) forwards}
+.profile.scan-resolved .arch::after{animation:arch-reflect .9s ease calc(1.2s + var(--i) * .38s) forwards}
+.profile.scan-resolved .arch:last-child{animation-name:path-on-last}
+@keyframes path-on{0%{opacity:.25}50%{opacity:1;border-color:var(--cyan);box-shadow:0 -6px 24px rgba(74,200,255,.45)}100%{opacity:1;border-color:rgba(155,107,255,.6);box-shadow:0 -4px 14px rgba(155,107,255,.25)}}
+@keyframes path-on-last{0%{opacity:.25}50%{opacity:1;border-color:var(--gold);box-shadow:0 -6px 26px rgba(255,195,90,.55)}100%{opacity:1;border-color:rgba(255,195,90,.7);box-shadow:0 -4px 16px rgba(255,195,90,.3)}}
+@media (max-width:680px){.path-row{flex-wrap:wrap}.arch{flex:1 1 30%;height:auto;min-height:64px}}
 </style>
 </head>
 <body>
@@ -1217,6 +1253,7 @@ html,body{background:var(--bg-0)}
           <span class="lbl" data-i18n="prof_status_lbl">STATUS</span>
           <span class="val" data-i18n="prof_status_val">Open to data &amp; AI opportunities — Jahdiel Cognitive Space Station</span>
         </div>
+        <div class="path" id="profile-path" aria-label="Path"></div>
         <div class="profile-summary">
           <span class="sumlbl" data-i18n="prof_sum_lbl">PROFILE SUMMARY</span>
           <span data-i18n="prof_sum_val">Specialized in data-driven decision systems and AI applied to business operations. Currently contributing to PMU's commercial network optimization and analytics. Focused on building hybrid Data + Business intelligence frameworks for scalable impact.</span>
@@ -5259,6 +5296,21 @@ function typewriteVal(valEl, mainTxt, dimTxt, speed=18){
   });
 }
 
+
+/* Path as arches lighting up (reference R06) — facts only, from the CV material in this portfolio */
+const PATH_STEPS = [
+  { en: ['Industrial maintenance', 'Licence SPI · UPEC'], fr: ['Maintenance industrielle', 'Licence SPI · UPEC'] },
+  { en: ['Safran', 'GMAO internship · 2025'], fr: ['Safran', 'Stage GMAO · 2025'] },
+  { en: ['Eugenia School', 'MSc AI applied to business'], fr: ['Eugenia School', 'MSc IA appliquée au business'] },
+  { en: ['PMU', 'Data analyst & project coordinator'], fr: ['PMU', 'Data analyst & coordinateur'] },
+  { en: ['Hackathons', 'PayFit (won) · Mirakl · H Company'], fr: ['Hackathons', 'PayFit (gagné) · Mirakl · H Company'] },
+];
+function renderPath(){
+  const el = document.getElementById('profile-path'); if (!el) return;
+  const lang = STATE.lang === 'fr' ? 'fr' : 'en';
+  el.innerHTML = `<span class="path-lbl">${lang === 'fr' ? 'PARCOURS' : 'PATH'}</span><div class="path-row">${PATH_STEPS.map((s, i) => `<div class="arch" style="--i:${i}"><span class="arch-k">${s[lang][0]}</span><span class="arch-s">${s[lang][1]}</span></div>`).join('')}</div>`;
+}
+
 /* Reveal data-rows in cascade with typewriter effect */
 async function revealProfileTyped(){
   const rows = profileEl.querySelectorAll('.data-row');
@@ -5291,6 +5343,7 @@ async function revealProfileTyped(){
 
 function openProfile(){
   PROFILE_SCANNED = true;
+  renderPath();
   setTimeout(() => window.Game && Game.award('scan'), 3200);
   profileEl.classList.add('show');
   enterModalPhase('profile_open');
@@ -6130,7 +6183,7 @@ function openResearch(projectId){
         <span class="r-app-arrow" aria-hidden="true">↗</span>
       </a>
     </section>` : '';
-  dataEl.innerHTML = `${appHtml}${winnerHtml}${kpiHtml}
+  dataEl.innerHTML = `${appHtml}${winnerHtml}${storyHtml(projectId, lang)}${kpiHtml}
     <section class="r-section">
       <span class="r-lbl">${lbls.ctx}</span>
       <p class="r-txt">${local.ctx}</p>
@@ -6159,7 +6212,8 @@ function openResearch(projectId){
   if (footBtn) footBtn.style.display = 'none';
 
   dataEl.scrollTop = 0;
-  dataEl.querySelectorAll('.k-val').forEach((el, i) => countUp(el, 380 + i * 70));
+  dataEl.querySelectorAll('.k-val').forEach((el, i) => countUp(el, 900 + i * 70));
+  dataEl.querySelectorAll('.st-big').forEach(el => countUp(el, 1900));
   /* replay the entrance cascade even when switching project while the modal is open */
   const wasOpen = researchEl.classList.contains('show');
   if (wasOpen){ researchEl.classList.remove('show'); void researchEl.offsetWidth; }
@@ -6178,6 +6232,54 @@ function openResearch(projectId){
   trackProjectVisit(projectId);
   refreshNavBack();
   refreshNavHistory();
+}
+
+
+/* ── Story in 3 steps per project (problem → method → result) — explanatory, not decorative ── */
+const STORIES = {
+  hsentinel:  { big: '59 / 60',
+    p: { en: 'AI ships code every week — nobody proves what a user can actually reach', fr: "L'IA livre du code chaque semaine — personne ne prouve ce qu'un utilisateur peut atteindre" },
+    m: { en: 'H agents browse like a human · the code checks every piece of evidence', fr: "Des agents H naviguent comme un humain · le code vérifie chaque preuve" },
+    r: { en: 'IDOR flaws proven over 10 audits · 0 false positive', fr: 'failles IDOR prouvées en 10 audits · 0 faux positif' } },
+  nba:        { big: 'r = 0.815',
+    p: { en: 'Are NBA salaries fair compared with on-court performance?', fr: 'Les salaires NBA sont-ils justes face à la performance ?' },
+    m: { en: 'Scrape 2 sources · merge 508 players × 44 variables', fr: 'Scraper 2 sources · fusionner 508 joueurs × 44 variables' },
+    r: { en: 'salary ↔ points correlation · top-10 best deals', fr: 'corrélation salaire ↔ points · top 10 des bonnes affaires' } },
+  todomaking: { big: '-2h30',
+    p: { en: 'Tasks get lost in emails, minutes and reports', fr: 'Les tâches se perdent dans les mails, CR et rapports' },
+    m: { en: 'A Dust agent extracts every actionable task', fr: 'Un agent Dust extrait chaque tâche actionnable' },
+    r: { en: 'per week and per user · 100% of tasks captured', fr: 'par semaine et par utilisateur · 100 % des tâches captées' } },
+  olist:      { big: '99,441',
+    p: { en: 'Where does a marketplace funnel leak?', fr: 'Où fuit le tunnel de vente d’une marketplace ?' },
+    m: { en: 'Multi-table SQL model · Tableau dashboard', fr: 'Modèle SQL multi-tables · dashboard Tableau' },
+    r: { en: 'orders analysed · payment & delivery friction quantified', fr: 'commandes analysées · frictions paiement et livraison chiffrées' } },
+  payfit:     { big: '#1',
+    p: { en: 'Is PayFit visible inside ChatGPT, Claude and Gemini?', fr: 'PayFit est-il visible dans ChatGPT, Claude et Gemini ?' },
+    m: { en: 'Prompt pipeline · 20 simulators · 3 LLMs compared', fr: 'Pipeline de prompts · 20 simulateurs · 3 LLM comparés' },
+    r: { en: 'hackathon won · GEO roadmap 0-3-6-12 months', fr: 'hackathon gagné · roadmap GEO 0-3-6-12 mois' } },
+  mirakl:     { big: '2',
+    p: { en: 'Outreach = blind mass mailing or hours of manual work', fr: 'Prospection = mailing aveugle ou heures de travail manuel' },
+    m: { en: 'Agentic pipeline: seller catalogue → fit → 1:1 email', fr: 'Pipeline agentique : catalogue vendeur → fit → email 1:1' },
+    r: { en: 'end-to-end campaigns · every match explained', fr: 'campagnes de bout en bout · chaque matching expliqué' } },
+  safran:     { big: 'F × G',
+    p: { en: 'Unreliable maintenance data before a software switch', fr: 'Données de maintenance peu fiables avant un changement de logiciel' },
+    m: { en: 'AMDEC criticality · CSV export · equipment tree', fr: 'Criticité AMDEC · export CSV · arborescence des équipements' },
+    r: { en: 'criticality scoring · data ready to migrate', fr: 'cotation de criticité · données prêtes à migrer' } },
+};
+function storyHtml(id, lang){
+  const s = STORIES[id]; if (!s) return '';
+  const L = (o) => o[lang] || o.en;
+  const T = lang === 'fr' ? ['PROBLÈME', 'MÉTHODE', 'RÉSULTAT', "L'HISTOIRE EN 3 ÉTAPES"] : ['PROBLEM', 'METHOD', 'RESULT', 'THE STORY IN 3 STEPS'];
+  return `
+    <section class="r-section r-story-sec">
+      <span class="r-lbl">${T[3]}</span>
+      <div class="story">
+        <div class="story-rail" aria-hidden="true"><span class="story-orb"></span></div>
+        <div class="st"><span class="st-n">01 · ${T[0]}</span><p>${L(s.p)}</p></div>
+        <div class="st"><span class="st-n">02 · ${T[1]}</span><p>${L(s.m)}</p></div>
+        <div class="st st-r"><span class="st-n">03 · ${T[2]}</span><strong class="st-big">${s.big}</strong><p>${L(s.r)}</p></div>
+      </div>
+    </section>`;
 }
 
 /* Count-up for key figures — keeps the original formatting (59 / 60, 99,441, r = 0.815, -2h30…) */
