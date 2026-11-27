@@ -1,0 +1,11 @@
+{
+  "name": "jcss-tests",
+  "private": true,
+  "description": "Tests automatiques du portfolio JCSS (parcours complet, bureau et mobile)",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1"
+  }
+}

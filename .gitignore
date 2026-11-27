@@ -26,3 +26,10 @@ node_modules/
 
 # Confidential (Safran) — never publish
 6 Projets/SAFRAN GMAO/
+
+# Tests (generated)
+tests/test-results/
+tests/playwright-report/
+tests/*.log
+tests/*.png
+tests/dbg*.cjs

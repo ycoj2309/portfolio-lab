@@ -943,7 +943,16 @@ html,body{background:var(--bg-0)}
 .xp-track i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--emerald),#a6ffdf);box-shadow:0 0 8px var(--emerald);transition:width .9s var(--e-out)}
 .xp-chip.gain{animation:xp-gain .9s var(--e-out)}
 @keyframes xp-gain{0%{box-shadow:0 0 0 rgba(46,230,166,0)}30%{box-shadow:0 0 26px rgba(46,230,166,.8);transform:scale(1.06)}100%{box-shadow:0 0 0 rgba(46,230,166,0);transform:none}}
-@media (max-width:720px){.xp-chip .xp-rank{display:none}.xp-track{width:30px}}
+@media (max-width:720px){
+  .xp-chip .xp-rank{display:none}.xp-track{width:30px}
+  #toasts{top:auto;bottom:64px;width:92vw;flex-direction:column-reverse}
+  .toast{min-width:0;width:100%;padding:7px 10px;gap:9px}
+  .toast .t-ico{width:24px;height:24px;font-size:12px}
+  .toast .t-title{font-size:9.5px}.toast .t-kind{font-size:7px}.toast .t-xp{font-size:10px}
+  .toast:nth-last-child(n+3){display:none}
+  #room-guide{left:12px;right:12px;width:auto;top:64px;bottom:auto;padding:12px 14px 10px}
+  .rg-items{gap:5px;margin-bottom:9px}.rg-item{font-size:8px}
+}
 #toasts{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:95;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
 .toast{display:flex;align-items:center;gap:12px;min-width:280px;max-width:min(440px,92vw);padding:10px 16px 10px 12px;font-family:var(--mono);background:linear-gradient(90deg,rgba(30,18,4,.95),rgba(10,6,20,.95));border:1px solid rgba(255,195,90,.6);box-shadow:0 0 30px rgba(255,179,71,.25),0 10px 30px rgba(0,0,0,.5);position:relative;overflow:hidden;animation:toast-in .6s var(--e-spring) both}
 .toast.out{animation:toast-out .45s var(--e-io) forwards}
@@ -2946,9 +2955,10 @@ const ceilingLights = [];
 for (let i = 0; i < 8; i++){
   const ang = (i / 8) * Math.PI * 2;
   const r = 12;
-  const light = new THREE.PointLight(0xb0d5f0, 0.28, 18);
+  /* only every other spot carries a real light (budget); all 8 bulb plates stay visible */
+  const light = i % 2 === 0 ? new THREE.PointLight(0xb0d5f0, 0.4, 22) : { intensity: 0, position: new THREE.Vector3() };
   light.position.set(Math.cos(ang) * r, 7.4, Math.sin(ang) * r);
-  roomShell.add(light);
+  if (light.isLight) roomShell.add(light);
   ceilingLights.push({ light, base: 0.5, phase: i * 0.7 });
   // visible bulb plate
   const bulb = new THREE.Mesh(
@@ -3098,9 +3108,8 @@ const sunLight = new THREE.DirectionalLight(0xfff4d8, 0.65);
 sunLight.position.set(80, 30, -60);
 inside.add(sunLight);
 /* aurora fill lights — a touch of each palette colour on the station's surfaces */
-[[0xa66bff, 0.55, [-13, 6, -6]], [0x2ee6a6, 0.4, [13, 4, -4]], [0xffb347, 0.28, [0, -2.5, 7]], [0xff5c8a, 0.25, [0, 7, -14]]].forEach(([c, it, p]) => {
-  const l = new THREE.PointLight(c, it, 42); l.position.set(...p); inside.add(l);
-});
+/* one hemisphere light instead of four point lights: violet from above, emerald from below */
+inside.add(new THREE.HemisphereLight(0x9b6bff, 0x2ee6a6, 0.35));
 
 
 /* ── 6.3. COGNITIVE CORE GLOBE ─────────────────────────────────────── */
@@ -3399,10 +3408,8 @@ function buildSpaceDoor(spec){
   door.add(innerGlow);
   door.userData.innerGlow = innerGlow;
 
-  const innerLight = new THREE.PointLight(spec.color, 0, 5);
-  innerLight.position.set(0, 0, 0.8);
-  door.add(innerLight);
-  door.userData.innerLight = innerLight;
+  /* holograms are unlit materials: a real point light here only cost performance */
+  door.userData.innerLight = { intensity: 0 };
 
   const hitArea = new THREE.Mesh(new THREE.BoxGeometry(HOLO_W * 1.05, HOLO_H * 1.1, 0.3),
     new THREE.MeshBasicMaterial({ visible: false }));
@@ -3440,7 +3447,7 @@ const ORBIT_RADIUS = 9.2;
 function holoSlot(i, n, now){
   const u = n > 1 ? i / (n - 1) : 0.5;
   const ang = -Math.PI + 0.22 + u * (Math.PI - 0.44) + Math.sin(now * 0.11) * 0.05;
-  const R = ORBIT_RADIUS * (window.innerWidth < window.innerHeight ? 0.6 : 1);   /* tighter crown on portrait screens */
+  const R = ORBIT_RADIUS * (window.innerWidth < window.innerHeight ? 0.42 : 1);   /* tighter crown on portrait screens */
   return {
     x: Math.cos(ang) * R,
     z: Math.sin(ang) * R * 0.62 - 0.6,
@@ -4209,11 +4216,8 @@ SKILL_RINGS.forEach((ring, ri) => {
     crystal.userData.revealOrder = crystalOrder;
     crateGroup.add(crystal);
 
-    /* Per-crystal point light */
-    const light = new THREE.PointLight(ring.color, 0, 1.3);
-    light.position.set(x, y + 0.2, z);
-    crateGroup.add(light);
-    crystal.userData.light = light;
+    /* no per-crystal point light: 23 lights made every frame expensive (the crystal glows by its emissive colour) */
+    crystal.userData.light = null;
 
     /* Floating logo plane above crystal (always faces camera) */
     let logoMesh = null;
@@ -4358,6 +4362,19 @@ window._refreshCrateLabels = function(){
 /* ── 6.8. CONTACT NODES (transparent floor boxes, right of globe) ─── */
 const contactGroup = new THREE.Group();
 contactGroup.position.set(5.5, -3.0, -1.5);
+/* Portrait screens: bring the crate and the contacts inside the narrow frame */
+function layoutRoom(){
+  const portrait = window.innerWidth < window.innerHeight;
+  if (portrait){
+    crateGroup.position.set(-2.3, -2.5, 1.2);
+    contactGroup.position.set(1.7, -2.5, 1.0); contactGroup.scale.setScalar(0.5);
+  } else {
+    crateGroup.position.set(-3.5, -3.0, 1.5);
+    contactGroup.position.set(5.5, -3.0, -1.5); contactGroup.scale.setScalar(1);
+  }
+}
+layoutRoom();
+window.addEventListener('resize', layoutRoom);
 contactGroup.rotation.y = -0.45;
 contactGroup.userData.activated = false;
 inside.add(contactGroup);
@@ -4409,10 +4426,7 @@ CONTACTS.forEach((c, i) => {
   });
 
   /* Inner light */
-  const innerL = new THREE.PointLight(c.color, 0.3, 2);
-  innerL.position.set(0, 0, 0.4);
-  box.add(innerL);
-  box.userData.innerLight = innerL;
+  box.userData.innerLight = { intensity: 0 };   /* light budget: glow handled by the box materials */
 
   /* Label canvas — glyph + label + value */
   const lblC = document.createElement('canvas');
@@ -6726,6 +6740,9 @@ function updateReticle(){
 function tick(){
   const now = performance.now() / 1000;
   const dt = Math.min(0.05, now - prevT);
+  const rawDt = Math.min(0.3, now - prevT);   /* real elapsed time: journeys must not slow down on slow devices */
+  /* frame-rate independent smoothing: same feel at 30, 60 or 144 fps */
+  const ease60 = (k) => 1 - Math.pow(1 - k, rawDt * 60);
   prevT = now;
 
   /* ── IDLE STATE — portal floats ── */
@@ -6834,7 +6851,7 @@ function tick(){
 
   /* ── CORRIDOR DRIFT — leads into room transition ── */
   if (STATE.phase === 'corridor_drift'){
-    camera.position.z -= dt * 21;
+    camera.position.z -= rawDt * 21;
     camera.position.x = Math.sin(now * 0.4) * 0.15;
     camera.position.y = Math.sin(now * 0.32) * 0.1;
     camera.lookAt(0, 0, camera.position.z - 10);
@@ -6892,7 +6909,7 @@ function tick(){
     const bobX = Math.sin(now * 0.3) * 0.15 + pointer.x * 0.4;
     const bobY = Math.sin(now * 0.22) * 0.1 + pointer.y * 0.2;
     /* On portrait/mobile, shift camera slightly left so crate is centred */
-    const portraitOffset = window.innerWidth < window.innerHeight ? -0.8 : 0;
+    const portraitOffset = 0;   /* portrait framing is handled by layoutRoom() */
     const targetX = portraitOffset + bobX;
     const targetY = 1.2 + bobY;
     const targetZ = ROOM_Z + 14;
@@ -6905,7 +6922,7 @@ function tick(){
       tx = _focusV.x + _focusDir.x * 4.4; ty = _focusV.y + _focusDir.y * 4.4 + 0.2; tz = _focusV.z + _focusDir.z * 4.4;
       CAM_LOOK_GOAL.copy(_focusV);
     }
-    const k = STATE.camFocus ? 0.06 : 0.04;
+    const k = ease60(STATE.camFocus ? 0.06 : 0.04);
     camera.position.x = lerp(camera.position.x, tx, k);
     camera.position.y = lerp(camera.position.y, ty, k);
     camera.position.z = lerp(camera.position.z, tz, k);
@@ -7040,7 +7057,7 @@ function tick(){
         if (door.userData.openState === 'closed'){
           const pulse = isHover ? 1 : 0.45 + Math.sin(now * 1.4 + i) * 0.2;
           door.userData.accents.forEach(a => { a.material.opacity = pulse * ep; });
-          const target = (isHover ? 1.12 : 1) * (0.6 + 0.4 * arrive) * (window.innerWidth < window.innerHeight ? 0.62 : 1);
+          const target = (isHover ? 1.12 : 1) * (0.6 + 0.4 * arrive) * (window.innerWidth < window.innerHeight ? 0.5 : 1);
           door.scale.setScalar(lerp(door.scale.x, target, 0.1));
           door.userData.innerGlow.material.opacity = isHover ? 0.08 + Math.sin(now * 8) * 0.03 : 0;
           const gu = door.userData.glitchUntil || 0;
@@ -7082,12 +7099,12 @@ function tick(){
       }
       /* Lid open/close animation */
       const targetLid = CRATE_STATE.open ? 1 : 0;
-      CRATE_STATE.lidProgress = lerp(CRATE_STATE.lidProgress, targetLid, 0.045);
+      CRATE_STATE.lidProgress = lerp(CRATE_STATE.lidProgress, targetLid, ease60(0.045));
       const lidEp = CRATE_STATE.lidProgress < 0.99 ? 1 - Math.pow(1 - CRATE_STATE.lidProgress, 3) : 1;
       if (lidGroup) lidGroup.rotation.x = -lidEp * (Math.PI * 0.55);
       /* Reveal crystals */
       const targetReveal = CRATE_STATE.lidProgress > 0.3 && CRATE_STATE.open ? 1 : 0;
-      CRATE_STATE.reveal = lerp(CRATE_STATE.reveal, targetReveal, 0.04);
+      CRATE_STATE.reveal = lerp(CRATE_STATE.reveal, targetReveal, ease60(0.04));
       skillCrystals.forEach((c, i) => {
         const order = c.userData.revealOrder;
         const totalSk = skillCrystals.length;
