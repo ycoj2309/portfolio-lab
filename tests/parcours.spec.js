@@ -124,18 +124,34 @@ test('langue : bascule en français sans clé brute', async ({ page }) => {
   failOn(errors);
 });
 
-test('cinématique → salle → les 7 hologrammes s’ouvrent au clic', async ({ page }) => {
+test('cinématique → salle → noyau : flèches, glisser et clic ouvrent les 7 projets', async ({ page }) => {
   const errors = await boot(page);
   await enterRoom(page);
-  expect(await page.evaluate(() => moduleMeshes.length)).toBe(7);
+  const center = async () => page.evaluate(() => { const s = GlyphNav.screenCircle(); return { x: s.cx, y: s.cy, r: s.r }; });
+  /* glisser fait tourner le noyau et change le projet en face */
+  const before = await page.evaluate(() => GlyphNav.current());
+  const c0 = await center();
+  await page.mouse.move(c0.x - c0.r * 0.5, c0.y);
+  await page.mouse.down();
+  for (let s = 1; s <= 12; s++) await page.mouse.move(c0.x - c0.r * 0.5 + s * c0.r * 0.09, c0.y, { steps: 2 });
+  await page.mouse.up();
+  await expect.poll(() => page.evaluate(() => GlyphNav.current())).not.toBe(before);
+  await page.waitForTimeout(400);
   for (let i = 0; i < 7; i++){
-    await clickObject(page, `moduleMeshes[${i}]`);
+    /* flèche droite = projet suivant ; on vise directement le projet i */
+    await page.evaluate((k) => GlyphNav.focus(k), i);
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowLeft');
+    await page.waitForTimeout(1300);
+    await expect(page.locator('#holo-reticle')).toHaveClass(/on/);
+    const c = await center();
+    await page.mouse.click(c.x, c.y);
     await expect(page.locator('#research-modal')).toHaveClass(/show/, { timeout: 5000 });
-    const expected = await page.evaluate((k) => moduleMeshes[k].userData.spec.project.title, i);
+    const expected = await page.evaluate((k) => DOOR_SPECS[k].project.title, i);
     await expect(page.locator('#research-title')).toHaveText(expected);
     await page.locator('#research-close').click();
     await expect.poll(() => page.evaluate(() => STATE.phase + '/' + !!STATE.camFocus)).toBe('room/false');
-    await settled(page); /* la caméra revient, la porte se referme */
+    await settled(page);
   }
   failOn(errors);
 });
@@ -148,7 +164,15 @@ test('caisse de compétences : ouverture et fiche d’un cristal', async ({ page
   await page.waitForTimeout(800);
   await clickObject(page, 'skillCrystals[0]');
   await expect(page.locator('#skill-popup')).toHaveClass(/show/);
-  await page.locator('#sp-close').click();
+  /* la compétence montre où elle a servi, et y mène */
+  const used = page.locator('#sp-used .su-proj');
+  await expect(used.first()).toBeVisible();
+  const pid = await used.first().getAttribute('data-pid');
+  await used.first().click();
+  await expect(page.locator('#research-modal')).toHaveClass(/show/);
+  const expected = await page.evaluate((id) => PROJECTS.find(p => p.id === id).title, pid);
+  await expect(page.locator('#research-title')).toHaveText(expected);
+  await page.locator('#research-close').click();
   await expect(page.locator('#skill-popup')).not.toHaveClass(/show/);
   failOn(errors);
 });
@@ -156,7 +180,8 @@ test('caisse de compétences : ouverture et fiche d’un cristal', async ({ page
 test('redémarrage depuis la salle : retour propre au portail', async ({ page }) => {
   const errors = await boot(page);
   await enterRoom(page);
-  await clickObject(page, 'moduleMeshes[0]');
+  const c = await page.evaluate(() => { const s = GlyphNav.screenCircle(); return { x: s.cx, y: s.cy }; });
+  await page.mouse.click(c.x, c.y);
   await expect(page.locator('#research-modal')).toHaveClass(/show/);
   await page.evaluate(() => restartExperience());
   await expect.poll(() => page.evaluate(() => STATE.phase)).toBe('idle');
@@ -190,6 +215,28 @@ test('jeu : missions, XP et signal caché', async ({ page }) => {
   for (let i = 0; i < 5; i++) await page.locator('#hud-emblem').click({ force: true });
   await expect.poll(() => page.evaluate(() => Game.xp())).toBe(200);
   await expect(page.locator('.toast').first()).toBeVisible();
+  expect(await page.evaluate(() => CINE.active)).toBe(false);
+  failOn(errors);
+});
+
+test('copilote : réponses courtes, tirées des faits, sans lancer la cinématique', async ({ page }) => {
+  const errors = await boot(page);
+  await page.locator('#chat-launch').click();
+  await expect(page.locator('#chat')).toHaveClass(/open/);
+  await page.locator('#chat-input').fill('Does he know n8n?');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.msg.bot').last()).toContainText('n8n', { timeout: 5000 });
+  await expect(page.locator('.msg.bot').last()).toContainText('H Sentinel');
+  await page.locator('.chat-chip').first().click();
+  await expect(page.locator('.msg.bot').last()).toContainText('Jahdiel Kinvi', { timeout: 5000 });
+  await page.locator('#chat-input').fill('what about the weather');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.msg.bot').last()).toContainText("don't have", { timeout: 5000 });
+  /* un bouton d'action ouvre le bon projet */
+  await page.locator('#chat-input').fill('H Sentinel');
+  await page.keyboard.press('Enter');
+  await page.locator('.msg.bot').last().locator('.m-act').first().click();
+  await expect(page.locator('#research-title')).toContainText('H Sentinel');
   expect(await page.evaluate(() => CINE.active)).toBe(false);
   failOn(errors);
 });

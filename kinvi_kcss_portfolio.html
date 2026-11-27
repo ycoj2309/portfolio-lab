@@ -813,6 +813,8 @@ body.over-interact{cursor:pointer}
 }
 
 /* ── Lock-on reticle (computer-vision style) ── */
+.holo-reticle.flip .rt-tag{left:auto;right:0;align-items:flex-end}
+@media (max-width:720px){.holo-reticle .rt-lbl{white-space:normal;font-size:9px;letter-spacing:.14em}.holo-reticle .rt-sub{font-size:7.5px;letter-spacing:.18em}}
 .holo-reticle{position:fixed;z-index:20;pointer-events:none;opacity:0;transition:opacity .2s ease;--rc:#4ae3ff}
 .holo-reticle.on{opacity:1}
 .holo-reticle .rt-c{position:absolute;width:22px;height:22px;border-color:var(--rc);border-style:solid;border-width:0;filter:drop-shadow(0 0 6px var(--rc));transition:transform .45s cubic-bezier(.2,.9,.3,1.3)}
@@ -824,7 +826,7 @@ body.over-interact{cursor:pointer}
 .holo-reticle .rt-scan{position:absolute;left:4px;right:4px;height:1px;top:0;background:linear-gradient(90deg,transparent,var(--rc),transparent);opacity:0}
 .holo-reticle.on .rt-scan{animation:rt-scan 1.6s ease-in-out .25s infinite}
 @keyframes rt-scan{0%{top:4%;opacity:0}15%{opacity:.9}85%{opacity:.9}100%{top:96%;opacity:0}}
-.holo-reticle .rt-tag{position:absolute;left:0;top:calc(100% + 10px);display:flex;flex-direction:column;gap:3px;font-family:var(--mono);white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .3s .2s,transform .3s .2s}
+.holo-reticle .rt-tag{position:absolute;left:0;top:calc(100% + 10px);display:flex;flex-direction:column;gap:3px;font-family:var(--mono);white-space:nowrap;max-width:calc(100vw - 24px);opacity:0;transform:translateY(-4px);transition:opacity .3s .2s,transform .3s .2s}
 .holo-reticle.on .rt-tag{opacity:1;transform:none}
 .holo-reticle .rt-lbl{font-size:10px;letter-spacing:.22em;color:#021018;background:var(--rc);padding:4px 8px;font-weight:700}
 .holo-reticle .rt-sub{font-size:8.5px;letter-spacing:.3em;color:var(--rc)}
@@ -1022,6 +1024,69 @@ html,body{background:var(--bg-0)}
 @keyframes path-on{0%{opacity:.25}50%{opacity:1;border-color:var(--cyan);box-shadow:0 -6px 24px rgba(74,200,255,.45)}100%{opacity:1;border-color:rgba(155,107,255,.6);box-shadow:0 -4px 14px rgba(155,107,255,.25)}}
 @keyframes path-on-last{0%{opacity:.25}50%{opacity:1;border-color:var(--gold);box-shadow:0 -6px 26px rgba(255,195,90,.55)}100%{opacity:1;border-color:rgba(255,195,90,.7);box-shadow:0 -4px 16px rgba(255,195,90,.3)}}
 @media (max-width:680px){.path-row{flex-wrap:wrap}.arch{flex:1 1 30%;height:auto;min-height:64px}}
+/* ── JCSS Copilot ── */
+.chat-launch{position:fixed;right:26px;bottom:142px;z-index:60;display:inline-flex;align-items:center;gap:9px;padding:10px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:#fff;background:linear-gradient(135deg,rgba(123,63,228,.55),rgba(74,200,255,.35));border:1px solid rgba(155,107,255,.7);box-shadow:0 0 24px rgba(123,63,228,.35);cursor:pointer;transition:transform .25s var(--e-spring),box-shadow .25s,opacity .3s}
+.chat-launch:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(123,63,228,.6)}
+.chat-launch .cl-dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px var(--emerald);animation:blink 1.6s ease-in-out infinite}
+.chat-launch[aria-expanded="true"]{opacity:0;pointer-events:none}
+.chat{position:fixed;right:26px;bottom:26px;z-index:61;width:min(380px,calc(100vw - 28px));height:min(540px,calc(100vh - 120px));display:flex;flex-direction:column;font-family:var(--mono);background:linear-gradient(180deg,rgba(16,10,32,.97),rgba(5,3,11,.98));border:1px solid rgba(155,107,255,.45);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(123,63,228,.25);backdrop-filter:blur(16px);transform-origin:bottom right;transform:translateY(16px) scale(.96);opacity:0;pointer-events:none;transition:transform .45s var(--e-out),opacity .3s ease}
+.chat.open{transform:none;opacity:1;pointer-events:auto}
+.chat-head{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px 12px;border-bottom:1px solid rgba(155,107,255,.2)}
+.chat-title{font-size:11px;letter-spacing:.3em;color:#fff}
+.chat-sub{font-size:8.5px;letter-spacing:.14em;color:var(--ink-soft);margin-top:4px}
+.chat-close{width:28px;height:28px;background:none;border:1px solid rgba(155,107,255,.4);color:var(--ink-dim);cursor:pointer;font-size:15px}
+.chat-close:hover{color:#fff;border-color:var(--violet)}
+.chat-log{flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.msg{max-width:92%;font-size:11px;line-height:1.55;letter-spacing:.02em;animation:msg-in .4s var(--e-out) both}
+@keyframes msg-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.user{align-self:flex-end;background:rgba(74,200,255,.14);border:1px solid rgba(74,200,255,.35);color:#eafaff;padding:8px 11px}
+.msg.bot{align-self:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(155,107,255,.25);color:var(--ink);padding:10px 12px}
+.msg.bot .m-lead{color:#fff;font-weight:600;margin-bottom:6px}
+.msg.bot ul{margin:4px 0 0;padding-left:15px}
+.msg.bot li{margin:2px 0;color:var(--ink-dim)}
+.msg.bot li strong{color:var(--gold);font-weight:600}
+.msg.bot .m-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.msg.bot .m-act{font-family:var(--mono);font-size:9px;letter-spacing:.16em;padding:6px 9px;border:1px solid rgba(155,107,255,.5);background:rgba(123,63,228,.15);color:#fff;cursor:pointer;text-decoration:none}
+.msg.bot .m-act:hover{background:var(--violet);color:#0a0518}
+.msg.typing{display:flex;gap:4px;padding:12px}
+.msg.typing i{width:5px;height:5px;border-radius:50%;background:var(--violet);animation:dot-pulse 1s ease-in-out infinite}
+.msg.typing i:nth-child(2){animation-delay:.15s}.msg.typing i:nth-child(3){animation-delay:.3s}
+.chat-chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 14px 10px}
+.chat-chip{font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:6px 9px;border:1px solid rgba(74,200,255,.35);background:rgba(74,200,255,.06);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s}
+.chat-chip:hover{background:rgba(74,200,255,.18);border-color:var(--cyan)}
+.chat-form{display:flex;border-top:1px solid rgba(155,107,255,.2)}
+.chat-form input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:#fff;font-family:var(--mono);font-size:11px;padding:13px 14px}
+.chat-form input::placeholder{color:var(--ink-soft)}
+.chat-form button{width:48px;background:none;border:none;border-left:1px solid rgba(155,107,255,.2);color:var(--violet);font-size:15px;cursor:pointer}
+.chat-form button:hover{color:#fff;background:rgba(123,63,228,.25)}
+@media (max-width:720px){
+  .chat-launch{right:14px;bottom:62px;width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}
+  .chat-launch [data-i18n="chat_launch"]{display:none}
+  .chat-launch .cl-dot{width:12px;height:12px}
+  .chat-launch::after{content:'?';position:absolute;font-size:15px;font-weight:700;color:#fff;margin-left:0}
+  .chat-launch .cl-dot{position:absolute;top:6px;right:6px;width:8px;height:8px}
+  .future-trigger{bottom:122px}
+  .chat{right:14px;bottom:14px;height:min(520px,calc(100vh - 90px))}
+}
+/* ── Skills crate: premium skill card ── */
+#skill-popup{width:min(380px,90vw);padding:0 0 22px;overflow:hidden;border-color:var(--sp-color,rgba(74,200,255,.5));box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 50px var(--sp-glow,rgba(74,200,255,.25))}
+#skill-popup::before{content:'';display:block;height:92px;margin-bottom:-50px;background:radial-gradient(120% 140% at 50% 0%,var(--sp-glow,rgba(74,200,255,.35)),transparent 70%),linear-gradient(90deg,transparent,var(--sp-color,#4ae3ff),transparent) bottom/100% 1px no-repeat}
+#skill-popup .sp-logo{position:relative;background:rgba(5,3,11,.9);padding:12px;width:96px;height:96px}
+#skill-popup.show .sp-logo{animation:sp-logo-in .7s var(--e-spring) both}
+@keyframes sp-logo-in{from{transform:scale(.6) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+#skill-popup .sp-name,#skill-popup .sp-cat,#skill-popup .sp-desc,#skill-popup .sp-used{padding-left:26px;padding-right:26px}
+#skill-popup.show .sp-name{animation:rsec-in .5s var(--e-out) .12s both}
+#skill-popup.show .sp-cat{animation:rsec-in .5s var(--e-out) .18s both}
+#skill-popup.show .sp-desc{animation:rsec-in .5s var(--e-out) .24s both}
+#skill-popup.show .sp-used{animation:rsec-in .5s var(--e-out) .32s both}
+#skill-popup .sp-name,#skill-popup .sp-cat,#skill-popup .sp-desc,#skill-popup .sp-used{opacity:0;transform:translateY(8px)}
+.sp-used{margin:-6px 0 20px}
+.sp-used:empty{display:none}
+.sp-used .su-lbl{display:block;font-size:8.5px;letter-spacing:.32em;color:var(--sp-color,var(--cyan));margin-bottom:9px}
+.sp-used .su-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.sp-used .su-proj{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;padding:7px 10px;border:1px solid var(--pc);color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 22%,transparent),transparent);cursor:pointer;transition:transform .2s var(--e-spring),box-shadow .2s}
+.sp-used .su-proj:hover{transform:translateY(-2px);box-shadow:0 0 16px var(--pc)}
+.sp-used .su-none{font-size:9.5px;letter-spacing:.08em;color:var(--ink-soft);font-style:italic}
 </style>
 </head>
 <body>
@@ -1039,7 +1104,7 @@ html,body{background:var(--bg-0)}
 <div id="room-guide" role="dialog" aria-label="Station navigation guide">
   <div class="rg-title">◈ NAVIGATION GUIDE</div>
   <div class="rg-items">
-    <div class="rg-item"><span class="rg-icon">▸</span><span><strong>DOORS</strong> — click to open a project</span></div>
+    <div class="rg-item"><span class="rg-icon">▸</span><span><strong>CORE</strong> — drag to explore, click to open a project</span></div>
     <div class="rg-item"><span class="rg-icon">▸</span><span><strong>CARGO CRATE</strong> — click button to reveal skills</span></div>
     <div class="rg-item"><span class="rg-icon">▸</span><span><strong>CONTACTS</strong> — click the floating panels</span></div>
     <div class="rg-item"><span class="rg-icon">▸</span><span><strong>PROFILE</strong> — click the central unit to scan</span></div>
@@ -1208,6 +1273,7 @@ html,body{background:var(--bg-0)}
   <div id="sp-name" class="sp-name"></div>
   <div id="sp-cat" class="sp-cat"></div>
   <div id="sp-desc" class="sp-desc"></div>
+  <div id="sp-used" class="sp-used"></div>
   <button class="sp-close" id="sp-close" data-i18n="sp_close">◈ CLOSE</button>
 </div>
 
@@ -1273,6 +1339,23 @@ html,body{background:var(--bg-0)}
 </div>
 
 <div id="toasts" aria-live="polite"></div>
+
+<!-- JCSS Copilot — portfolio assistant (answers from the portfolio's own facts) -->
+<button class="chat-launch" id="chat-launch" aria-label="Ask the portfolio assistant" aria-expanded="false">
+  <span class="cl-dot" aria-hidden="true"></span><span data-i18n="chat_launch">ASK JCSS</span>
+</button>
+<section class="chat" id="chat" role="dialog" aria-label="JCSS Copilot" aria-hidden="true">
+  <header class="chat-head">
+    <div><div class="chat-title">◈ JCSS COPILOT</div><div class="chat-sub" data-i18n="chat_sub">Short answers, from the portfolio's facts</div></div>
+    <button class="chat-close" id="chat-close" aria-label="Close">×</button>
+  </header>
+  <div class="chat-log" id="chat-log" aria-live="polite"></div>
+  <div class="chat-chips" id="chat-chips"></div>
+  <form class="chat-form" id="chat-form" autocomplete="off">
+    <input id="chat-input" type="text" maxlength="240" data-i18n-ph="chat_ph" placeholder="Ask about projects, skills, contact…">
+    <button type="submit" aria-label="Send">➤</button>
+  </form>
+</section>
 
 <!-- Lock-on reticle over the hovered hologram -->
 <div class="holo-reticle" id="holo-reticle" aria-hidden="true">
@@ -1616,6 +1699,7 @@ const I18N = {
     finale_btn_cv: 'DOWNLOAD CV',
     quick_label: 'QUICK VIEW',
     autopilot_label: 'AUTOPILOT',
+    chat_launch: 'ASK JCSS', chat_sub: "Short answers, from the portfolio's facts", chat_ph: 'Ask about projects, skills, contact…',
     hud_projects: '⊞ PROJECTS',
     hud_analytics: '◎ MISSIONS',
     shelf_title: '◈ QUICK VIEW — 7 RESEARCH NODES',
@@ -1676,7 +1760,7 @@ const I18N = {
     voice_skill: 'Skills unlocked. Select a crystal to see what it covers.',
     voice_cap_open: 'Airlock opening.',
     voice_cap_grant: 'Access granted.',
-    voice_core: 'Station online. Seven project doors surround you. The crate on the left holds the skills; the panels on the right are the contacts.',
+    voice_core: 'Station online. Turn the core to explore seven projects, and select the one in front of you. The crate holds the skills; the panels are the contacts.',
     voice_finale: 'Mission complete. Thank you for your visit. The C.V. and the contacts are one click away.',
     voice_future: 'Future chamber. The next projects will dock here.',
     voice_autopilot: 'Autopilot engaged. Like the agents of H Sentinel, I will browse this portfolio for you. Click anywhere to take back control.',
@@ -1729,6 +1813,7 @@ const I18N = {
     finale_btn_cv: 'TÉLÉCHARGER LE CV',
     quick_label: 'ACCÈS RAPIDE',
     autopilot_label: 'PILOTE AUTO',
+    chat_launch: 'DEMANDER À JCSS', chat_sub: 'Réponses courtes, tirées des faits du portfolio', chat_ph: 'Projets, compétences, contact…',
     hud_projects: '⊞ PROJETS',
     hud_analytics: '◎ MISSIONS',
     shelf_title: '◈ ACCÈS RAPIDE — 7 NŒUDS DE RECHERCHE',
@@ -1786,7 +1871,7 @@ const I18N = {
     voice_skill: 'Compétences déverrouillées. Sélectionnez un cristal pour voir ce qu\'il couvre.',
     voice_cap_open: 'Ouverture du sas.',
     voice_cap_grant: 'Accès autorisé.',
-    voice_core: 'Station en ligne. Sept portes de projets vous entourent. La caisse, à gauche, contient les compétences ; les panneaux, à droite, sont les contacts.',
+    voice_core: 'Station en ligne. Faites tourner le noyau pour explorer sept projets, puis sélectionnez celui qui vous fait face. La caisse contient les compétences ; les panneaux sont les contacts.',
     voice_finale: 'Mission accomplie. Merci pour votre visite. Le C.V. et les contacts sont à un clic.',
     voice_future: 'Chambre future. Les prochains projets viendront s\'amarrer ici.',
     voice_autopilot: "Pilote automatique activé. Comme les agents de H Sentinel, je parcours ce portfolio pour vous. Cliquez n'importe où pour reprendre la main.",
@@ -1842,6 +1927,7 @@ function applyI18n(){
       el.textContent = val;
     }
   });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
   const cur = document.getElementById('lang-current'), oth = document.getElementById('lang-other');
   cur.textContent = STATE.lang.toUpperCase();
   oth.textContent = STATE.lang === 'en' ? 'FR' : 'EN';
@@ -3454,7 +3540,8 @@ function holoSlot(i, n, now){
     y: -0.6 + Math.sin(u * Math.PI) * 3.6 + (i % 2 ? 0.45 : -0.45),
   };
 }
-DOOR_SPECS.forEach((spec, i) => {
+/* Holograms retired in favour of the glyph core (kept as code for reference, not built) */
+[].forEach((spec, i) => {
   const s0 = holoSlot(i, DOOR_SPECS.length, 0);
   const ang = Math.atan2(s0.z, s0.x);
   const door = buildSpaceDoor(spec);
@@ -3470,6 +3557,224 @@ DOOR_SPECS.forEach((spec, i) => {
   doorHitAreas.push(door.userData.hitArea);
   buildHoloBeam(door);
 });
+
+
+/* ════════════════════════════════════════════════════════════════════════════
+   GLYPH CORE — the project navigator.
+   A sphere of living code glyphs (inspired by algosoup). The 7 projects are 7
+   coloured constellations on its surface. One gesture: drag (or wheel / arrows)
+   to turn it; it settles on the next project, which locks on; click to dive in.
+   ════════════════════════════════════════════════════════════════════════════ */
+const GlyphNav = (() => {
+  const R = 3.1, N = 1700;
+  const GL = '{}<>[]()/\\;:=+*#%&$@01?!~^|'.split('');
+  const COLS = 8, ROWS = Math.ceil(GL.length / COLS), CELL = 64;
+  const atlasCv = document.createElement('canvas'); atlasCv.width = COLS * CELL; atlasCv.height = ROWS * CELL;
+  const atlas = new THREE.CanvasTexture(atlasCv); atlas.minFilter = THREE.LinearFilter;
+  function paintAtlas(){
+    const x = atlasCv.getContext('2d'); x.clearRect(0, 0, atlasCv.width, atlasCv.height);
+    x.fillStyle = '#fff'; x.font = '500 44px "JetBrains Mono", ui-monospace, monospace'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    GL.forEach((g, i) => x.fillText(g, (i % COLS) * CELL + CELL / 2, Math.floor(i / COLS) * CELL + CELL / 2 + 2));
+    atlas.needsUpdate = true;
+  }
+  paintAtlas();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(paintAtlas);
+
+  const group = new THREE.Group();
+  group.position.set(0, -0.3, 5);   /* closer to the visitor: the core is the centrepiece */
+  cognitiveCore.add(group);
+  /* fibonacci sphere */
+  const pos = new Float32Array(N * 3), glyph = new Float32Array(N), size = new Float32Array(N), col = new Float32Array(N * 3);
+  const dirs = [];
+  for (let i = 0; i < N; i++){
+    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963;
+    const d = new THREE.Vector3(Math.cos(th) * r, y, Math.sin(th) * r);
+    dirs.push(d);
+    pos[i * 3] = d.x * R; pos[i * 3 + 1] = d.y * R; pos[i * 3 + 2] = d.z * R;
+    glyph[i] = Math.floor(Math.random() * GL.length); size[i] = 0.1 + Math.random() * 0.04;
+    col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = 0.5;   /* neutral code stays dim: colour = meaning */
+  }
+  /* the 7 project constellations, spread on a tilted band (no poles: stable orientation) */
+  const specs = DOOR_SPECS;
+  const nodes = specs.map((spec, k) => {
+    const a = (k / specs.length) * Math.PI * 2, lat = Math.sin(k * 2.1) * 0.42;
+    const d = new THREE.Vector3(Math.cos(a) * Math.cos(lat), Math.sin(lat), Math.sin(a) * Math.cos(lat)).normalize();
+    const c = new THREE.Color(spec.color);
+    const anchor = new THREE.Object3D(); anchor.position.copy(d).multiplyScalar(R);
+    anchor.scale.setScalar(0.34); anchor.userData.spec = spec; anchor.userData.nodeIndex = k;
+    group.add(anchor);
+    return { d, c, anchor, members: [] };
+  });
+  const nodeOf = new Int8Array(N).fill(-1);
+  dirs.forEach((d, i) => {
+    let best = -1, bestDot = Math.cos(0.24);
+    nodes.forEach((n, k) => { const dt = d.dot(n.d); if (dt > bestDot){ bestDot = dt; best = k; } });
+    if (best >= 0){ nodeOf[i] = best; nodes[best].members.push(i); size[i] = 0.22; }
+  });
+  const geom = new THREE.BufferGeometry();
+  geom.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geom.setAttribute('aGlyph', new THREE.BufferAttribute(glyph, 1));
+  geom.setAttribute('aSize', new THREE.BufferAttribute(size, 1));
+  geom.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uAtlas: { value: atlas }, uCols: { value: COLS }, uRows: { value: ROWS }, uPx: { value: renderer.getPixelRatio() }, uOpacity: { value: 0 } },
+    vertexShader: `
+      attribute float aGlyph; attribute float aSize; attribute vec3 aColor;
+      uniform float uPx; varying float vGlyph; varying float vAlpha; varying vec3 vColor;
+      void main(){
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vec3 n = normalize(normalMatrix * position);
+        vAlpha = smoothstep(-0.55, 0.85, n.z);
+        vGlyph = aGlyph; vColor = aColor;
+        gl_PointSize = aSize * uPx * (820.0 / -mv.z);
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      uniform sampler2D uAtlas; uniform float uCols; uniform float uRows; uniform float uOpacity;
+      varying float vGlyph; varying float vAlpha; varying vec3 vColor;
+      void main(){
+        vec2 cell = vec2(mod(vGlyph, uCols), floor(vGlyph / uCols));
+        vec2 uv = vec2((cell.x + gl_PointCoord.x) / uCols, 1.0 - (cell.y + gl_PointCoord.y) / uRows);
+        float a = texture2D(uAtlas, uv).a * vAlpha * uOpacity;
+        if (a < 0.02) discard;
+        gl_FragColor = vec4(vColor, a);
+      }`,
+  });
+  const points = new THREE.Points(geom, mat);
+  group.add(points);
+
+  /* hide the previous core visuals: the glyph sphere is the core now */
+  [coreShell, coreInner, corePoint, neuralNodes, coreParticles].forEach(o => { o.visible = false; });
+  orbitalRings.forEach(r => { r.mesh.visible = false; });
+
+  /* ── orientation: bring node k in front of the visitor, upright ── */
+  let dragDx = 0, dragFrom = 0, dragK = 0.008;
+  let focus = 0, dragging = false, moved = 0, last = null, lastInteract = 0, wheelAt = 0, attract = true, justDragged = 0;
+  const qTarget = new THREE.Quaternion(), _m = new THREE.Matrix4(), _x = new THREE.Vector3(), _y = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+  const qBasis = (z) => { _x.crossVectors(_up, z).normalize(); _y.crossVectors(z, _x); return new THREE.Quaternion().setFromRotationMatrix(_m.makeBasis(_x, _y, z)); };
+  const forward = () => {
+    const c = cognitiveCore.worldToLocal(camera.position.clone()); return c.sub(group.position).normalize();
+  };
+  function setFocus(k, fromUser){
+    focus = ((k % nodes.length) + nodes.length) % nodes.length;
+    qTarget.copy(qBasis(forward())).multiply(qBasis(nodes[focus].d).invert());
+    if (fromUser){ attract = false; lastInteract = performance.now(); Audio.blip(1500 + focus * 60, 0.04, 'sine', 0.06); }
+  }
+  function nearest(){
+    const F = forward(); let best = 0, bd = -2;
+    nodes.forEach((n, k) => { const w = n.d.clone().applyQuaternion(group.quaternion); const v = w.dot(F); if (v > bd){ bd = v; best = k; } });
+    return best;
+  }
+  const active = () => STATE.phase === 'room' && cognitiveCore.userData.activated && !STATE.camFocus;
+  function screenCircle(){
+    const c = new THREE.Vector3(); group.getWorldPosition(c);
+    const e = c.clone().add(new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(R));
+    const pc = c.clone().project(camera), pe = e.project(camera);
+    const W = innerWidth, H = innerHeight;
+    const cx = (pc.x + 1) / 2 * W, cy = (1 - pc.y) / 2 * H, ex = (pe.x + 1) / 2 * W;
+    return { cx, cy, r: Math.abs(ex - cx) * 1.08 };
+  }
+  function inside(x, y){ const s = screenCircle(); return Math.hypot(x - s.cx, y - s.cy) <= s.r; }
+
+  /* ── input: drag, wheel, arrows ── */
+  const stage = document.getElementById('stage');
+  stage.style.touchAction = 'none';
+  window.addEventListener('pointerdown', (e) => {
+    if (!active() || e.target !== stage || !inside(e.clientX, e.clientY)) return;
+    dragging = true; moved = 0; dragDx = 0; dragFrom = focus; last = { x: e.clientX, y: e.clientY };
+    dragK = 1.1 / Math.max(60, screenCircle().r);   /* same feel on every screen size */
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - last.x, dy = e.clientY - last.y; last = { x: e.clientX, y: e.clientY };
+    moved += Math.abs(dx) + Math.abs(dy); dragDx += dx;
+    const qy = new THREE.Quaternion().setFromAxisAngle(_up, dx * dragK);
+    const qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), dy * dragK * 0.7);
+    group.quaternion.premultiply(qy).premultiply(qx);
+    attract = false; lastInteract = performance.now();
+  });
+  window.addEventListener('pointerup', () => {
+    if (!dragging) return;
+    dragging = false;
+    if (moved > 8){
+      justDragged = performance.now();
+      let k = nearest();
+      /* a deliberate swipe always moves on, in the direction of the gesture */
+      if (k === dragFrom && Math.abs(dragDx) * dragK > 0.25) k = dragFrom + (dragDx < 0 ? 1 : -1);
+      setFocus(k, true);
+    }
+  });
+  window.addEventListener('wheel', (e) => {
+    if (!active() || document.querySelector('.research.show, .profile.show, .proj-shelf.show, .analytics-panel.show')) return;
+    const now = performance.now(); if (now - wheelAt < 380) return; wheelAt = now;
+    setFocus(focus + (e.deltaY > 0 || e.deltaX > 0 ? 1 : -1), true);
+  }, { passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (!active() || document.querySelector('.research.show, .profile.show, #skill-popup.show')) return;
+    if (e.code === 'ArrowRight' || e.code === 'ArrowDown'){ e.preventDefault(); setFocus(focus + 1, true); }
+    if (e.code === 'ArrowLeft' || e.code === 'ArrowUp'){ e.preventDefault(); setFocus(focus - 1, true); }
+    if (e.code === 'Enter' && !(e.target.closest && e.target.closest('button, a'))) openFocused();
+  });
+
+  function openFocused(){
+    const spec = nodes[focus].anchor.userData.spec;
+    Audio.blip(1800, 0.08, 'sine', 0.16);
+    pulse = 1;
+    STATE.camFocus = nodes[focus].anchor;
+    setTimeout(() => openResearch(spec.project.id), 650);
+  }
+  /* tap/click on the sphere (not a drag) opens the project in front */
+  function handleClick(x, y){
+    if (!active() || performance.now() - justDragged < 250 || !inside(x, y)) return false;
+    openFocused(); return true;
+  }
+
+  /* ── per-frame update ── */
+  let pulse = 0, shimmerAt = 0, aimed = false, hl = new Set();
+  const baseCol = col.slice(), gold = new THREE.Color(0xffc35a), white = new THREE.Color(1, 1, 1);
+  function update(now, dt, ep){
+    mat.uniforms.uOpacity.value = ep;
+    /* first frame in the room: aim at the visitor's real viewpoint */
+    if (active() && !aimed){ aimed = true; setFocus(focus, false); lastInteract = performance.now(); }
+    /* attract mode: until the visitor touches it, the core presents each project in turn */
+    if (attract && active() && performance.now() - lastInteract > 4200){ lastInteract = performance.now(); setFocus(focus + 1, false); }
+    if (!dragging){
+      /* keep aiming at the visitor even while the camera sways with the mouse */
+      qTarget.copy(qBasis(forward())).multiply(qBasis(nodes[focus].d).invert());
+      group.quaternion.slerp(qTarget, 1 - Math.pow(1 - 0.07, Math.min(0.3, dt * 60)));
+    }
+    /* shimmer: a few glyphs change every frame */
+    if (now - shimmerAt > 0.08){
+      shimmerAt = now;
+      for (let s = 0; s < 40; s++){ glyph[(Math.random() * N) | 0] = (Math.random() * GL.length) | 0; }
+      geom.attributes.aGlyph.needsUpdate = true;
+    }
+    /* constellation colours: project colour; focused one pulses; explored ones turn gold */
+    pulse = Math.max(0, pulse - dt * 1.5);
+    nodes.forEach((n, k) => {
+      const seen = VISITED_PROJECTS.has(n.anchor.userData.spec.project.id);
+      const isF = (k === focus && active()) || hl.has(n.anchor.userData.spec.project.id);
+      const base = seen ? n.c.clone().lerp(gold, 0.55) : n.c;
+      const glow = isF ? 0.35 + 0.25 * Math.sin(now * 4) + pulse : 0;
+      const c = base.clone().lerp(white, Math.min(1, glow));
+      n.members.forEach(i => { col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; size[i] = (isF ? 0.3 : 0.22) * (1 + pulse * 0.8); });
+    });
+    geom.attributes.aColor.needsUpdate = true; geom.attributes.aSize.needsUpdate = true;
+  }
+  function reset(){ focus = 0; attract = true; aimed = false; group.quaternion.identity(); qTarget.identity(); lastInteract = 0; }
+  setTimeout(() => setFocus(0, false), 0);
+  return {
+    update, handleClick, reset, openFocused,
+    highlight: (ids) => { hl = new Set(ids || []); },
+    focus: (k) => setFocus(k, true),
+    current: () => focus,
+    anchor: (pid) => { const n = nodes.find(n => n.anchor.userData.spec.project.id === pid); return n ? n.anchor : null; },
+    reticleTarget: () => (active() && cognitiveCore.userData.activated) ? nodes[focus].anchor : null,
+    screenCircle,
+  };
+})();
+window.GlyphNav = GlyphNav;
 
 /* Door open/close animations (airlock split) */
 function openDoor(door){
@@ -4904,13 +5209,14 @@ function onSceneClick(e){
         return;
       }
     }
+    if (cx != null && GlyphNav.handleClick(cx, cy)) return;
   }
 }
 
 function onAnyClick(e){
   if (e.target.closest('.pill') || e.target.closest('.skip') || e.target.closest('.profile-card') || e.target.closest('.profile-close') || e.target.closest('.module-info')) return;
   /* UI layers (HUD buttons, panels, modals, links) must never fall through to the 3D scene or start the cinematic */
-  if (!e.target.closest('#initiate-btn') && e.target.closest('button, a, .research, .proj-shelf, .finale, .future-modal, .profile, #skill-popup, .analytics-panel, #room-guide, .hud-aux, .hud-emblem, #toasts')) return;
+  if (!e.target.closest('#initiate-btn') && e.target.closest('button, a, input, .chat, .research, .proj-shelf, .finale, .future-modal, .profile, #skill-popup, .analytics-panel, #room-guide, .hud-aux, .hud-emblem, #toasts')) return;
   if (MODAL_PHASES.includes(STATE.phase)) return;
   if (STATE.phase === 'room'){ onSceneClick(e); return; }
   if (CINE.active || STATE.phase === 'corridor_drift' || STATE.roomEntered) return;
@@ -4919,7 +5225,7 @@ function onAnyClick(e){
 
 document.addEventListener('click', onAnyClick);
 document.addEventListener('keydown', (e) => {
-  const onControl = e.target && e.target.closest && e.target.closest('button, a, input, textarea, select');
+  const onControl = e.target && e.target.closest && e.target.closest('button, a, input, textarea, select, .chat');
   const uiOpen = document.querySelector('.research.show, .profile.show, .finale.show, .future-modal.show, .proj-shelf.show, #skill-popup.show');
   if ((e.code === 'Space' || e.code === 'Enter') && !onControl && !uiOpen){
     if (e.code === 'Space') e.preventDefault();
@@ -5028,7 +5334,26 @@ if (navPrevBtn){
 }
 window.navigateBack = navigateBack;
 
-/* ── Skill popup mid-screen ── */
+/* Skill → projects where it was used: derived from each project's tags and stack, plus explicit links */
+const SKILL_EXTRA = {
+  'GitHub': ['hsentinel', 'mirakl', 'nba'],
+  'HTML/CSS/JS': ['hsentinel'],
+  'Analytical Reasoning': ['nba', 'olist', 'safran'],
+  'Project Coordination': ['hsentinel', 'mirakl', 'todomaking'],
+  'Problem Solving': ['payfit', 'hsentinel', 'safran'],
+  'Communication': ['payfit', 'mirakl', 'todomaking'],
+};
+function projectsForSkill(name){
+  const n = name.toLowerCase();
+  const found = PROJECTS.filter(p => {
+    const d = MODULE_DETAILS[p.id] || {};
+    const pool = [...(p.tags || []), ...((d.en && d.en.stack) || []).map(s => s[0]), ...((d.en && d.en.skills) || [])].map(s => s.toLowerCase());
+    return pool.some(s => s === n || s.split(/[ /·]+/).includes(n));
+  }).map(p => p.id);
+  (SKILL_EXTRA[name] || []).forEach(id => { if (!found.includes(id)) found.push(id); });
+  return found;
+}
+/* Skill popup mid-screen */
 function showSkillPopup(crystal){
   const skill = crystal.userData.skill;
   const ring  = crystal.userData.ring;
@@ -5051,12 +5376,27 @@ function showSkillPopup(crystal){
     imgEl.style.borderColor = hex;
     imgEl.style.boxShadow = `0 0 24px ${hex}55`;
   } else { imgEl.classList.add('hidden'); }
+  const used = projectsForSkill(skill.name);
+  const usedEl = document.getElementById('sp-used');
+  usedEl.innerHTML = used.length
+    ? `<span class="su-lbl">${lang === 'fr' ? 'UTILISÉ DANS' : 'USED IN'}</span><div class="su-list">${used.map(id => { const p = PROJECTS.find(x => x.id === id); return `<button class="su-proj" data-pid="${id}" style="--pc:#${getProjectColor(p).toString(16).padStart(6, '0')}">${p.title.split(' — ')[0]}</button>`; }).join('')}</div>`
+    : '';
+  GlyphNav.highlight(used);
+  popup.classList.remove('show'); void popup.offsetWidth;
   popup.classList.add('show');
   Audio.blip(1800, 0.05, 'sine', 0.09);
 }
 window.showSkillPopup = showSkillPopup;
+document.getElementById('sp-used').addEventListener('click', (e) => {
+  const b = e.target.closest('.su-proj'); if (!b) return;
+  e.stopPropagation();
+  document.getElementById('skill-popup').classList.remove('show');
+  GlyphNav.highlight([]);
+  openResearch(b.dataset.pid);
+});
 document.getElementById('sp-close').addEventListener('click', (e) => {
   e.stopPropagation();
+  GlyphNav.highlight([]);
   document.getElementById('skill-popup').classList.remove('show');
 });
 
@@ -5082,6 +5422,7 @@ function restartExperience(){
     document.body.classList.remove('transit', 'over-interact');
     STATE._returnPhase = null;
     STATE.camFocus = null;
+    GlyphNav.reset();
     /* hard reset state */
     STATE.phase = 'idle';
     STATE.cinematic = false;
@@ -6233,7 +6574,7 @@ function openResearch(projectId){
   if (wasOpen){ researchEl.classList.remove('show'); void researchEl.offsetWidth; }
   enterModalPhase('research_open');
   if (STATE.roomEntered){
-    const fd = moduleMeshes.find(m => m.userData.spec.project.id === projectId);
+    const fd = GlyphNav.anchor(projectId);
     if (fd) STATE.camFocus = fd;
   }
   researchEl.classList.add('show');
@@ -6714,9 +7055,25 @@ const _focusV = new THREE.Vector3(), _focusDir = new THREE.Vector3();
 const _rv = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
 const reticleEl = document.getElementById('holo-reticle');
 function updateReticle(){
-  const d = STATE.hoverModule;
+  const d = GlyphNav.reticleTarget() || STATE.hoverModule;
   if (!reticleEl) return;
   if (!d || STATE.phase !== 'room' || STATE.camFocus){ reticleEl.classList.remove('on'); reticleEl._for = null; return; }
+  if (d.userData.nodeIndex !== undefined){
+    /* constellation: fixed-size lock-on frame around the node */
+    const v = new THREE.Vector3(); d.getWorldPosition(v); v.project(camera);
+    const x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight, s = Math.max(34, Math.min(64, innerHeight * 0.055));
+    reticleEl.classList.toggle('flip', x > innerWidth * 0.5);
+    reticleEl.style.left = (x - s) + 'px'; reticleEl.style.top = (y - s) + 'px'; reticleEl.style.width = reticleEl.style.height = (s * 2) + 'px';
+    if (reticleEl._for !== d){
+      reticleEl._for = d; const p = d.userData.spec.project;
+      reticleEl.style.setProperty('--rc', '#' + d.userData.spec.color.toString(16).padStart(6, '0'));
+      reticleEl.querySelector('.rt-lbl').textContent = d.userData.spec.roman + ' / VII · ' + p.title.split(' — ')[0].toUpperCase();
+      reticleEl.querySelector('.rt-sub').textContent = STATE.lang === 'fr' ? 'CLIQUEZ POUR OUVRIR · GLISSEZ POUR EXPLORER' : 'CLICK TO OPEN · DRAG TO EXPLORE';
+      reticleEl.classList.remove('on'); void reticleEl.offsetWidth;
+    }
+    reticleEl.classList.add('on');
+    return;
+  }
   d.getWorldPosition(_rv[0]);
   _rv[1].setFromMatrixColumn(camera.matrixWorld, 0).multiplyScalar(HOLO_W * 0.5 * d.scale.x).add(_rv[0]);
   _rv[2].setFromMatrixColumn(camera.matrixWorld, 1).multiplyScalar(HOLO_H * 0.5 * d.scale.y).add(_rv[0]);
@@ -6730,8 +7087,8 @@ function updateReticle(){
     reticleEl._for = d;
     const p = d.userData.spec.project;
     reticleEl.style.setProperty('--rc', '#' + d.userData.spec.color.toString(16).padStart(6, '0'));
-    reticleEl.querySelector('.rt-lbl').textContent = (STATE.lang === 'fr' ? '◎ CIBLE VERROUILLÉE · ' : '◎ TARGET LOCKED · ') + p.title.split(' — ')[0].toUpperCase();
-    reticleEl.querySelector('.rt-sub').textContent = STATE.lang === 'fr' ? 'CLIQUEZ POUR OUVRIR' : 'CLICK TO OPEN';
+    reticleEl.querySelector('.rt-lbl').textContent = d.userData.spec.roman + ' / VII · ' + p.title.split(' — ')[0].toUpperCase();
+    reticleEl.querySelector('.rt-sub').textContent = STATE.lang === 'fr' ? 'CLIQUEZ POUR OUVRIR · GLISSEZ POUR EXPLORER' : 'CLICK TO OPEN · DRAG TO EXPLORE';
     reticleEl.classList.remove('on'); void reticleEl.offsetWidth;
   }
   reticleEl.classList.add('on');
@@ -7002,6 +7359,7 @@ function tick(){
       const p = Math.min(1, t0 / 1.5);
       const ep = easeOut(p);
       setOpacity(cognitiveCore, ep);
+      GlyphNav.update(now, dt, ep);
       coreCenterLight.intensity = (1.4 + Math.sin(now * 1.6) * 0.4) * ep;
       /* animate cognitive core */
       coreShell.rotation.x += dt * 0.4;
@@ -7337,6 +7695,168 @@ const Autopilot = (() => {
   return { run, stop, get running(){ return running; } };
 })();
 window.Autopilot = Autopilot;
+
+/* ════════════════════════════════════════════════════════════════════════════
+   JCSS COPILOT — portfolio assistant.
+   Answers only from the facts already in this portfolio (projects, details,
+   path, skills, contacts): short lead + 2–4 clear details + an action.
+   Optional: set window.JCSS_CHAT_ENDPOINT to a server that calls an AI model
+   (never put an API key in this page).
+   ════════════════════════════════════════════════════════════════════════════ */
+const Copilot = (() => {
+  const el = document.getElementById('chat'), log = document.getElementById('chat-log');
+  const chips = document.getElementById('chat-chips'), form = document.getElementById('chat-form'), input = document.getElementById('chat-input');
+  const launch = document.getElementById('chat-launch');
+  const fr = () => STATE.lang === 'fr';
+  const L = (en, frx) => fr() ? frx : en;
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9#+ ]+/g, ' ');
+  const CV = 'https://drive.google.com/file/d/1Dz14cxhgZ7nxHi-MS4XNVsAVVZQszdat/view';
+
+  /* knowledge base — generic entries + one per project (built from the portfolio data) */
+  function kb(){
+    const lang = fr() ? 'fr' : 'en';
+    const out = [
+      { kw: ['qui est', 'who is', 'jahdiel', 'profil', 'profile', 'presente', 'presentation', 'yourself', 'resume'],
+        lead: L('Jahdiel Kinvi — Data Analyst & AI project coordinator.', 'Jahdiel Kinvi — Data Analyst & coordinateur de projets IA.'),
+        pts: [L('At <strong>PMU</strong>: commercial network analysis and optimisation.', 'Chez <strong>PMU</strong> : analyse et optimisation du réseau commercial.'),
+              L('<strong>MSc AI Applied to Business</strong> at Eugenia School.', '<strong>MSc IA appliquée au business</strong> à Eugenia School.'),
+              L('Background in industrial maintenance (Licence SPI, Safran internship).', 'Parcours en maintenance industrielle (Licence SPI, stage Safran).'),
+              L('<strong>Winner</strong> of the PayFit SEO hackathon (March 2026).', '<strong>Vainqueur</strong> du hackathon SEO for PayFit (mars 2026).')],
+        acts: [['cv', L('⬇ CV', '⬇ CV')], ['profile', L('Open profile scan', 'Ouvrir la fiche')]] },
+      { kw: ['projet', 'projets', 'project', 'projects', 'portfolio', 'realisation', 'travaux', 'work'],
+        lead: L('7 projects, from data to AI agents:', '7 projets, de la data aux agents IA :'),
+        pts: PROJECTS.map(p => `<strong>${p.title.split(' — ')[0]}</strong> — ${(lang === 'fr' ? p.desc_fr : p.desc_en).replace(/^★\s*/, '').split(' · ')[0]}`),
+        acts: [['shelf', L('See all projects', 'Voir tous les projets')]] },
+      { kw: ['payfit', 'hackathon', 'gagne', 'won', 'win', 'victoire', 'vainqueur', 'winner', 'prix', 'award'],
+        lead: L('He won the SEO for PayFit hackathon on 6 March 2026.', 'Il a gagné le hackathon SEO for PayFit le 6 mars 2026.'),
+        pts: [L('Question: is PayFit visible inside ChatGPT, Claude and Gemini?', 'Question : PayFit est-il visible dans ChatGPT, Claude et Gemini ?'),
+              L('A prompt pipeline auditing <strong>20 simulators</strong> across 3 LLMs.', 'Un pipeline de prompts qui audite <strong>20 simulateurs</strong> sur 3 LLM.'),
+              L('Output: a GEO roadmap at 0-3-6-12 months. Jury: PayFit, Dust, Make, Eugenia.', 'Livrable : une roadmap GEO à 0-3-6-12 mois. Jury : PayFit, Dust, Make, Eugenia.')],
+        acts: [['open:payfit', L('Open the project', 'Ouvrir le projet')]] },
+      { kw: ['competence', 'competences', 'skill', 'skills', 'stack', 'outil', 'outils', 'tools', 'techno', 'python', 'sql'],
+        lead: L('Skills in 4 families:', 'Compétences en 4 familles :'),
+        pts: SKILL_RINGS.map(r => `<strong>${lang === 'fr' ? r.label_fr : r.label_en}</strong> — ${r.nodes.map(n => (lang === 'fr' && n.name_fr) || n.name).join(', ')}`),
+        acts: [] },
+      { kw: ['contact', 'contacter', 'mail', 'email', 'linkedin', 'joindre', 'reach', 'cv', 'recruter', 'hire', 'recrutement', 'entretien', 'interview', 'disponible', 'available'],
+        lead: L('The fastest way: email or LinkedIn.', 'Le plus rapide : e-mail ou LinkedIn.'),
+        pts: [L('Email: <strong>jkinvi@eugeniaschool.com</strong>', 'E-mail : <strong>jkinvi@eugeniaschool.com</strong>'),
+              L('LinkedIn: linkedin.com/in/jahdiel-k', 'LinkedIn : linkedin.com/in/jahdiel-k'),
+              L('GitHub: github.com/ycoj2309', 'GitHub : github.com/ycoj2309')],
+        acts: [['mail', L('✉ Email', '✉ E-mail')], ['linkedin', 'LinkedIn'], ['cv', L('⬇ CV', '⬇ CV')]] },
+      { kw: ['formation', 'etudes', 'education', 'ecole', 'school', 'diplome', 'degree', 'master', 'msc', 'eugenia', 'licence', 'parcours', 'path', 'experience', 'pmu', 'alternance'],
+        lead: L('Path: from industry to data & AI.', 'Parcours : de l’industrie à la data et l’IA.'),
+        pts: PATH_STEPS.map(s => `<strong>${s[lang][0]}</strong> — ${s[lang][1]}`),
+        acts: [['profile', L('Open profile scan', 'Ouvrir la fiche')]] },
+      { kw: ['agent', 'agents', 'ia', 'ai', 'llm', 'automatisation', 'automation', 'n8n', 'dust', 'computer use', 'agentique', 'agentic'],
+        lead: L('AI agents are the common thread of 4 projects:', 'Les agents IA relient 4 projets :'),
+        pts: [L('<strong>H Sentinel</strong> — computer-use agents that prove security flaws (59/60, 0 false positive).', '<strong>H Sentinel</strong> — agents computer-use qui prouvent des failles (59/60, 0 faux positif).'),
+              L('<strong>Mirakl</strong> — agentic pipeline: catalogue → fit → 1:1 email.', '<strong>Mirakl</strong> — pipeline agentique : catalogue → fit → email 1:1.'),
+              L('<strong>Todomaking</strong> — a Dust agent that extracts every task (-2h30/week).', '<strong>Todomaking</strong> — un agent Dust qui extrait chaque tâche (-2h30/semaine).'),
+              L('<strong>PayFit</strong> — LLM visibility pipeline (hackathon won).', '<strong>PayFit</strong> — pipeline de visibilité LLM (hackathon gagné).')],
+        acts: [['open:hsentinel', 'H Sentinel'], ['open:mirakl', 'Mirakl']] },
+    ];
+    PROJECTS.forEach(p => {
+      const s = STORIES[p.id], d = MODULE_DETAILS[p.id];
+      if (!s || !d) return;
+      const name = p.title.split(' — ')[0];
+      out.push({
+        kw: [p.id, ...norm(name).split(' ').filter(w => w.length > 2), ...p.tags.map(norm)],
+        lead: `${name} — ${(s.p[lang] || s.p.en)}`,
+        pts: [L('Method: ', 'Méthode : ') + (s.m[lang] || s.m.en), L('Result: ', 'Résultat : ') + `<strong>${s.big}</strong> ` + (s.r[lang] || s.r.en)],
+        acts: [['open:' + p.id, L('Open the project', 'Ouvrir le projet')]].concat(d.app ? [['url:' + d.app.href, L('▶ Open the app', "▶ Ouvrir l'app")]] : []),
+        project: true,
+      });
+    });
+    return out;
+  }
+  /* "does he know X?" → yes, and where it was used */
+  function skillAnswer(words){
+    const skills = SKILL_RINGS.flatMap(r => r.nodes.map(n => ({ n, r }))).filter(({ n }) => n.name !== 'Make');
+    const hit = skills.find(({ n }) => { const k = ' ' + norm(n.name).trim() + ' '; return k.trim().length > 1 && words.includes(k); });
+    if (!hit) return null;
+    const lang = fr() ? 'fr' : 'en', n = hit.n, used = projectsForSkill(n.name);
+    const name = (lang === 'fr' && n.name_fr) || n.name;
+    return {
+      lead: L(`Yes — ${name}.`, `Oui — ${name}.`),
+      pts: [(lang === 'fr' ? n.desc_fr : n.desc_en) || '', L('Family: ', 'Famille : ') + (lang === 'fr' ? hit.r.label_fr : hit.r.label_en)]
+        .concat(used.length ? [L('Used in: ', 'Utilisé dans : ') + used.map(id => '<strong>' + PROJECTS.find(p => p.id === id).title.split(' — ')[0] + '</strong>').join(', ')] : []),
+      acts: used.slice(0, 3).map(id => ['open:' + id, PROJECTS.find(p => p.id === id).title.split(' — ')[0]]),
+    };
+  }
+  function answer(q){
+    const words = ' ' + norm(q) + ' ';
+    if (/ (know|knows|maitrise|connait|utilise|uses|use|sait) /.test(words)){ const s = skillAnswer(words); if (s) return s; }
+    let best = null, bestScore = 0;
+    kb().forEach(e => {
+      let sc = 0;
+      e.kw.forEach(k => { const kk = norm(k).trim(); if (kk && words.includes(' ' + kk + ' ')) sc += kk.length > 3 ? 2 : 1.2; else if (kk.length > 4 && words.includes(kk)) sc += 1; });
+      if (e.project) sc *= 1.15;   /* a named project beats a generic topic */
+      if (sc > bestScore){ bestScore = sc; best = e; }
+    });
+    if (best && bestScore >= 1) return best;
+    const s = skillAnswer(words); if (s) return s;
+    return { lead: L("I only answer from this portfolio's facts — I don't have that one.", 'Je ne réponds qu’à partir des faits de ce portfolio — je n’ai pas cette information.'),
+      pts: [L('Try: projects, PayFit win, skills, path, contact.', 'Essayez : projets, victoire PayFit, compétences, parcours, contact.')],
+      acts: [['mail', L('✉ Ask Jahdiel directly', '✉ Demander à Jahdiel')]] };
+  }
+  function act(code){
+    if (code === 'cv') window.open(CV, '_blank', 'noopener');
+    else if (code === 'mail') location.href = 'mailto:jkinvi@eugeniaschool.com';
+    else if (code === 'linkedin') window.open('https://www.linkedin.com/in/jahdiel-k', '_blank', 'noopener');
+    else if (code === 'shelf'){ close(); openProjShelf(); }
+    else if (code === 'profile'){ close(); openProfile(); }
+    else if (code.startsWith('open:')){ close(); openResearch(code.slice(5)); }
+    else if (code.startsWith('url:')) window.open(code.slice(4), '_blank', 'noopener');
+    if (['cv', 'mail', 'linkedin'].includes(code) && window.Game) Game.award('channel');
+  }
+  function push(role, html){
+    const m = document.createElement('div'); m.className = 'msg ' + role; m.innerHTML = html;
+    log.appendChild(m); log.scrollTop = log.scrollHeight; return m;
+  }
+  function render(a){
+    const acts = (a.acts || []).map(([c, l]) => `<button class="m-act" data-act="${c}">${l}</button>`).join('');
+    return `<div class="m-lead">${a.lead}</div>${a.pts && a.pts.length ? `<ul>${a.pts.map(p => `<li>${p}</li>`).join('')}</ul>` : ''}${acts ? `<div class="m-acts">${acts}</div>` : ''}`;
+  }
+  const esc = (s) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  async function ask(q){
+    q = (q || '').trim(); if (!q) return;
+    push('user', esc(q));
+    const typing = push('bot typing', '<i></i><i></i><i></i>');
+    let a = null;
+    if (window.JCSS_CHAT_ENDPOINT){
+      try {
+        const r = await fetch(window.JCSS_CHAT_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, lang: STATE.lang }) });
+        const j = await r.json(); if (j && j.answer) a = { lead: esc(j.answer), pts: [], acts: [] };
+      } catch(e) { /* fall back to the local answers */ }
+    }
+    if (!a) a = answer(q);
+    setTimeout(() => { typing.remove(); push('bot', render(a)); Audio.blip(1500, 0.04, 'sine', 0.05); }, 420 + Math.random() * 280);
+  }
+  function renderChips(){
+    const list = fr() ? ['Qui est Jahdiel ?', 'La victoire PayFit', 'H Sentinel ?', 'Ses compétences', 'Son parcours', 'Le contacter']
+                      : ['Who is Jahdiel?', 'The PayFit win', 'H Sentinel?', 'Skills', 'Background', 'Contact'];
+    chips.innerHTML = list.map(c => `<button class="chat-chip" type="button">${c}</button>`).join('');
+  }
+  function open(){
+    if (!log.children.length){
+      push('bot', render({ lead: L('Hi — I’m the station’s copilot.', 'Bonjour — je suis le copilote de la station.'),
+        pts: [L('Ask me about Jahdiel’s projects, results, skills or how to reach him.', 'Posez-moi vos questions sur les projets, résultats, compétences ou comment le joindre.')], acts: [] }));
+    }
+    renderChips();
+    el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); launch.setAttribute('aria-expanded', 'true');
+    setTimeout(() => input.focus({ preventScroll: true }), 250);
+    Audio.ensure(); Audio.blip(1200, 0.05, 'sine', 0.07);
+  }
+  function close(){ el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); launch.setAttribute('aria-expanded', 'false'); }
+  launch.addEventListener('click', (e) => { e.stopPropagation(); open(); });
+  document.getElementById('chat-close').addEventListener('click', (e) => { e.stopPropagation(); close(); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); const q = input.value; input.value = ''; ask(q); });
+  chips.addEventListener('click', (e) => { const b = e.target.closest('.chat-chip'); if (b) ask(b.textContent); });
+  log.addEventListener('click', (e) => { const b = e.target.closest('.m-act'); if (b) act(b.dataset.act); });
+  el.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.code === 'Escape') close(); });
+  return { open, close, ask, answer, isOpen: () => el.classList.contains('open') };
+})();
+window.Copilot = Copilot;
 
 /* ════════════════════════════════════════════════════════════════════════════
    GAME LAYER — missions, XP, ranks, badges (progress kept in this browser)

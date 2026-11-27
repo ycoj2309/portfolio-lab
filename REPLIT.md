@@ -12,7 +12,7 @@ Site en ligne actuel : https://ycoj2309.github.io/portfolio-lab/
 
 ## Prompt pour Replit Agent (à copier tel quel)
 
-Tu travailles sur le portfolio immersif de Jahdiel Kinvi, Data Analyst et coordinateur de projets IA (MSc AI Applied to Business, Eugenia School). Le site s'appelle JCSS (Jahdiel Cognitive Space Station) : un portail, une plongée cinématique, puis une salle 3D (Three.js r128) où 7 projets flottent en hologrammes autour d'un globe.
+Tu travailles sur le portfolio immersif de Jahdiel Kinvi, Data Analyst et coordinateur de projets IA (MSc AI Applied to Business, Eugenia School). Le site s'appelle JCSS (Jahdiel Cognitive Space Station) : un portail, une plongée cinématique, puis une salle 3D (Three.js r128) dont le centre est le « noyau de glyphes » (`GlyphNav`) : une sphère de caractères de code où les 7 projets sont 7 constellations colorées ; on la fait tourner (glisser, molette, flèches) et on clique sur le projet en face. S'y ajoutent l'accès rapide, le pilote auto, le jeu (missions et XP, `Game`), le copilote (chatbot local `Copilot`, réponses tirées des faits du site) et la caisse de compétences (chaque compétence montre les projets où elle a servi).
 
 **Objectif** : perfectionner la refonte pour qu'elle soit premium, fiable et vraiment exploitable par un recruteur, sans perdre l'univers.
 
@@ -29,9 +29,10 @@ Tu travailles sur le portfolio immersif de Jahdiel Kinvi, Data Analyst et coordi
 **Chantiers, par ordre de priorité**
 1. **Fiabilité** : aucune erreur dans la console, aucun état bloqué ; le site doit rester fluide sur un ordinateur modeste et un téléphone (garder le budget de lumières 3D bas : pas de lumière ponctuelle par objet).
 2. **Lisibilité recruteur** : en moins de 30 secondes, on doit comprendre qui est Jahdiel, ses 7 projets, sa victoire au hackathon PayFit et comment le contacter (le bouton « Accès rapide » existe déjà, le rendre encore plus évident).
-3. **Caisse de compétences premium** : chaque compétence reliée aux projets où elle a servi (cliquer « n8n » allume H Sentinel et Mirakl).
+3. **Noyau de glyphes** : le garder simple (un seul geste), soigner la lisibilité des constellations et la plongée de la caméra à l'ouverture d'un projet.
 4. **Animations explicatives** : pour chaque projet, une mini-démonstration de ce que fait la solution (ex. un mail qui se transforme en liste de tâches pour Todomaking).
-5. **Finitions premium** : typographie, espacements, cohérence des couleurs (cyan = interaction, magenta = sécurité, émeraude = progression, or = récompense), transitions.
+5. **Copilote** : enrichir sa base de réponses (toujours à partir des faits du site) ; s'il est branché à une vraie IA, passer par un serveur (`window.JCSS_CHAT_ENDPOINT`), jamais de clé dans la page.
+6. **Finitions premium** : typographie, espacements, cohérence des couleurs (cyan = interaction, magenta = sécurité, émeraude = progression, or = récompense), transitions.
 
 **Règles**
 - Ne jamais inventer un chiffre, un résultat ou un fait sur Jahdiel : n'utiliser que ce qui est déjà dans le site ou dans `6 Projets/`.
