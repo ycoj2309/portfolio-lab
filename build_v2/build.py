@@ -39,6 +39,7 @@ data = '\n'.join(parts)
 
 tpl = (HERE / 'template.html').read_text(encoding='utf-8')
 assert '/*@@DATA@@*/' in tpl
-out = tpl.replace('/*@@DATA@@*/', data)
+import datetime
+out = tpl.replace('/*@@DATA@@*/', data).replace('@@BUILD_DATE@@', datetime.date.today().strftime('%d.%m.%Y'))
 (ROOT / 'portfolio_v2.html').write_text(out, encoding='utf-8')
 print('ok', len(out))

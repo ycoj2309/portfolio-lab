@@ -9,11 +9,17 @@ function failOn(page){
   return errs;
 }
 
-test('v2 : entrée par l’iris, aucun texte brut, aucune erreur', async ({ page }) => {
+test('v2 : entrée de nuit (maintenir), aucun texte brut, aucune erreur', async ({ page }) => {
   const errs = failOn(page);
   await page.goto(URL);
-  await page.click('#enter');
-  await expect(page.locator('#intro')).toHaveClass(/gone/, { timeout: 4000 });
+  await expect(page.locator('#intro')).toHaveClass(/named/, { timeout: 6000 });
+  await page.click('#enter');                       // un simple clic ne suffit pas : il faut maintenir
+  await expect(page.locator('#i-tip')).toHaveClass(/on/);
+  await expect(page.locator('#intro')).not.toHaveClass(/rising/);
+  const b = await page.locator('#enter').boundingBox();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.mouse.down(); await page.waitForTimeout(1900); await page.mouse.up();
+  await expect(page.locator('#intro')).toHaveClass(/gone/, { timeout: 6000 });
   await expect(page.locator('body')).toHaveClass(/entered/);
   const raw = await page.evaluate(() => [...document.querySelectorAll('[data-t]')].filter(e => e.textContent.trim() === e.dataset.t).map(e => e.dataset.t));
   expect(raw).toEqual([]);
@@ -67,6 +73,19 @@ test('v2 : copilote — compétence, fait, et refus d’inventer', async ({ page
   const msgs = page.locator('#ch-log .msg.b');
   await expect(msgs.nth(1)).toContainText('n8n');
   await expect(msgs.nth(2)).toContainText(/inventer|make it up/);
+});
+
+test('v2 : thème clair par défaut, bascule sombre mémorisée, « Passer » entre', async ({ page }) => {
+  const errs = failOn(page);
+  await page.goto(URL);
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('light');
+  await page.click('#skip');
+  await expect(page.locator('#intro')).toHaveClass(/gone/, { timeout: 6000 });
+  await page.click('#theme-b');
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
+  await page.reload();
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
+  expect(errs).toEqual([]);
 });
 
 test('v2 : langue FR ⇄ EN', async ({ page }) => {
