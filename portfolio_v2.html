@@ -2139,7 +2139,7 @@ const Night = (() => {
     }
   }
   function onMove(e){
-    if (state !== 'night') return;
+    if (state !== 'night' || !cur) return;
     const sp = mx < 0 ? 0 : Math.hypot(e.clientX - mx, e.clientY - my); mx = e.clientX; my = e.clientY; lastMove = performance.now();
     const g = toGrid(mx, my); if (g) disturb(g.c, g.r, g.r > R * .6 ? 2 : 1, Math.min(10, sp * .22));
   }
@@ -2161,7 +2161,7 @@ const Night = (() => {
     if (wired) { resize(); t0 = performance.now(); lastFrame = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); return; }
     wired = true;
     cv.addEventListener('pointerdown', e => {
-      if (state !== 'night') return; mx = e.clientX; my = e.clientY; lastMove = performance.now();
+      if (state !== 'night' || !cur) return; mx = e.clientX; my = e.clientY; lastMove = performance.now();
       const g = toGrid(mx, my); if (g) disturb(g.c, g.r, 3, 26);
       beacon.classList.remove('flash'); void beacon.offsetWidth; beacon.classList.add('flash');
     });
