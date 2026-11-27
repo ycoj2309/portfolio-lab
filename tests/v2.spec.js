@@ -31,7 +31,7 @@ test('v2 : les 7 projets s’ouvrent, avec précédent / suivant', async ({ page
   const errs = failOn(page);
   await page.goto(URL + '?nointro');
   await expect(page.locator('.pc')).toHaveCount(7);
-  for (const id of ['hsentinel','nba','todomaking','olist','payfit','mirakl']){
+  for (const id of ['nba','todomaking','olist','payfit','mirakl']){
     await page.locator(`.pc[data-pid="${id}"]`).scrollIntoViewIfNeeded();
     await page.locator(`.pc[data-pid="${id}"]`).click();
     await expect(page.locator('#sheet')).toHaveClass(/open/);
@@ -39,7 +39,16 @@ test('v2 : les 7 projets s’ouvrent, avec précédent / suivant', async ({ page
     await page.keyboard.press('Escape');
     await expect(page.locator('#sheet')).not.toHaveClass(/open/);
   }
+  // H Sentinel ouvre sa salle forte ; un trésor porte deux liens (console + banc IDOR)
+  await page.locator('.pc[data-pid="hsentinel"]').scrollIntoViewIfNeeded();
   await page.locator('.pc[data-pid="hsentinel"]').click();
+  await expect(page.locator('#w-world')).toHaveClass(/ready/, { timeout: 4000 });
+  await expect(page.locator('#w-t')).toContainText(/salle forte|vault/);
+  await page.evaluate(() => document.querySelectorAll('#w-world .wg')[9].click());
+  await expect(page.locator('#w-panel a.act')).toHaveCount(2);
+  await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
+  await expect(page.locator('#w-world')).not.toHaveClass(/on/, { timeout: 4000 });
+  await page.evaluate(() => openSheet('hsentinel'));
   await page.click('[data-sh="next"]');
   await expect(page.locator('#sh-panel .sh-h')).toContainText('NBA');
   await page.keyboard.press('Escape');
@@ -61,9 +70,6 @@ test('v2 : les 7 projets s’ouvrent, avec précédent / suivant', async ({ page
   await page.click('#w-panel button.act');
   await expect(page.locator('#sheet')).toHaveClass(/open/, { timeout: 4000 });
   await page.keyboard.press('Escape');
-  await page.locator('.pc[data-pid="hsentinel"]').click();
-  await page.click('[data-sh="next"]');
-  await expect(page.locator('#sh-panel .sh-h')).toContainText('NBA');
   expect(errs).toEqual([]);
 });
 
