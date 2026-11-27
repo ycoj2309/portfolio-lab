@@ -27,7 +27,8 @@
 <title>Jahdiel Kinvi — Cognitive Space Station</title>
 <style>
 :root{
-  --bg-0:#020509; --bg-1:#050a14; --bg-2:#0a1426;
+  --bg-0:#05030b; --bg-1:#0a0614; --bg-2:#120a22;
+  --violet:#9b6bff; --magenta:#ff5c8a; --emerald:#2ee6a6; --gold:#ffc35a;
   --ink:#dff2ff; --ink-dim:rgba(170,210,235,.7); --ink-soft:rgba(120,170,205,.5);
   --cyan:#4ae3ff; --cyan-soft:rgba(74,227,255,.45); --cyan-glow:rgba(74,200,255,.85);
   --hot:#aef0ff; --warn:#ff7050; --green:#4adfa0; --amber:#ffb347;
@@ -829,7 +830,7 @@ body.over-interact{cursor:pointer}
 .holo-reticle .rt-sub{font-size:8.5px;letter-spacing:.3em;color:var(--rc)}
 
 /* ── Loading screen ── */
-#loading-screen{position:fixed;inset:0;z-index:999;background:#010306;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .9s ease}
+#loading-screen{position:fixed;inset:0;z-index:999;background:radial-gradient(60% 50% at 30% 30%,rgba(123,63,228,.16),transparent 70%),radial-gradient(50% 45% at 75% 75%,rgba(46,230,166,.08),transparent 70%),#05030b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .9s ease}
 #loading-screen.hidden{opacity:0;pointer-events:none}
 .load-logo{width:90px;height:90px;border-radius:50%;background:url('jcss_logo.png') center/cover;box-shadow:0 0 30px rgba(74,200,255,.45);animation:load-pulse 1.8s ease-in-out infinite}
 @keyframes load-pulse{0%,100%{box-shadow:0 0 18px rgba(74,200,255,.3)}50%{box-shadow:0 0 55px rgba(74,200,255,.75)}}
@@ -913,10 +914,74 @@ body.i18n-swap [data-i18n]{opacity:0 !important;filter:blur(3px);transition:opac
 @media (prefers-reduced-motion: reduce){
   .research-card,.profile-card,.future-card,.finale-card{clip-path:none;filter:none}
 }
+/* ── Aurora background + palette accents ── */
+html,body{background:var(--bg-0)}
+#aurora{position:fixed;inset:-12%;z-index:-1;pointer-events:none;filter:blur(50px) saturate(1.15);
+  background:
+    radial-gradient(38% 34% at 18% 22%,rgba(123,63,228,.30),transparent 70%),
+    radial-gradient(34% 30% at 84% 16%,rgba(255,92,138,.2),transparent 70%),
+    radial-gradient(40% 36% at 80% 80%,rgba(46,230,166,.22),transparent 70%),
+    radial-gradient(32% 26% at 20% 84%,rgba(255,179,71,.18),transparent 70%),
+    radial-gradient(50% 40% at 50% 45%,rgba(40,120,220,.12),transparent 75%);
+  animation:aurora-drift 46s ease-in-out infinite alternate}
+@keyframes aurora-drift{0%{transform:translate3d(0,0,0) rotate(0) scale(1)}50%{transform:translate3d(3%,-2%,0) rotate(5deg) scale(1.06)}100%{transform:translate3d(-3%,2.5%,0) rotate(-4deg) scale(1.02)}}
+/* cockpit image graded into the palette */
+#portal-bg::after{content:'';position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;
+  background:linear-gradient(125deg,rgba(150,80,255,.42) 0%,rgba(150,80,255,0) 42%,rgba(46,230,166,.22) 72%,rgba(255,179,71,.24) 100%)}
+.vignette{background:radial-gradient(ellipse at center,transparent 48%,rgba(5,3,11,.7) 100%)}
+.prompt .cta{background:linear-gradient(180deg,rgba(74,227,255,.08),rgba(123,63,228,.24));box-shadow:0 0 24px rgba(74,200,255,.22),0 0 40px rgba(123,63,228,.18),inset 0 0 16px rgba(74,200,255,.08)}
+.prompt .cta:hover{background:linear-gradient(180deg,rgba(74,227,255,.16),rgba(123,63,228,.4));box-shadow:0 0 32px rgba(74,200,255,.45),0 0 60px rgba(123,63,228,.35)}
+.research-bg,.profile-bg{background:radial-gradient(ellipse at 30% 20%,rgba(80,40,150,.5),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(20,110,90,.35),transparent 60%),rgba(5,3,11,.9)}
+.finale-bg{background:radial-gradient(ellipse at 25% 30%,rgba(123,63,228,.45),transparent 60%),radial-gradient(ellipse at 75% 70%,rgba(255,179,71,.18),transparent 60%),rgba(5,3,11,.96)}
+.proj-shelf,.analytics-panel{background:linear-gradient(180deg,rgba(14,8,28,.96),rgba(5,3,11,.97))}
+.prompt .title{text-shadow:0 0 32px rgba(5,3,11,.9),0 1px 4px rgba(0,0,0,.95),0 0 22px rgba(74,200,255,.45),0 0 44px rgba(123,63,228,.35)}
+/* ── Gamification ── */
+.xp-chip{gap:8px;border-color:rgba(46,230,166,.45)}
+.xp-chip .xp-lv{color:var(--emerald);font-weight:700}
+.xp-chip .xp-rank{color:var(--ink)}
+.xp-track{width:52px;height:4px;background:rgba(46,230,166,.15);position:relative;overflow:hidden}
+.xp-track i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--emerald),#a6ffdf);box-shadow:0 0 8px var(--emerald);transition:width .9s var(--e-out)}
+.xp-chip.gain{animation:xp-gain .9s var(--e-out)}
+@keyframes xp-gain{0%{box-shadow:0 0 0 rgba(46,230,166,0)}30%{box-shadow:0 0 26px rgba(46,230,166,.8);transform:scale(1.06)}100%{box-shadow:0 0 0 rgba(46,230,166,0);transform:none}}
+@media (max-width:720px){.xp-chip .xp-rank{display:none}.xp-track{width:30px}}
+#toasts{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:95;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:12px;min-width:280px;max-width:min(440px,92vw);padding:10px 16px 10px 12px;font-family:var(--mono);background:linear-gradient(90deg,rgba(30,18,4,.95),rgba(10,6,20,.95));border:1px solid rgba(255,195,90,.6);box-shadow:0 0 30px rgba(255,179,71,.25),0 10px 30px rgba(0,0,0,.5);position:relative;overflow:hidden;animation:toast-in .6s var(--e-spring) both}
+.toast.out{animation:toast-out .45s var(--e-io) forwards}
+.toast::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(90deg,transparent,rgba(255,230,170,.35),transparent);animation:shine 1.4s ease .3s 1}
+.toast .t-ico{width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#1a0e00;background:radial-gradient(circle,#ffe3a1,#ffb347);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);flex-shrink:0}
+.toast .t-txt{display:flex;flex-direction:column;gap:2px;flex:1}
+.toast .t-kind{font-size:8px;letter-spacing:.3em;color:var(--gold)}
+.toast .t-title{font-size:11px;letter-spacing:.12em;color:#fff6e0}
+.toast .t-xp{font-size:12px;font-weight:700;color:var(--emerald);text-shadow:0 0 10px rgba(46,230,166,.7)}
+.toast.rank{border-color:rgba(46,230,166,.7);background:linear-gradient(90deg,rgba(4,30,22,.95),rgba(10,6,20,.95))}
+.toast.rank .t-ico{background:radial-gradient(circle,#c8ffe9,#2ee6a6)}
+.toast.rank .t-kind{color:var(--emerald)}
+@keyframes toast-in{from{opacity:0;transform:translateY(-16px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes toast-out{to{opacity:0;transform:translateY(-10px) scale(.96)}}
+.ms-xp{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.2em;color:var(--emerald);margin-bottom:6px}
+.ms-xp #ms-rank-txt{color:var(--gold)}
+.ms-track{height:4px;background:rgba(46,230,166,.12);margin-bottom:12px;overflow:hidden}
+.ms-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--emerald),var(--gold));transition:width .9s var(--e-out)}
+.ms-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.ms-list li{display:flex;gap:8px;align-items:flex-start;font-size:8.5px;letter-spacing:.1em;line-height:1.5;color:rgba(200,215,235,.6)}
+.ms-list li .m-box{width:12px;height:12px;border:1px solid rgba(46,230,166,.45);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:#021a12}
+.ms-list li.done{color:rgba(220,255,240,.95)}
+.ms-list li.done .m-box{background:var(--emerald);border-color:var(--emerald);box-shadow:0 0 8px var(--emerald)}
+.ms-list li .m-xp{margin-left:auto;color:var(--gold);white-space:nowrap}
+.ms-list li .m-hint{display:block;color:rgba(155,107,255,.8);font-style:italic}
+.analytics-panel{width:300px;right:-330px}
+.hud-emblem{cursor:pointer}
+.hud-emblem.egg-spin{animation:egg-spin 1.2s var(--e-out)}
+@keyframes egg-spin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.5);box-shadow:0 0 40px var(--gold)}100%{transform:rotate(360deg) scale(1)}}
+.finale-rank{display:inline-flex;gap:10px;align-items:center;margin:-14px 0 22px;padding:6px 14px;border:1px solid rgba(46,230,166,.5);font-size:10px;letter-spacing:.28em;color:var(--emerald);background:rgba(46,230,166,.06)}
+.finale-rank:empty{display:none}
+.confetti{position:fixed;width:7px;height:12px;z-index:96;pointer-events:none;animation:confetti 1.8s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes confetti{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
 </style>
 </head>
 <body>
 
+<div id="aurora" aria-hidden="true"></div>
 <div id="portal-bg" aria-hidden="true"></div>
 <!-- Loading screen — fades out after first render -->
 <div id="loading-screen" aria-hidden="true">
@@ -950,6 +1015,11 @@ body.i18n-swap [data-i18n]{opacity:0 !important;filter:blur(3px);transition:opac
     </div>
   </div>
   <div class="toggles">
+    <button id="xp-chip" class="pill xp-chip" aria-label="Missions and experience">
+      <span class="xp-lv" id="xp-lv">LV 1</span>
+      <span class="xp-rank" id="xp-rank">CADET</span>
+      <span class="xp-track" aria-hidden="true"><i id="xp-fill"></i></span>
+    </button>
     <button id="quick-toggle" class="pill pill-quick" aria-label="Quick view: all projects, CV and contacts">
       <span class="icon" aria-hidden="true">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
@@ -1023,7 +1093,7 @@ body.i18n-swap [data-i18n]{opacity:0 !important;filter:blur(3px);transition:opac
 
 <div class="hud-aux">
   <button class="btn-projects" id="btn-projects" aria-label="Project catalog"><span data-i18n="hud_projects">⊞ PROJECTS</span></button>
-  <button class="btn-analytics" id="btn-analytics" aria-label="Session analytics"><span data-i18n="hud_analytics">◎ ANALYTICS</span></button>
+  <button class="btn-analytics" id="btn-analytics" aria-label="Session analytics"><span data-i18n="hud_analytics">◎ MISSIONS</span></button>
   <button class="btn-future" id="btn-future" aria-label="Open future projects chamber"><span data-i18n="hud_future">◆ FUTURE</span></button>
   <button class="btn-finale" id="btn-finale" aria-label="View mission complete"><span data-i18n="hud_finale">★ MISSION</span></button>
 </div>
@@ -1052,6 +1122,9 @@ body.i18n-swap [data-i18n]{opacity:0 !important;filter:blur(3px);transition:opac
     <span data-i18n="an_title">◎ SESSION ANALYTICS</span>
     <button class="analytics-close" id="analytics-close" aria-label="Close analytics">×</button>
   </div>
+  <div class="ms-xp"><span id="ms-xp-txt">0 / 1000 XP</span><span id="ms-rank-txt">CADET</span></div>
+  <div class="ms-track"><i id="ms-fill"></i></div>
+  <ul class="ms-list" id="ms-list"></ul>
   <div class="analytics-row"><span data-i18n="an_time">TIME ON STATION</span><span class="a-val" id="a-time">00:00</span></div>
   <div class="analytics-bar-row">
     <div class="analytics-bar-lbl" data-i18n="an_explored">MODULES EXPLORED</div>
@@ -1153,6 +1226,8 @@ body.i18n-swap [data-i18n]{opacity:0 !important;filter:blur(3px);transition:opac
   </div>
 </div>
 
+<div id="toasts" aria-live="polite"></div>
+
 <!-- Lock-on reticle over the hovered hologram -->
 <div class="holo-reticle" id="holo-reticle" aria-hidden="true">
   <span class="rt-c tl"></span><span class="rt-c tr"></span><span class="rt-c bl"></span><span class="rt-c br"></span>
@@ -1230,6 +1305,7 @@ body.i18n-swap [data-i18n]{opacity:0 !important;filter:blur(3px);transition:opac
     <div class="finale-tag" data-i18n="finale_tag">TRANSMISSION · INBOUND</div>
     <h2 class="finale-title" id="finale-title" data-i18n="finale_title">MISSION COMPLETE</h2>
     <div class="finale-subtitle" data-i18n="finale_subtitle">JCSS · END OF TRANSMISSION</div>
+    <div class="finale-rank" id="finale-rank"></div>
     <p class="finale-body" data-i18n="finale_body">You've reached the end of the cognitive perimeter. Thank you for orbiting the station — for inspecting each research node, for unlocking the cargo, for tracing every signal back to the source. The data you've reviewed is real, the workflows are auditable, and the curiosity that brought you here is exactly what builds the next layer of work. The station remains open. Signals stay live.</p>
     <div class="finale-sig" data-i18n="finale_sig">JAHDIEL KINVI · COGNITIVE NODE 01</div>
     <div class="finale-actions">
@@ -1495,11 +1571,11 @@ const I18N = {
     quick_label: 'QUICK VIEW',
     autopilot_label: 'AUTOPILOT',
     hud_projects: '⊞ PROJECTS',
-    hud_analytics: '◎ ANALYTICS',
+    hud_analytics: '◎ MISSIONS',
     shelf_title: '◈ QUICK VIEW — 7 RESEARCH NODES',
     shelf_who: '<strong>Jahdiel Kinvi</strong> · Data Analyst &amp; AI Project Coordinator · MSc AI Applied to Business<br><span class="win">★ Winner — Hackathon SEO for PayFit (March 2026)</span>',
     shelf_cv: '⬇ DOWNLOAD CV',
-    an_title: '◎ SESSION ANALYTICS', an_time: 'TIME ON STATION', an_explored: 'MODULES EXPLORED',
+    an_title: '◎ MISSION LOG', an_time: 'TIME ON STATION', an_explored: 'MODULES EXPLORED',
     an_visited: 'PROJECTS VISITED', an_crate: 'CRATE OPENED', an_profile: 'PROFILE SCANNED', an_lang: 'LANGUAGE', an_yes: '✓ YES',
     sp_close: '◈ CLOSE',
     prof_track_lbl: 'TRACK RECORD',
@@ -1608,11 +1684,11 @@ const I18N = {
     quick_label: 'ACCÈS RAPIDE',
     autopilot_label: 'PILOTE AUTO',
     hud_projects: '⊞ PROJETS',
-    hud_analytics: '◎ ANALYTICS',
+    hud_analytics: '◎ MISSIONS',
     shelf_title: '◈ ACCÈS RAPIDE — 7 NŒUDS DE RECHERCHE',
     shelf_who: '<strong>Jahdiel Kinvi</strong> · Data Analyst &amp; Coordinateur de projets IA · MSc IA appliquée au business<br><span class="win">★ Vainqueur — Hackathon SEO for PayFit (mars 2026)</span>',
     shelf_cv: '⬇ TÉLÉCHARGER LE CV',
-    an_title: '◎ ANALYTICS DE SESSION', an_time: 'TEMPS EN STATION', an_explored: 'MODULES EXPLORÉS',
+    an_title: '◎ JOURNAL DE MISSION', an_time: 'TEMPS EN STATION', an_explored: 'MODULES EXPLORÉS',
     an_visited: 'PROJETS VISITÉS', an_crate: 'CAISSE OUVERTE', an_profile: 'PROFIL SCANNÉ', an_lang: 'LANGUE', an_yes: '✓ OUI',
     sp_close: '◈ FERMER',
     prof_track_lbl: 'FAITS MARQUANTS',
@@ -1725,6 +1801,7 @@ function applyI18n(){
   oth.textContent = STATE.lang === 'en' ? 'FR' : 'EN';
   if (window._refreshModuleLabels) window._refreshModuleLabels();
   if (window._refreshCrateLabels) window._refreshCrateLabels();
+  if (window.Game) Game.render(false);
 }
 
 
@@ -2070,14 +2147,14 @@ const canvas = document.getElementById('stage');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setClearColor(0x010306, 0); /* transparent during portal idle – concept bg shows through */
+renderer.setClearColor(0x05030b, 0); /* transparent: the aurora layer shows through empty space */
 /* Hide loading screen after first render frame */
 requestAnimationFrame(() => requestAnimationFrame(() => { if(window._hideLoadScreen) window._hideLoadScreen(); }));
 /* Fallback: rAF never fires in a background tab — don't leave the loader up forever */
 setTimeout(() => { if (window._hideLoadScreen && document.getElementById('loading-screen')) window._hideLoadScreen(); }, 3500);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x020608, 0.014);
+scene.fog = new THREE.FogExp2(0x07040e, 0.014);
 
 const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 1000);
 camera.position.set(0, 0, 26);
@@ -2983,6 +3060,10 @@ earthGroup.add(atmoGlow);
 const sunLight = new THREE.DirectionalLight(0xfff4d8, 0.65);
 sunLight.position.set(80, 30, -60);
 inside.add(sunLight);
+/* aurora fill lights — a touch of each palette colour on the station's surfaces */
+[[0xa66bff, 0.55, [-13, 6, -6]], [0x2ee6a6, 0.4, [13, 4, -4]], [0xffb347, 0.28, [0, -2.5, 7]], [0xff5c8a, 0.25, [0, 7, -14]]].forEach(([c, it, p]) => {
+  const l = new THREE.PointLight(c, it, 42); l.position.set(...p); inside.add(l);
+});
 
 
 /* ── 6.3. COGNITIVE CORE GLOBE ─────────────────────────────────────── */
@@ -4191,6 +4272,7 @@ function toggleCrate(){
     paintCrateSidePanelStatus(true);
     if (crateGroup.userData.intLight) crateGroup.userData.intLight.intensity = 0.45;
     CRATE_OPEN_COUNT++;
+    setTimeout(() => window.Game && Game.award('crate'), 1200);
     Audio.blip(220, 0.12, 'square', 0.18);
     setTimeout(() => Audio.hydraulic(1.2, 0.16), 180);
     setTimeout(() => Audio.voice(t('voice_skill')), 350);
@@ -4419,6 +4501,8 @@ function startRoomTransition(){
 
 function finishRoomTransition(){
   ROOM_TRANS.active = false;
+  renderer.setClearColor(0x05030b, 0);   /* back to transparent after the black flash: aurora behind the bay window */
+  setTimeout(() => window.Game && Game.award('enter'), 1600);
   document.body.classList.remove('transit');
   STATE.phase = 'room';
   STATE.roomEntered = true;
@@ -4565,7 +4649,7 @@ function _startCinematicCore(originX, originY){
     if (pbg){ pbg.style.transition = 'opacity .9s ease'; pbg.style.opacity = '0'; }
     if (window._portalDynamics) window._portalDynamics.pause();
   }, 2100);
-  window._diveTimer2 = setTimeout(() => { if (STATE.phase !== 'idle') renderer.setClearColor(0x010306, 1); }, 2900);
+  window._diveTimer2 = setTimeout(() => { if (STATE.phase !== 'idle') renderer.setClearColor(0x05030b, 0); }, 2900);
   triggerEmblemSplit();
   Audio.ensure();
   Audio.startAmbient();
@@ -4601,7 +4685,7 @@ function skipCinematic(){
   const pbg = document.getElementById('portal-bg');
   if (pbg) pbg.style.opacity = '0';
   if (window._portalDynamics) window._portalDynamics.pause();
-  renderer.setClearColor(0x010306, 1);
+  renderer.setClearColor(0x05030b, 0);
   scanProgress = 1; pistonProgress = 1; coreIntensity = 1;
   shutterProgress = 1; cameraDolly = 1;
   CINE.startTime = performance.now() / 1000 - CINE.duration;
@@ -4752,6 +4836,7 @@ function onSceneClick(e){
         const c = obj.userData.contactRef;
         Audio.blip(1600, 0.08, 'sine', 0.16);
         window.open(c.href, '_blank', 'noopener');
+        if (window.Game) Game.award('channel');
         e.stopPropagation();
         return;
       }
@@ -4774,7 +4859,7 @@ function onSceneClick(e){
 function onAnyClick(e){
   if (e.target.closest('.pill') || e.target.closest('.skip') || e.target.closest('.profile-card') || e.target.closest('.profile-close') || e.target.closest('.module-info')) return;
   /* UI layers (HUD buttons, panels, modals, links) must never fall through to the 3D scene or start the cinematic */
-  if (!e.target.closest('#initiate-btn') && e.target.closest('button, a, .research, .proj-shelf, .finale, .future-modal, .profile, #skill-popup, .analytics-panel, #room-guide, .hud-aux')) return;
+  if (!e.target.closest('#initiate-btn') && e.target.closest('button, a, .research, .proj-shelf, .finale, .future-modal, .profile, #skill-popup, .analytics-panel, #room-guide, .hud-aux, .hud-emblem, #toasts')) return;
   if (MODAL_PHASES.includes(STATE.phase)) return;
   if (STATE.phase === 'room'){ onSceneClick(e); return; }
   if (CINE.active || STATE.phase === 'corridor_drift' || STATE.roomEntered) return;
@@ -5048,7 +5133,7 @@ function restartExperience(){
     const pdyn = document.getElementById('portal-dynamic');
     if(pdyn){ pdyn.style.transition = 'none'; pdyn.style.opacity = '1'; setTimeout(()=>{ pdyn.style.transition = 'opacity .5s ease'; },50); }
     if(window._portalDynamics) window._portalDynamics.resume();
-    renderer.setClearColor(0x010306, 0);
+    renderer.setClearColor(0x05030b, 0);
     corridor.visible = false;
     inside.visible = false;
     /* shutters/pistons reset */
@@ -5206,6 +5291,7 @@ async function revealProfileTyped(){
 
 function openProfile(){
   PROFILE_SCANNED = true;
+  setTimeout(() => window.Game && Game.award('scan'), 3200);
   profileEl.classList.add('show');
   enterModalPhase('profile_open');
   /* Reset rows to empty so the typewriter can re-write each time */
@@ -6188,6 +6274,7 @@ function openAnalyticsPanel(){
   /* Close shelf if open */
   closeProjShelf();
   panel.classList.add('show');
+  if (window.Game) Game.render(false);
   refreshAnalytics();
   if (!analyticsIntervalId) analyticsIntervalId = setInterval(refreshAnalytics, 1000);
 }
@@ -6254,6 +6341,7 @@ function openProjShelf(){
   closeAnalyticsPanel();
   buildProjectShelf();
   shelf.classList.add('show');
+  if (window.Game) Game.award('quick');
 }
 
 function closeProjShelf(){
@@ -6263,6 +6351,7 @@ function closeProjShelf(){
 
 function trackProjectVisit(projectId){
   if (!projectId) return;
+  if (window.Game) Game.project(projectId);
   VISITED_PROJECTS.add(projectId);
   /* Reveal MISSION button once at least 1 project visited */
   const btnFin = document.getElementById('btn-finale');
@@ -6295,6 +6384,8 @@ function openFinale(){
   const m = document.getElementById('finale-modal');
   if (!m) return;
   pushPhase(STATE.phase);
+  const fr = document.getElementById('finale-rank');
+  if (fr && window.Game) fr.textContent = '▲ ' + Game.rankLabel();
   m.classList.add('show');
   enterModalPhase('finale_open');
   finaleEverShown = true;
@@ -7127,6 +7218,135 @@ const Autopilot = (() => {
   return { run, stop, get running(){ return running; } };
 })();
 window.Autopilot = Autopilot;
+
+/* ════════════════════════════════════════════════════════════════════════════
+   GAME LAYER — missions, XP, ranks, badges (progress kept in this browser)
+   ════════════════════════════════════════════════════════════════════════════ */
+const Game = (() => {
+  const KEY = 'jcss_game_v1';
+  const L = (en, fr) => STATE.lang === 'fr' ? fr : en;
+  const MISSIONS = [
+    { id: 'enter',    xp: 100, en: 'Enter the station',                 fr: 'Entrer dans la station' },
+    { id: 'scan',     xp: 100, en: 'Scan the identification unit',     fr: "Scanner l'unité d'identification" },
+    { id: 'crate',    xp: 100, en: 'Unlock the skills crate',          fr: 'Déverrouiller la caisse de compétences' },
+    { id: 'projects', xp: 0,   en: 'Explore the research nodes',       fr: 'Explorer les nœuds de recherche', per: 50 },
+    { id: 'quick',    xp: 50,  en: 'Use Quick View or Autopilot',      fr: "Utiliser l'accès rapide ou le pilote auto" },
+    { id: 'egg',      xp: 150, en: 'Find the hidden signal',           fr: 'Trouver le signal caché', hint: { en: 'the emblem top-left reacts to insistence', fr: "l'emblème en haut à gauche réagit à l'insistance" } },
+    { id: 'channel',  xp: 150, en: 'Open a channel (CV or contact)',   fr: 'Ouvrir un canal (CV ou contact)' },
+  ];
+  const RANKS = [[0, 'CADET', 'CADET'], [200, 'NAVIGATOR', 'NAVIGATEUR'], [450, 'ANALYST', 'ANALYSTE'], [700, 'COMMANDER', 'COMMANDANT'], [1000, 'CO-PILOT', 'COPILOTE']];
+  const MAX = 1000;
+  let st = { done: [], projects: [] };
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.done)) st = { done: s.done, projects: s.projects || [] }; } catch(e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+  const total = () => PROJECTS.length;
+  const xp = () => Math.min(MAX, MISSIONS.reduce((s, m) => s + (st.done.includes(m.id) ? m.xp : 0), 0) + st.projects.length * 50);
+  const rankIdx = (v) => RANKS.reduce((r, rk, i) => v >= rk[0] ? i : r, 0);
+  const rankName = (i) => STATE.lang === 'fr' ? RANKS[i][2] : RANKS[i][1];
+
+  function render(gain){
+    const v = xp(), ri = rankIdx(v);
+    const lv = document.getElementById('xp-lv'), rk = document.getElementById('xp-rank'), fill = document.getElementById('xp-fill');
+    if (lv) lv.textContent = 'LV ' + (ri + 1);
+    if (rk) rk.textContent = rankName(ri);
+    if (fill) fill.style.width = (v / MAX * 100) + '%';
+    const chip = document.getElementById('xp-chip');
+    if (gain && chip){ chip.classList.remove('gain'); void chip.offsetWidth; chip.classList.add('gain'); }
+    const t = document.getElementById('ms-xp-txt'); if (t) t.textContent = v + ' / ' + MAX + ' XP';
+    const r = document.getElementById('ms-rank-txt'); if (r) r.textContent = rankName(ri);
+    const mf = document.getElementById('ms-fill'); if (mf) mf.style.width = (v / MAX * 100) + '%';
+    const list = document.getElementById('ms-list');
+    if (list){
+      list.innerHTML = MISSIONS.map(m => {
+        const isProj = m.id === 'projects';
+        const done = isProj ? st.projects.length >= total() : st.done.includes(m.id);
+        const label = (STATE.lang === 'fr' ? m.fr : m.en) + (isProj ? ` (${st.projects.length}/${total()})` : '');
+        const pts = isProj ? `+${m.per}/${L('node', 'nœud')}` : `+${m.xp}`;
+        const hint = (!done && m.hint && ri >= 1) ? `<span class="m-hint">${m.hint[STATE.lang] || m.hint.en}</span>` : '';
+        return `<li class="${done ? 'done' : ''}"><span class="m-box">${done ? '✓' : ''}</span><span>${label}${hint}</span><span class="m-xp">${pts}</span></li>`;
+      }).join('');
+    }
+  }
+  function toast(kind, title, pts, cls){
+    const box = document.getElementById('toasts'); if (!box) return;
+    const el = document.createElement('div');
+    el.className = 'toast' + (cls ? ' ' + cls : '');
+    el.innerHTML = `<span class="t-ico">${cls === 'rank' ? '▲' : '★'}</span><span class="t-txt"><span class="t-kind">${kind}</span><span class="t-title">${title}</span></span>${pts ? `<span class="t-xp">${pts}</span>` : ''}`;
+    box.appendChild(el);
+    while (box.children.length > 3) box.firstChild.remove();
+    setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 480); }, 3400);
+  }
+  function confetti(){
+    const cols = ['#9b6bff', '#ff5c8a', '#2ee6a6', '#ffc35a', '#4ae3ff'];
+    const cx = window.innerWidth / 2, cy = 90;
+    for (let i = 0; i < 70; i++){
+      const c = document.createElement('div'); c.className = 'confetti';
+      c.style.left = cx + 'px'; c.style.top = cy + 'px'; c.style.background = cols[i % cols.length];
+      const a = Math.random() * Math.PI, d = 160 + Math.random() * 380;
+      c.style.setProperty('--dx', (Math.cos(a) * d * (Math.random() < .5 ? -1 : 1)) + 'px');
+      c.style.setProperty('--dy', (Math.sin(a) * d + 120) + 'px');
+      c.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      c.style.animationDelay = (Math.random() * 0.15) + 's';
+      document.body.appendChild(c); setTimeout(() => c.remove(), 2100);
+    }
+  }
+  function gained(before){
+    const after = xp();
+    render(true);
+    Audio.chirp(660, 1320, 0.35, 0.12); setTimeout(() => Audio.blip(1760, 0.08, 'sine', 0.1), 180);
+    const rb = rankIdx(before), ra = rankIdx(after);
+    if (ra > rb){
+      setTimeout(() => {
+        toast(L('RANK UP', 'PROMOTION'), `LV ${ra + 1} · ${rankName(ra)}`, '', 'rank');
+        Audio.chirp(330, 1320, 0.7, 0.16);
+        if (after >= MAX){ confetti(); setTimeout(() => toast(L('CLEARANCE: FULL', 'ACCRÉDITATION : TOTALE'), L("You've seen it all. Next step: the CV.", 'Vous avez tout vu. Prochaine étape : le CV.'), ''), 900); }
+      }, 700);
+    }
+  }
+  function award(id){
+    const m = MISSIONS.find(x => x.id === id);
+    if (!m || st.done.includes(id)) return;
+    const before = xp();
+    st.done.push(id); save();
+    toast(L('MISSION COMPLETE', 'MISSION ACCOMPLIE'), STATE.lang === 'fr' ? m.fr : m.en, '+' + m.xp + ' XP');
+    gained(before);
+  }
+  function project(pid){
+    if (st.projects.includes(pid)) return;
+    const before = xp();
+    st.projects.push(pid); save();
+    const p = PROJECTS.find(x => x.id === pid);
+    toast(L('NODE EXPLORED', 'NŒUD EXPLORÉ') + ` · ${st.projects.length}/${total()}`, p ? p.title.split(' — ')[0] : pid, '+50 XP');
+    gained(before);
+  }
+  function rankLabel(){ const v = xp(); return `LV ${rankIdx(v) + 1} · ${rankName(rankIdx(v))} · ${v}/${MAX} XP`; }
+  /* hidden signal: 5 quick clicks on the HUD emblem, or the Konami code */
+  let clicks = [];
+  const em = document.getElementById('hud-emblem');
+  if (em) em.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const now = performance.now(); clicks = clicks.filter(t => now - t < 2500); clicks.push(now);
+    Audio.blip(900 + clicks.length * 180, 0.05, 'sine', 0.08);
+    if (clicks.length >= 5){ clicks = []; em.classList.remove('egg-spin'); void em.offsetWidth; em.classList.add('egg-spin'); award('egg'); }
+  });
+  const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','KeyB','KeyA'];
+  let kpos = 0;
+  window.addEventListener('keydown', (e) => { kpos = (e.code === KONAMI[kpos]) ? kpos + 1 : (e.code === KONAMI[0] ? 1 : 0); if (kpos === KONAMI.length){ kpos = 0; if (em){ em.classList.remove('egg-spin'); void em.offsetWidth; em.classList.add('egg-spin'); } award('egg'); } });
+  /* opening the CV or a contact link counts as opening a channel */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (a && /drive\.google\.com\/file\/d\/1Dz14|linkedin\.com\/in|mailto:|github\.com\/ycoj2309$/.test(a.href)) award('channel');
+  }, true);
+  const chip = document.getElementById('xp-chip');
+  if (chip) chip.addEventListener('click', (e) => {
+    e.stopPropagation(); Audio.ensure();
+    const panel = document.getElementById('analytics-panel');
+    if (panel.classList.contains('show')) closeAnalyticsPanel(); else openAnalyticsPanel();
+  });
+  render(false);
+  return { award, project, render, rankLabel, xp };
+})();
+window.Game = Game;
 
 applyI18n();
 refreshSoundUI();
