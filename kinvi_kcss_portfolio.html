@@ -1523,6 +1523,10 @@ ASSETS.galleries.payfit = [
 
 /* Mirakl: 7 workflows + dashboards + emails + n8n + AI image + 4 event photos */
 ASSETS.galleries.mirakl = [
+  '6%20Projets/HACKATHON%20MIRAKL/Photos/mirakl_equipe.jpg',
+  '6%20Projets/HACKATHON%20MIRAKL/Photos/mirakl_scene.jpg',
+  '6%20Projets/HACKATHON%20MIRAKL/Photos/mirakl_pitch.jpg',
+  '6%20Projets/HACKATHON%20MIRAKL/Photos/mirakl_jury.jpg',
   '6%20Projets/HACKATHON%20MIRAKL/Workflows%20images/Workflow%201.png',
   '6%20Projets/HACKATHON%20MIRAKL/Workflows%20images/Workflow%202.png',
   '6%20Projets/HACKATHON%20MIRAKL/Workflows%20images/Workflow%202_d%C3%A9mo.png',
@@ -4178,6 +4182,12 @@ const SKILL_RINGS = [
       { name: 'Supabase',  desc_en: 'Postgres + auth + storage',            desc_fr: 'Postgres + auth + stockage' },
       { name: 'Power BI',  desc_en: 'Business dashboards',                  desc_fr: 'Dashboards business' },
       { name: 'Tableau',   desc_en: 'Interactive data visualization',       desc_fr: 'Visualisation interactive de données' },
+      { name: 'Excel VBA',        desc_en: 'Macros, pivot tables, automated dashboards', desc_fr: 'Macros, TCD, tableaux de bord automatisés' },
+      { name: 'Power Query',      desc_en: 'Data preparation & transformation', desc_fr: 'Préparation et transformation de données' },
+      { name: 'MySQL',            desc_en: 'Relational databases',              desc_fr: 'Bases de données relationnelles' },
+      { name: 'Google Sheets',    desc_en: 'Collaborative spreadsheets',        desc_fr: 'Tableurs collaboratifs' },
+      { name: 'Google Analytics', desc_en: 'Web analytics',                     desc_fr: 'Mesure d’audience web' },
+      { name: 'Dataiku',          desc_en: 'Data science platform',             desc_fr: 'Plateforme de data science' },
     ],
   },
   {
@@ -4186,12 +4196,18 @@ const SKILL_RINGS = [
     /* Octahedron 1 subdivision — 32 facets, orbital/dynamic */
     geomFactory: () => new THREE.OctahedronGeometry(0.36, 1),
     nodes: [
+      { name: 'Hugging Face', desc_en: 'Open-source AI models', desc_fr: 'Modèles d’IA open source' },
       { name: 'Dust',         desc_en: 'AI agent platform',           desc_fr: 'Plateforme d\'agents IA' },
       { name: 'Make',         desc_en: 'Visual workflow automation',  desc_fr: 'Automatisation visuelle' },
       { name: 'n8n',          desc_en: 'Self-hosted automation',      desc_fr: 'Automation self-hosted' },
       { name: 'Apps Script',  desc_en: 'Google Workspace scripting',  desc_fr: 'Scripting Google Workspace' },
       { name: 'Selenium',     desc_en: 'Browser automation',          desc_fr: 'Automatisation navigateur' },
       { name: 'APIFY',        desc_en: 'Web scraping at scale',       desc_fr: 'Scraping web à l\'échelle' },
+      { name: 'Power Automate', desc_en: 'Microsoft process automation', desc_fr: 'Automatisation de processus Microsoft' },
+      { name: 'Copilot Studio', desc_en: 'Microsoft agent building',      desc_fr: 'Création d’agents Microsoft' },
+      { name: 'Zapier',         desc_en: 'No-code automation',            desc_fr: 'Automatisation no-code' },
+      { name: 'ChatGPT',        desc_en: 'AI assistant',                  desc_fr: 'Assistant IA' },
+      { name: 'ElevenLabs',     desc_en: 'AI voice synthesis',            desc_fr: 'Voix de synthèse par IA' },
     ],
   },
   {
@@ -4205,6 +4221,13 @@ const SKILL_RINGS = [
       { name: 'VS Code',     desc_en: 'Primary IDE',                     desc_fr: 'IDE principal' },
       { name: 'Figma',       desc_en: 'UI design & prototyping',         desc_fr: 'Design UI & prototypage' },
       { name: 'Lovable',     desc_en: 'AI-assisted product building',    desc_fr: 'Build de produit assisté IA' },
+      { name: 'v0',          desc_en: 'AI-generated web interfaces',     desc_fr: 'Interfaces web générées par IA' },
+      { name: 'Vercel',      desc_en: 'Web hosting & deployment',        desc_fr: 'Hébergement & déploiement web' },
+      { name: 'Replit',      desc_en: 'Online development & hosting',    desc_fr: 'Développement & hébergement en ligne' },
+      { name: 'Bolt',     desc_en: 'AI app prototyping',     desc_fr: 'Prototypage d’applis par IA' },
+      { name: 'Notion',   desc_en: 'Docs & organization',    desc_fr: 'Documentation et organisation' },
+      { name: 'Airtable', desc_en: 'No-code databases',      desc_fr: 'Bases de données no-code' },
+      { name: 'HubSpot',  desc_en: 'CRM',                    desc_fr: 'CRM' },
     ],
   },
   {
@@ -4221,6 +4244,27 @@ const SKILL_RINGS = [
         desc_en: 'Reframe, prioritize, ship the simplest path',         desc_fr: 'Reformuler, prioriser, livrer le chemin le plus simple' },
       { name: 'Communication',        name_fr: 'Communication',
         desc_en: 'Synthesize complex topics for non-technical readers', desc_fr: 'Synthétiser des sujets complexes pour non-techniques' },
+    ],
+  },
+  {
+    id: 'industry', color: 0xff8a5c, glowCss: 'rgba(255,138,92,.35)',
+    label_en: 'INDUSTRY · METHODS', label_fr: 'INDUSTRIE · MÉTHODES',
+    /* Cube — 6 faces, solid/engineering */
+    geomFactory: () => new THREE.BoxGeometry(0.42, 0.42, 0.42),
+    nodes: [
+      { name: 'CARL Source', desc_en: 'CMMS — migration led at Safran', desc_fr: 'GMAO — migration pilotée chez Safran' },
+      { name: 'SAP',         desc_en: 'ERP',                              desc_fr: 'ERP' },
+      { name: 'SolidWorks',  desc_en: '3D CAD',                           desc_fr: 'CAO 3D' },
+      { name: 'CATIA',       desc_en: 'CAD (CATIA Composer)',             desc_fr: 'CAO (CATIA Composer)' },
+      { name: 'Arduino',     desc_en: 'Microcontrollers, prototyping',    desc_fr: 'Microcontrôleurs, prototypage' },
+      { name: 'C/C++',       desc_en: 'Low-level programming',            desc_fr: 'Programmation bas niveau' },
+      { name: 'Matlab',      desc_en: 'Scientific computing, control',    desc_fr: 'Calcul scientifique, automatique' },
+      { name: 'V-Model', name_fr: 'Cycle en V', desc_en: 'Specify, build, verify step by step', desc_fr: 'Spécifier, réaliser, vérifier étape par étape' },
+      { name: 'AMDEC',       desc_en: 'Criticality analysis (FMECA)',     desc_fr: 'Analyse de criticité' },
+      { name: '5S',          desc_en: 'Continuous improvement (0.16 → 3/5 at Safran)', desc_fr: 'Amélioration continue (0,16 → 3/5 chez Safran)' },
+      { name: 'SMED',        desc_en: 'Changeover time reduction',        desc_fr: 'Réduction des temps de changement' },
+      { name: 'RACI',        desc_en: 'Roles & responsibilities',         desc_fr: 'Rôles et responsabilités' },
+      { name: 'Risk Management', name_fr: 'Gestion des risques', desc_en: 'Identify, rate, mitigate', desc_fr: 'Identifier, coter, réduire' },
     ],
   },
 ];
@@ -5337,6 +5381,15 @@ window.navigateBack = navigateBack;
 /* Skill → projects where it was used: derived from each project's tags and stack, plus explicit links */
 const SKILL_EXTRA = {
   'GitHub': ['hsentinel', 'mirakl', 'nba'],
+  'Hugging Face': ['hsentinel'],
+  'v0': ['hsentinel'],
+  'Vercel': ['hsentinel'],
+  'Replit': ['hsentinel'],
+  'Bolt': ['hsentinel'],
+  'ElevenLabs': ['hsentinel'],
+  'CARL Source': ['safran'],
+  'Excel VBA': ['safran'],
+  '5S': ['safran'],
   'HTML/CSS/JS': ['hsentinel'],
   'Analytical Reasoning': ['nba', 'olist', 'safran'],
   'Project Coordination': ['hsentinel', 'mirakl', 'todomaking'],

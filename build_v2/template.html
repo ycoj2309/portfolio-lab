@@ -437,6 +437,10 @@ body.entered #id-box{opacity:1;transform:none}
 .sk{position:absolute;left:0;top:0;width:var(--T);height:var(--T);border-radius:16px;background:linear-gradient(180deg,var(--tile2),var(--tile));border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;transition:transform 1s var(--silk),border-radius .8s var(--silk),opacity .4s,border-color .35s,box-shadow .35s;transition-delay:calc(var(--i) * 16ms),calc(var(--i) * 16ms),0s,0s,0s;will-change:transform}
 .sk .lg{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;font:600 13px var(--sans);color:var(--c)}
 .sk .lg img{width:26px;height:26px;object-fit:contain}
+/* pastille claire : les logos restent lisibles sur fond de nuit */
+.sk .lg.im{background:#f7f5f0;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.35)}
+.sk .lg.im img{width:22px;height:22px}
+.sk-card .ic.im{background:#f7f5f0}
 .sk b{font:500 10.5px/1.15 var(--sans);text-align:center;padding:0 6px;color:var(--ink2);transition:opacity .4s}
 .sk .uses{display:flex;gap:3px;height:4px}
 .sk .uses i{width:4px;height:4px;border-radius:50%;background:var(--c)}
@@ -1311,7 +1315,7 @@ function pathScroll(){
 }
 
 /* ═════════ SKILLS CRATE — one dataset, two shapes (families ⇄ constellation) ═════════ */
-const FAM_COL = ['#4ae3ff', '#9b6bff', '#2ee6a6', '#ffc35a'];
+const FAM_COL = ['#4ae3ff', '#9b6bff', '#2ee6a6', '#ffc35a', '#ff8a5c'];
 function projectsForSkill(name){
   const n = name.toLowerCase();
   const found = PROJECTS.filter(p => { const d = MODULE_DETAILS[p.id] || {}; const pool = [...(p.tags || []), ...((d.en && d.en.stack) || []).map(s => s[0]), ...((d.en && d.en.skills) || [])].map(s => s.toLowerCase()); return pool.some(s => s === n || s.split(/[ /·]+/).includes(n)); }).map(p => p.id);
@@ -1329,7 +1333,7 @@ const Skills = (() => {
     SK.forEach((s, i) => {
       const el = document.createElement('button'); el.className = 'sk'; el.dataset.i = i; el.style.setProperty('--i', i); el.style.setProperty('--c', FAM_COL[s.fi]);
       const logo = LOGOS[s.name]; const mono = s.name.replace(/[^A-Za-z0-9]/g, '').slice(0, 2);
-      el.innerHTML = `<span class="lg">${logo ? `<img src="${logo}" alt="">` : mono}</span><b></b><span class="uses">${s.used.map(() => '<i></i>').join('')}</span>`;
+      el.innerHTML = `<span class="lg${logo ? ' im' : ''}">${logo ? `<img src="${logo}" alt="">` : (glyph(s.name, 24) || mono)}</span><b></b><span class="uses">${s.used.map(() => '<i></i>').join('')}</span>`;
       el.onclick = () => select(i); box.appendChild(el); s.el = el; s.u = s.used.length / maxU;
     });
     $('#sk-core').style.backgroundImage = 'url(photo_jahdiel.jpg)';
@@ -1357,12 +1361,12 @@ const Skills = (() => {
       });
       H = y + rowH;
     } else {
-      H = mob ? Math.max(480, W * 1.45) : Math.min(660, Math.max(520, W * .76));
-      const sc = mob ? .5 : .64, half = Tt * sc / 2, cx = W / 2, cy = H / 2, rx = W / 2 - half - 2, ry = H / 2 - half - 2;
+      H = mob ? Math.max(560, W * 1.7) : Math.min(780, Math.max(600, W * .9));
+      const sc = mob ? .44 : .56, half = Tt * sc / 2, cx = W / 2, cy = H / 2, rx = W / 2 - half - 2, ry = H / 2 - half - 2;
       SKILL_RINGS.forEach((r, fi) => {
-        const items = SK.filter(s => s.fi === fi).sort((a, b) => b.used.length - a.used.length), a0 = -Math.PI / 2 + fi * Math.PI / 2 + .16, span = Math.PI / 2 - .32;
-        items.forEach((s, j) => { const a = a0 + span * (items.length === 1 ? .5 : j / (items.length - 1)), k = (.36 + .64 * (1 - s.u)) * (j % 2 ? .84 : 1); s.cx = cx + Math.cos(a) * rx * k; s.cy = cy + Math.sin(a) * ry * k; s.x = s.cx - Tt / 2; s.y = s.cy - Tt / 2; s.s = sc; });
-        const am = a0 + span / 2; fams[fi].style.transform = `translate(${clamp(cx + Math.cos(am) * rx - (Math.cos(am) < 0 ? 0 : 150), 0, W - 150)}px,${clamp(cy + Math.sin(am) * ry * 1.02 - 6, 0, H - 14)}px)`; fams[fi].style.opacity = mob ? 0 : .9;
+        const items = SK.filter(s => s.fi === fi).sort((a, b) => b.used.length - a.used.length), NF = SKILL_RINGS.length, a0 = -Math.PI / 2 + fi * 2 * Math.PI / NF + .12, span = 2 * Math.PI / NF - .24;
+        items.forEach((s, j) => { const a = a0 + span * (items.length === 1 ? .5 : j / (items.length - 1)), k = (.4 + .6 * (1 - s.u)) * [1, .8, .62][j % 3]; s.cx = cx + Math.cos(a) * rx * k; s.cy = cy + Math.sin(a) * ry * k; s.x = s.cx - Tt / 2; s.y = s.cy - Tt / 2; s.s = sc; });
+        const am = a0 + span / 2; fams[fi].style.transform = `translate(${clamp(cx + Math.cos(am) * rx - (Math.cos(am) < 0 ? 0 : 150), 0, W - 150)}px,${clamp(cy + Math.sin(am) * ry * 1.02 - 6, 0, H - 14)}px)`; fams[fi].style.opacity = 0;
       });
       const core = $('#sk-core'); core.style.left = (cx - 46) + 'px'; core.style.top = (cy - 46) + 'px';
       $('#sk-lines').innerHTML = [.36, .68, 1].map(k => `<ellipse cx="${cx}" cy="${cy}" rx="${rx * k}" ry="${ry * k}"/>`).join('') + SK.map((s, i) => `<line data-i="${i}" x1="${cx}" y1="${cy}" x2="${s.cx}" y2="${s.cy}" stroke="${FAM_COL[s.fi]}"/>`).join('');
@@ -1386,7 +1390,7 @@ const Skills = (() => {
     if (sel == null){ c.innerHTML = `<div class="empty"><b>${T('sk_pick')}</b>${T('sk_pick_sub')}</div>`; return; }
     const s = SK[sel], logo = LOGOS[s.name];
     c.style.setProperty('--c', FAM_COL[s.fi]);
-    c.innerHTML = `<div class="ic">${logo ? `<img src="${logo}" alt="">` : s.name.slice(0, 2)}</div>
+    c.innerHTML = `<div class="ic${logo ? ' im' : ''}">${logo ? `<img src="${logo}" alt="">` : (glyph(s.name, 34) || s.name.slice(0, 2))}</div>
       <div class="fm">${esc(L({ en: SKILL_RINGS[s.fi].label_en, fr: SKILL_RINGS[s.fi].label_fr }))}</div>
       <h3>${esc(lang === 'fr' && s.n.name_fr ? s.n.name_fr : s.name)}</h3><p>${esc(lang === 'fr' ? s.n.desc_fr : s.n.desc_en)}</p>
       <div class="ul">${T('used_in')} · ${s.used.length}</div>
@@ -1606,6 +1610,20 @@ function applyLang(){
   [$('#g-seg'), $('#p-seg'), $('#sk-seg')].forEach(knob); pathScroll(); tabKnob();
 }
 
+/* icônes illustratives des capacités cognitives (trait = couleur de la famille) */
+const GLYPH = {
+  'Analytical Reasoning': '<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/><circle cx="17.5" cy="16.5" r="2.6"/><path d="M19.4 18.4 21 20"/>',
+  'Project Coordination': '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="12" cy="10" r="2.4"/><path d="M6.7 7l3.4 2M17.3 7l-3.4 2M12 12.4V16"/>',
+  'Problem Solving': '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/><path d="M10.2 9.6l1.3 1.3 2.4-2.6"/>',
+  'Copilot Studio': '<rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 7V4"/><circle cx="12" cy="3.2" r=".8"/><circle cx="9.5" cy="12" r="1"/><circle cx="14.5" cy="12" r="1"/><path d="M9.5 15h5"/><path d="M20 4.5l.6 1.4L22 6.5l-1.4.6L20 8.5l-.6-1.4L18 6.5l1.4-.6z"/>',
+  'V-Model': '<path d="M3 5l9 14 9-14"/><path d="M3 5h4M17 5h4"/><circle cx="7.5" cy="12" r="1"/><circle cx="16.5" cy="12" r="1"/><path d="M7.5 12h9" stroke-dasharray="1.5 2"/>',
+  'AMDEC': '<path d="M12 3l9 16H3z"/><path d="M12 9v4.5"/><circle cx="12" cy="16.3" r=".7"/>',
+  'SMED': '<circle cx="12" cy="13" r="7.5"/><path d="M12 13V9"/><path d="M12 13l3 2"/><path d="M10 2.5h4"/><path d="M19 6l1.6-1.6"/>',
+  'RACI': '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 4v16M15 4v16"/>',
+  'Risk Management': '<path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6z"/><path d="M12 8v5"/><circle cx="12" cy="16" r=".7"/>',
+  'Communication': '<path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2v2.5L17 17h-4"/><path d="M6 9.5h7M6 12h4"/>'
+};
+const glyph = (n, sz) => GLYPH[n] ? `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPH[n]}</svg>` : '';
 /* ═════════ FICHE D'IDENTITÉ — la photo sort d'un brouillard de pixels, puis le signal est identifié ═════════ */
 const IdCard = (() => {
   const box = $('#idc'), cv = $('#idc-cv'), ctx = cv.getContext('2d'), tag = $('#idc-t');

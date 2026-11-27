@@ -36,7 +36,13 @@ parts.append(sk)
 a = re.search(r'<script id="assets-data" type="application/json">(.*?)</script>', src, re.S)
 logos = json.loads(a.group(1))['logos']
 # logos du dossier logos/ pour les compétences qui n'en avaient pas
-EXTRA = {'SQL': 'logos/SQL%20logo.webp', 'Tableau': 'logos/image%20tableau%20logo.jpeg', 'APIFY': 'logos/Apify_Logo.svg.png'}
+EXTRA = {'SQL': 'logos/SQL%20logo.webp', 'Tableau': 'logos/image%20tableau%20logo.jpeg', 'APIFY': 'logos/Apify_Logo.svg.png', 'Figma': 'logos/figma.svg', 'Lovable': 'logos/lovable.png', 'NumPy': 'logos/numpy.svg', 'Hugging Face': 'logos/huggingface.svg', 'v0': 'logos/v0.svg', 'Vercel': 'logos/vercel.svg', 'Replit': 'logos/replit.svg',
+         'Excel VBA': 'logos/Microsoft_Office_Excel_(2025%E2%80%93present).svg.png', 'Power Query': 'logos/power%20query.jpg', 'MySQL': 'logos/mysql.svg',
+         'Google Sheets': 'logos/Gsheets.png', 'Google Analytics': 'logos/googleanalytics.svg', 'Dataiku': 'logos/dataiku.svg',
+         'Power Automate': 'logos/powerautomate.svg', 'Zapier': 'logos/zapier.svg', 'ChatGPT': 'logos/ChatGPT_OpenAI.png', 'ElevenLabs': 'logos/elevenlabs.svg',
+         'Bolt': 'logos/bolt.png', 'Notion': 'logos/notion.svg', 'Airtable': 'logos/Airtable_Logo.svg.png', 'HubSpot': 'logos/hubspot.svg',
+         'CARL Source': 'logos/carl%20source.png', 'SAP': 'logos/sap.svg', 'SolidWorks': 'logos/solidworks.png', 'CATIA': 'logos/catia.png',
+         'Arduino': 'logos/arduino%20uno.png', 'C/C++': 'logos/C++.png', 'Matlab': 'logos/matlab.jpg', '5S': 'logos/5S.jpg'}
 for k, v in EXTRA.items():
     logos.setdefault(k, v)
 parts.append('const LOGOS = ' + json.dumps(logos) + ';')
