@@ -688,6 +688,7 @@ body.entered #chat-launch{transform:none}
 <!-- TOP BAR -->
 <header id="top">
   <a class="brand-b" href="#signal" aria-label="JCSS"><img src="jcss_logo.png" alt=""><span>JCSS</span></a>
+  <button class="tb" id="b-portal" aria-label="Portail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18h18"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 7V4M5.6 10.2 3.5 8.1M18.4 10.2l2.1-2.1"/></svg><span class="hide-m" data-t="portal">Portail</span></button>
   <button class="tb" id="b-plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/></svg><span data-t="plan">Plan</span></button>
   <button class="tb" id="xp" aria-label="XP"><svg class="ring" viewBox="0 0 20 20"><circle class="tr" cx="10" cy="10" r="8"/><circle class="pr" cx="10" cy="10" r="8" stroke-dasharray="50.27" stroke-dashoffset="50.27"/></svg><span id="xp-n">0</span><span class="hide-m">XP</span></button>
   <button class="tb" id="theme-b" aria-label="Clair / sombre"><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
@@ -859,7 +860,7 @@ const UI = {
 fr:{
   nav_signal:'Signal',nav_proofs:'Preuves',nav_projects:'Projets',nav_path:'Parcours',nav_skills:'Compétences',nav_contact:'Contact',
   plan:'Plan',immersive:'Station 3D',immersive_long:'Entrer dans la station 3D d’origine ↗',scroll:'Défiler',
-  intro_tour:'Visite guidée',intro_skip:'Passer →',intro_tag:'DATA · IA · AGENTS<br>STATION JCSS',intro_hint:'Bougez la souris dans la nappe — cliquez pour une onde',intro_hint_m:'Glissez le doigt dans la nappe — touchez pour une onde',intro_hold:'Maintenir pour entrer',intro_hold_s:'ou gardez Entrée appuyée — le soleil se lève',intro_hold_m:'Restez appuyé : le soleil se lève',intro_tip:'Restez appuyé ✦',ro_title:'ÉTAT DE LA STATION',ro_p:'projets publiés',ro_s:'compétences',ro_e:'ÉNERGIE DE LA NAPPE',
+  portal:'Portail',intro_tour:'Visite guidée',intro_skip:'Passer →',intro_tag:'DATA · IA · AGENTS<br>STATION JCSS',intro_hint:'Bougez la souris dans la nappe — cliquez pour une onde',intro_hint_m:'Glissez le doigt dans la nappe — touchez pour une onde',intro_hold:'Maintenir pour entrer',intro_hold_s:'ou gardez Entrée appuyée — le soleil se lève',intro_hold_m:'Restez appuyé : le soleil se lève',intro_tip:'Restez appuyé ✦',ro_title:'ÉTAT DE LA STATION',ro_p:'projets publiés',ro_s:'compétences',ro_e:'ÉNERGIE DE LA NAPPE',
   hero_eyebrow:'Data analyst · coordinateur de projets IA',hero_em:'data, IA & agents',
   hero_lede:'Je construis des systèmes de décision que les équipes métier utilisent vraiment : pipelines data, dashboards et agents IA, à impact mesurable.',
   cta_projects:'Explorer les projets',cta_guide:'Visite guidée',
@@ -897,7 +898,7 @@ fr:{
 en:{
   nav_signal:'Signal',nav_proofs:'Proof',nav_projects:'Projects',nav_path:'Path',nav_skills:'Skills',nav_contact:'Contact',
   plan:'Map',immersive:'3D station',immersive_long:'Enter the original 3D station ↗',scroll:'Scroll',
-  intro_tour:'Guided tour',intro_skip:'Skip →',intro_tag:'DATA · AI · AGENTS<br>JCSS STATION',intro_hint:'Move your mouse through the field — click for a wave',intro_hint_m:'Drag your finger through the field — tap for a wave',intro_hold:'Hold to enter',intro_hold_s:'or hold Enter — the sun rises',intro_hold_m:'Keep pressing: the sun rises',intro_tip:'Keep holding ✦',ro_title:'STATION STATUS',ro_p:'projects published',ro_s:'skills',ro_e:'FIELD ENERGY',
+  portal:'Portal',intro_tour:'Guided tour',intro_skip:'Skip →',intro_tag:'DATA · AI · AGENTS<br>JCSS STATION',intro_hint:'Move your mouse through the field — click for a wave',intro_hint_m:'Drag your finger through the field — tap for a wave',intro_hold:'Hold to enter',intro_hold_s:'or hold Enter — the sun rises',intro_hold_m:'Keep pressing: the sun rises',intro_tip:'Keep holding ✦',ro_title:'STATION STATUS',ro_p:'projects published',ro_s:'skills',ro_e:'FIELD ENERGY',
   hero_eyebrow:'Data analyst · AI project coordinator',hero_em:'data, AI & agents',
   hero_lede:'I build decision systems that business teams actually use: data pipelines, dashboards and AI agents, with measurable impact.',
   cta_projects:'Explore the projects',cta_guide:'Guided tour',
@@ -1748,9 +1749,12 @@ const Night = (() => {
     setTimeout(() => { intro.classList.add('out'); document.body.classList.remove('locked'); document.body.classList.add('entered'); $$('.hstats [data-count]').forEach((b, i) => countUp(b, b.textContent, 300 + i * 120)); }, RM ? 0 : 1900);
     setTimeout(() => { intro.classList.add('gone'); cancelAnimationFrame(raf); removeEventListener('pointermove', onMove); removeEventListener('resize', resize); }, RM ? 30 : 3000);
   }
+  let wired = false;
   function start(){
     state = 'night';
     addEventListener('pointermove', onMove, { passive: true }); addEventListener('resize', resize);
+    if (wired) { resize(); t0 = performance.now(); lastFrame = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); return; }
+    wired = true;
     cv.addEventListener('pointerdown', e => {
       if (state !== 'night') return; mx = e.clientX; my = e.clientY; lastMove = performance.now();
       const g = toGrid(mx, my); if (g) disturb(g.c, g.r, 3, 26);
@@ -1761,7 +1765,15 @@ const Night = (() => {
     const go = () => { resize(); t0 = performance.now(); raf = requestAnimationFrame(frame); if (RM) intro.classList.add('named'); };
     (document.fonts && document.fonts.load ? document.fonts.load('700 100px "Inter Tight"').catch(() => {}) : Promise.resolve()).then(go);
   }
-  return { start, press, release, texts: () => { if (state !== 'off') texts(); }, active: () => state === 'night', finish(){ if (state === 'night'){ holdP = 1; complete(); } } };
+  function replay(){
+    if (state === 'night') return;
+    try { closeSheet(); } catch(e){} try { closePlan(); } catch(e){} try { closeChat(); } catch(e){}
+    document.body.classList.add('locked'); document.body.classList.remove('entered'); scrollTo(0, 0);
+    intro.classList.remove('gone', 'out', 'rising', 'named');
+    holdP = 0; sunP = 0; dayT = 0; energy = 0; mx = -1; holding = false; btn.classList.remove('down'); btn.style.setProperty('--p', 0);
+    start();
+  }
+  return { start, press, release, replay, texts: () => { if (state !== 'off') texts(); }, active: () => state === 'night', finish(){ if (state === 'night'){ holdP = 1; complete(); } } };
 })();
 function enter(){ Night.finish(); }
 
@@ -1778,6 +1790,7 @@ function init(){
   if (/[?&]nointro/.test(location.search) || (() => { try { return sessionStorage.getItem('jcss_v2_in'); } catch(e){ return null; } })()) { $('#intro').classList.add('gone'); document.body.classList.remove('locked'); requestAnimationFrame(() => document.body.classList.add('entered')); }
   else Night.start();
   $('#skip').onclick = () => enter();
+  $('#b-portal').onclick = () => Night.replay();
   $('#enter-tour').onclick = () => { enter(); setTimeout(() => Guide.tour(), RM ? 50 : 2600); };
   $('#theme-b').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; store.set('jcss_theme', t); };
   $('#pl-tour').onclick = () => Guide.tour();

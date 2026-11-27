@@ -85,6 +85,11 @@ test('v2 : thème clair par défaut, bascule sombre mémorisée, « Passer » en
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
   await page.reload();
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
+  await page.click('#b-portal');                    // le bouton Portail relance l'entrée de nuit
+  await expect(page.locator('#intro')).not.toHaveClass(/gone/);
+  await expect(page.locator('#intro')).toHaveClass(/named/, { timeout: 6000 });
+  await page.click('#skip');
+  await expect(page.locator('#intro')).toHaveClass(/gone/, { timeout: 6000 });
   expect(errs).toEqual([]);
 });
 
