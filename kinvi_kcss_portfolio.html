@@ -848,6 +848,71 @@ body.over-interact{cursor:pointer}
 .rg-dismiss{font-family:var(--mono);font-size:8px;letter-spacing:.3em;color:rgba(74,200,255,.65);background:none;border:1px solid rgba(74,200,255,.22);padding:6px 0;cursor:pointer;width:100%;transition:all .2s}
 .rg-dismiss:hover{background:rgba(74,200,255,.07);border-color:rgba(74,200,255,.55);color:#dff2ff}
 
+/* ════════════════════════════════════════════════════════════════════
+   MOTION SYSTEM — shared easings, choreographed modals, micro-interactions
+   ════════════════════════════════════════════════════════════════════ */
+:root{
+  --e-out:cubic-bezier(.16,1,.3,1);      /* fast start, long soft landing */
+  --e-io:cubic-bezier(.65,0,.35,1);      /* symmetrical, mechanical */
+  --e-spring:cubic-bezier(.34,1.45,.64,1);/* small overshoot */
+}
+/* Modals unfold from a horizontal slit (like a hologram powering on), then settle */
+.research-card,.profile-card,.future-card,.finale-card{
+  transform:translateY(18px) scale(.965);
+  clip-path:inset(47% 0 47% 0);
+  filter:blur(6px) brightness(1.6);
+  transition:transform .75s var(--e-out),clip-path .62s var(--e-io),filter .55s ease;
+}
+.research.show .research-card,.profile.show .profile-card,.future-modal.show .future-card,.finale.show .finale-card{
+  transform:none;clip-path:inset(0 0 0 0);filter:none;
+}
+.research,.profile,.future-modal,.finale{transition:opacity .45s ease}
+/* HUD auxiliary buttons drop in one after another */
+.hud-aux button{transform:translateY(-10px);transition:opacity .5s var(--e-out) var(--d,0s),transform .65s var(--e-spring) var(--d,0s),background .2s,border-color .2s,box-shadow .2s,color .2s}
+.hud-aux button.show{transform:none}
+.hud-aux button:nth-child(2){--d:.08s}.hud-aux button:nth-child(3){--d:.16s}.hud-aux button:nth-child(4){--d:.24s}
+.future-trigger.show,.finale-trigger.show{animation:future-trig-in .9s var(--e-spring) forwards}
+/* Press feedback everywhere */
+.pill,.prompt .cta,.finale-btn,.research-btn,.shelf-link,.r-file,.gal-nav,.hud-aux button,.r-app-cta,.proj-card{will-change:transform}
+.pill:active,.finale-btn:active,.research-btn:active,.shelf-link:active,.r-file:active,.hud-aux button:active,.r-app-cta:active{transform:scale(.95);transition-duration:.08s}
+.prompt .cta:active{transform:translateY(0) scale(.96)}
+.proj-card:active{transform:translateY(0) scale(.97)}
+/* Cinematic captions: each new line resolves from a wide, blurred spacing */
+.caption.pulse #caption-text{display:inline-block;animation:cap-in .75s var(--e-out)}
+.caption.pulse #caption-line{animation:cap-sub .9s var(--e-out)}
+@keyframes cap-in{from{letter-spacing:.9em;opacity:0;filter:blur(6px)}to{letter-spacing:.42em;opacity:1;filter:none}}
+@keyframes cap-sub{0%,25%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:none}}
+/* Room HUD corners slide in from the edges */
+.room-hud .corner{transition:transform .9s var(--e-out),opacity .9s ease;opacity:0}
+.room-hud .tl{transform:translateX(-24px)}.room-hud .tr{transform:translateX(24px)}
+.room-hud.show .corner{transform:none;opacity:1}
+.room-hud.show .tr{transition-delay:.12s}
+/* Loading screen exits by diving into the logo */
+#loading-screen .load-logo,#loading-screen .load-bar-track,#loading-screen .load-label{transition:transform .9s var(--e-io),opacity .7s ease,filter .9s ease}
+#loading-screen.hidden .load-logo{transform:scale(2.2);opacity:0;filter:blur(8px) brightness(2)}
+#loading-screen.hidden .load-bar-track,#loading-screen.hidden .load-label{opacity:0;transform:translateY(10px)}
+/* Shelf and analytics panel: spring in */
+.proj-shelf{transition:bottom .6s var(--e-out),opacity .4s ease}
+.analytics-panel{transition:right .55s var(--e-out),opacity .4s ease}
+/* Stack bars grow every time a project opens (not only the first time) */
+.research.show .r-stack .r-bar .r-fil{animation:bar-grow 1.1s var(--e-out) both}
+.research.show .r-stack .r-bar:nth-child(1) .r-fil{animation-delay:.45s}
+.research.show .r-stack .r-bar:nth-child(2) .r-fil{animation-delay:.52s}
+.research.show .r-stack .r-bar:nth-child(3) .r-fil{animation-delay:.59s}
+.research.show .r-stack .r-bar:nth-child(4) .r-fil{animation-delay:.66s}
+.research.show .r-stack .r-bar:nth-child(5) .r-fil{animation-delay:.73s}
+@keyframes bar-grow{from{width:0}to{width:var(--bar-w,80%)}}
+/* KPI tiles pop with a light sweep */
+.research.show .r-kpi{animation:kpi-in .6s var(--e-spring) both}
+.research.show .r-kpi:nth-child(2){animation-delay:.06s}.research.show .r-kpi:nth-child(3){animation-delay:.12s}.research.show .r-kpi:nth-child(4){animation-delay:.18s}
+@keyframes kpi-in{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+/* Language switch: quick crossfade instead of a hard swap */
+body.i18n-swap [data-i18n]{opacity:0 !important;filter:blur(3px);transition:opacity .14s ease,filter .14s ease}
+[data-i18n]{transition:opacity .22s ease,filter .22s ease}
+.prompt>[data-i18n]{transition:none}
+@media (prefers-reduced-motion: reduce){
+  .research-card,.profile-card,.future-card,.finale-card{clip-path:none;filter:none}
+}
 </style>
 </head>
 <body>
@@ -4322,6 +4387,7 @@ function setCaption(key, withVoice=false){
   lastCapKey = key;
   const arr = t(key);
   if (Array.isArray(arr)){ captionText.textContent = arr[0]; captionLine.textContent = arr[1]; }
+  captionEl.classList.remove('pulse'); void captionEl.offsetWidth; captionEl.classList.add('pulse');
   captionEl.classList.add('show');
   const line = I18N.en['voice_' + key] ? t('voice_' + key) : null;
   if (line && (withVoice || CINE.active) && !spokenCaps.has(key)){ spokenCaps.add(key); Audio.voice(line); }
@@ -5023,9 +5089,13 @@ function restartExperience(){
 document.getElementById('lang-toggle').addEventListener('click', (e) => {
   e.stopPropagation();
   STATE.lang = STATE.lang === 'en' ? 'fr' : 'en';
-  applyI18n();
-  if (lastCapKey){ const k = lastCapKey; lastCapKey = null; setCaption(k); }
-  refreshNavBack();
+  document.body.classList.add('i18n-swap');
+  setTimeout(() => {
+    applyI18n();
+    if (lastCapKey){ const k = lastCapKey; lastCapKey = null; setCaption(k); }
+    refreshNavBack();
+    requestAnimationFrame(() => document.body.classList.remove('i18n-swap'));
+  }, 150);
 });
 
 const soundBtn = document.getElementById('sound-toggle');
@@ -5735,6 +5805,7 @@ function openResearch(projectId){
     galContainer.querySelector('#gal-prev').addEventListener('click', () => showImg(galIdx - 1));
     galContainer.querySelector('#gal-next').addEventListener('click', () => showImg(galIdx + 1));
     thumbs.forEach((th, i) => th.addEventListener('click', () => showImg(i)));
+    if (gallery.length < 2) galContainer.querySelectorAll('.gal-nav,.gal-counter').forEach(b => b.style.display = 'none');
     /* Hide broken Drive images gracefully */
     let galErrors = 0;
     mainImg.onerror = () => {
@@ -6002,6 +6073,7 @@ function openResearch(projectId){
   if (footBtn) footBtn.style.display = 'none';
 
   dataEl.scrollTop = 0;
+  dataEl.querySelectorAll('.k-val').forEach((el, i) => countUp(el, 380 + i * 70));
   /* replay the entrance cascade even when switching project while the modal is open */
   const wasOpen = researchEl.classList.contains('show');
   if (wasOpen){ researchEl.classList.remove('show'); void researchEl.offsetWidth; }
@@ -6020,6 +6092,27 @@ function openResearch(projectId){
   trackProjectVisit(projectId);
   refreshNavBack();
   refreshNavHistory();
+}
+
+/* Count-up for key figures — keeps the original formatting (59 / 60, 99,441, r = 0.815, -2h30…) */
+function countUp(el, delay){
+  const src = el.textContent, RX = /\d+(?:[.,]\d+)*/g;
+  const toks = (src.match(RX) || []).map(s => {
+    const thou = /^\d{1,3}(,\d{3})+$/.test(s);
+    const dec = !thou && /[.,]\d+$/.test(s) ? s.split(/[.,]/).pop().length : 0;
+    return { s, thou, dec, sep: s.includes(',') && !thou ? ',' : '.', v: parseFloat(thou ? s.replace(/,/g, '') : s.replace(',', '.')), year: /^(19|20)\d\d$/.test(s) };
+  });
+  if (!toks.length || toks.every(t => t.year)) return;
+  const t0 = performance.now() + delay, dur = 1150;
+  const fmt = (p, e) => p.year ? p.s : p.thou ? Math.round(p.v * e).toLocaleString('en-US') : p.dec ? (p.v * e).toFixed(p.dec).replace('.', p.sep) : String(Math.round(p.v * e));
+  const step = (now) => {
+    if (!el.isConnected) return;
+    const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 4);
+    let i = 0;
+    el.textContent = k >= 1 ? src : src.replace(RX, () => fmt(toks[i++], e));
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 /* Single-image fallback (kept for projects without gallery yet) */
@@ -6757,6 +6850,12 @@ function tick(){
           const target = (isHover ? 1.12 : 1) * (0.6 + 0.4 * arrive) * (window.innerWidth < window.innerHeight ? 0.62 : 1);
           door.scale.setScalar(lerp(door.scale.x, target, 0.1));
           door.userData.innerGlow.material.opacity = isHover ? 0.08 + Math.sin(now * 8) * 0.03 : 0;
+          const gu = door.userData.glitchUntil || 0;
+          if (!isHover && now > gu + 2.5 && Math.random() < 0.0022) door.userData.glitchUntil = now + 0.16;
+          if (now < (door.userData.glitchUntil || 0)){
+            door.userData.label.material.opacity = (0.3 + Math.random() * 0.5) * ep;
+            door.position.x += (Math.random() - 0.5) * 0.09;
+          }
         }
       });
       holoBeams.forEach((b, i) => {
