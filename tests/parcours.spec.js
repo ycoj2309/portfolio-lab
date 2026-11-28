@@ -225,6 +225,26 @@ test('visite guidée : JCSS ouvre le hall et présente les projets dans l’ordr
   failOn(errors);
 });
 
+test('chambre du futur : trois projets réels et « d’autres à venir », en français et en anglais', async ({ page }) => {
+  const errors = await boot(page, 'fr');
+  await page.evaluate(() => openFuture());
+  const slots = page.locator('#future-modal .future-slot');
+  await expect(slots).toHaveCount(4);
+  await expect(slots.nth(0)).toContainText('Hackathon à Londres');
+  await expect(slots.nth(0)).toContainText('À CONFIRMER');
+  await expect(slots.nth(1)).toContainText('PMU');
+  await expect(slots.nth(2)).toContainText('Défi du Week-end');
+  await expect(slots.nth(3)).toContainText('D’AUTRES À VENIR');
+  await expect(page.locator('#future-modal')).not.toContainText('RÉSERVÉ');
+  await noRawKeys(page);
+  /* pas de défilement de côté */
+  expect(await page.evaluate(() => { const c = document.querySelector('#future-modal .future-card'); return getComputedStyle(c).overflowX; })).toBe('hidden');
+  await page.evaluate(() => { STATE.lang = 'en'; applyI18n(); });
+  await expect(slots.nth(0)).toContainText('Hackathon in London');
+  await noRawKeys(page);
+  failOn(errors);
+});
+
 test('jeu : missions, XP et signal caché', async ({ page }) => {
   const errors = await boot(page);
   await page.locator('#quick-toggle').click();

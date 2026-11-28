@@ -724,6 +724,22 @@ body.over-interact{cursor:pointer}
 .future-slot .slot-lbl{font-size:10px;letter-spacing:.24em;color:rgba(220,210,255,.65);margin-bottom:4px}
 .future-slot .slot-sub{font-size:9.5px;letter-spacing:.16em;color:rgba(170,160,210,.55);font-style:italic}
 .future-slot:hover{border-style:solid;background:rgba(176,132,255,.12)}
+.future-slot.fs-real{text-align:left;border:1px solid color-mix(in srgb,var(--fc) 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 10%,transparent),rgba(176,132,255,.03));display:flex;flex-direction:column;gap:7px}
+.future-slot.fs-real:hover{border-color:var(--fc)}
+.future-slot.fs-real,.future-slot.fs-more{aspect-ratio:auto;align-items:stretch;justify-content:flex-start;padding:18px;min-width:0}
+.future-slot.fs-real>*{text-align:left;position:relative}
+.future-slot.fs-more{justify-content:center;text-align:center}
+#future-modal .future-card{overflow-x:hidden}
+#future-modal .future-grid{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
+.fs-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fs-d{font-size:9.5px;letter-spacing:.2em;color:var(--fc)}
+.fs-st{font-size:8.5px;letter-spacing:.18em;padding:3px 7px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.fs-wait{color:#ffc35a}.fs-run{color:#4ae3ff}.fs-live{color:#2ee6a6}
+.fs-n{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;font-weight:600;color:#f1ecff;letter-spacing:0}
+.fs-p{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12.5px;line-height:1.5;color:rgba(225,218,250,.78);letter-spacing:0;flex:1}
+.fs-t{font-size:9px;letter-spacing:.18em;color:rgba(200,190,235,.6)}
+.future-slot.fs-more{display:flex;flex-direction:column;justify-content:center}
+.future-slot.fs-more .slot-sub{font-family:Inter,system-ui,sans-serif;font-style:normal;letter-spacing:0;font-size:12px;line-height:1.45;margin-top:6px}
 .future-foot{padding-top:18px;border-top:1px solid rgba(176,132,255,.22);font-size:10px;letter-spacing:.22em;color:rgba(180,170,210,.6);text-align:center}
 
 /* Future portal trigger button (in HUD area) */
@@ -1465,21 +1481,19 @@ html,body{background:var(--bg-0)}
   <div class="future-card">
     <div class="future-head">
       <div>
-        <div class="future-tag" data-i18n="future_tag">FUTURE CHAMBER · UPCOMING NODES</div>
+        <div class="future-tag" data-i18n="future_tag">FUTURE CHAMBER · WHAT’S COMING</div>
         <h2 class="future-title" id="future-title" data-i18n="future_title">PROJECTS IN ORBIT</h2>
       </div>
       <button class="future-close" id="future-close" aria-label="Close">×</button>
     </div>
-    <p class="future-body" data-i18n="future_body">This chamber will host upcoming professional and personal projects in development. Each future node will dock here as it reaches operational status — research, prototypes, deployments and case studies.</p>
+    <p class="future-body" data-i18n="future_body">What I am preparing or running right now.</p>
     <div class="future-grid">
-      <div class="future-slot"><div class="slot-icon">◇</div><div class="slot-lbl" data-i18n="future_slot_1">NODE 06 — RESERVED</div><div class="slot-sub" data-i18n="future_slot_sub">Incoming</div></div>
-      <div class="future-slot"><div class="slot-icon">◇</div><div class="slot-lbl" data-i18n="future_slot_2">NODE 07 — RESERVED</div><div class="slot-sub" data-i18n="future_slot_sub">Incoming</div></div>
-      <div class="future-slot"><div class="slot-icon">◇</div><div class="slot-lbl" data-i18n="future_slot_3">NODE 08 — RESERVED</div><div class="slot-sub" data-i18n="future_slot_sub">Incoming</div></div>
-      <div class="future-slot"><div class="slot-icon">◇</div><div class="slot-lbl" data-i18n="future_slot_4">NODE 09 — RESERVED</div><div class="slot-sub" data-i18n="future_slot_sub">Incoming</div></div>
-      <div class="future-slot"><div class="slot-icon">◇</div><div class="slot-lbl" data-i18n="future_slot_5">NODE 10 — RESERVED</div><div class="slot-sub" data-i18n="future_slot_sub">Incoming</div></div>
-      <div class="future-slot"><div class="slot-icon">◇</div><div class="slot-lbl" data-i18n="future_slot_6">NODE 11 — RESERVED</div><div class="slot-sub" data-i18n="future_slot_sub">Incoming</div></div>
+      <div class="future-slot fs-real" style="--fc:#ffc35a"><div class="fs-top"><span class="fs-d" data-i18n="fut_ldn_d"></span><span class="fs-st fs-wait" data-i18n="fut_ldn_s"></span></div><div class="fs-n" data-i18n="fut_ldn_n"></div><div class="fs-p" data-i18n="fut_ldn_p"></div><div class="fs-t" data-i18n="fut_ldn_t"></div></div>
+      <div class="future-slot fs-real" style="--fc:#4ae3ff"><div class="fs-top"><span class="fs-d" data-i18n="fut_pmu_d"></span><span class="fs-st fs-run" data-i18n="fut_pmu_s"></span></div><div class="fs-n" data-i18n="fut_pmu_n"></div><div class="fs-p" data-i18n="fut_pmu_p"></div><div class="fs-t" data-i18n="fut_pmu_t"></div></div>
+      <div class="future-slot fs-real" style="--fc:#2ee6a6"><div class="fs-top"><span class="fs-d" data-i18n="fut_defi_d"></span><span class="fs-st fs-live" data-i18n="fut_defi_s"></span></div><div class="fs-n" data-i18n="fut_defi_n"></div><div class="fs-p" data-i18n="fut_defi_p"></div><div class="fs-t" data-i18n="fut_defi_t"></div></div>
+      <div class="future-slot fs-more"><div class="slot-icon">◇</div><div class="slot-lbl" data-i18n="fut_more_n"></div><div class="slot-sub" data-i18n="fut_more_p"></div></div>
     </div>
-    <div class="future-foot" data-i18n="future_foot">DOCKING SCHEDULE · 2026 — ONGOING</div>
+    <div class="future-foot" data-i18n="future_foot">UPDATED · NOV. 2026</div>
   </div>
 </div>
 
@@ -1779,17 +1793,17 @@ const I18N = {
     status_winner: '★ HACKATHON WINNER',
     r_highlight: 'HIGHLIGHT', r_kpis: 'KEY FIGURES',
     finale_trigger: 'MISSION COMPLETE ↗',
-    future_tag: 'FUTURE CHAMBER · UPCOMING NODES',
+    future_tag: 'FUTURE CHAMBER · WHAT’S COMING',
     future_title: 'PROJECTS IN ORBIT',
-    future_body: 'This chamber will host upcoming professional and personal projects in development. Each future node will dock here as it reaches operational status — research, prototypes, deployments and case studies.',
-    future_slot_1: 'NODE 08 — RESERVED',
-    future_slot_2: 'NODE 09 — RESERVED',
-    future_slot_3: 'NODE 10 — RESERVED',
-    future_slot_4: 'NODE 11 — RESERVED',
-    future_slot_5: 'NODE 12 — RESERVED',
-    future_slot_6: 'NODE 13 — RESERVED',
-    future_slot_sub: 'Incoming',
-    future_foot: 'DOCKING SCHEDULE · 2026 — ONGOING',
+    future_body: 'What I am preparing or running right now. No results here yet: only what is true today.',
+    fut_ldn_d: 'DEC. 2026', fut_ldn_s: 'TO BE CONFIRMED', fut_ldn_n: 'Hackathon in London',
+    fut_ldn_p: 'algosoup’s FDE hackathon, in London. My spot is not confirmed yet.', fut_ldn_t: 'TOOLS: DEPENDS ON THE BRIEF',
+    fut_pmu_d: 'DEC. 2026', fut_pmu_s: 'IN PROGRESS', fut_pmu_n: 'Tracking tools at PMU',
+    fut_pmu_p: 'Tracking dashboards for the PMU sales network, meant for the leadership committee.', fut_pmu_t: 'EXCEL · VBA',
+    fut_defi_d: 'NOV. 2026 → MAR. 2027', fut_defi_s: 'LIVE', fut_defi_n: 'The Weekend Challenge',
+    fut_defi_p: 'A small personal site to follow a challenge between friends, every weekend: points, streaks, badges.', fut_defi_t: 'VERCEL · SUPABASE',
+    fut_more_n: 'MORE TO COME', fut_more_p: 'The next projects will dock here as soon as they start.',
+    future_foot: 'UPDATED · NOV. 2026',
     future_trigger: 'FUTURE CHAMBER ↗',
     hud_left: 'SYSTEMS NOMINAL · CORE STANDBY',
     hud_center: 'AIRLOCK · LEVEL 0',
@@ -1900,17 +1914,17 @@ const I18N = {
     status_winner: '★ VAINQUEUR DU HACKATHON',
     r_highlight: 'POINT FORT', r_kpis: 'CHIFFRES CLÉS',
     finale_trigger: 'MISSION ACCOMPLIE ↗',
-    future_tag: 'CHAMBRE FUTURE · NŒUDS À VENIR',
+    future_tag: 'CHAMBRE FUTURE · CE QUI SE PRÉPARE',
     future_title: 'PROJETS EN ORBITE',
-    future_body: 'Cette chambre accueillera les futurs projets professionnels et personnels en développement. Chaque nœud futur viendra s\'amarrer ici dès qu\'il atteint un statut opérationnel — recherche, prototypes, déploiements et études de cas.',
-    future_slot_1: 'NŒUD 08 — RÉSERVÉ',
-    future_slot_2: 'NŒUD 09 — RÉSERVÉ',
-    future_slot_3: 'NŒUD 10 — RÉSERVÉ',
-    future_slot_4: 'NŒUD 11 — RÉSERVÉ',
-    future_slot_5: 'NŒUD 12 — RÉSERVÉ',
-    future_slot_6: 'NŒUD 13 — RÉSERVÉ',
-    future_slot_sub: 'En approche',
-    future_foot: 'CALENDRIER D\'AMARRAGE · 2026 — EN COURS',
+    future_body: 'Ce que je prépare ou fais tourner en ce moment. Pas encore de résultats ici : seulement ce qui est vrai aujourd’hui.',
+    fut_ldn_d: 'DÉC. 2026', fut_ldn_s: 'À CONFIRMER', fut_ldn_n: 'Hackathon à Londres',
+    fut_ldn_p: 'Le hackathon FDE d’algosoup, à Londres. Ma place n’est pas encore confirmée.', fut_ldn_t: 'OUTILS : SELON LE SUJET',
+    fut_pmu_d: 'DÉC. 2026', fut_pmu_s: 'EN COURS', fut_pmu_n: 'Outils de suivi au PMU',
+    fut_pmu_p: 'Des tableaux de suivi pour le réseau commercial du PMU, prévus pour le comité de direction.', fut_pmu_t: 'EXCEL · VBA',
+    fut_defi_d: 'NOV. 2026 → MARS 2027', fut_defi_s: 'EN SERVICE', fut_defi_n: 'Le Défi du Week-end',
+    fut_defi_p: 'Un petit site perso pour suivre un défi entre amis, chaque week-end : points, séries, badges.', fut_defi_t: 'VERCEL · SUPABASE',
+    fut_more_n: 'D’AUTRES À VENIR', fut_more_p: 'Les prochains projets viendront s’amarrer ici dès qu’ils démarrent.',
+    future_foot: 'MIS À JOUR · NOV. 2026',
     future_trigger: 'CHAMBRE FUTURE ↗',
     hud_left: 'SYSTÈMES NOMINAUX · NOYAU EN ATTENTE',
     hud_center: 'SAS · NIVEAU 0',
