@@ -1742,6 +1742,34 @@ const WORLDS = {
       { t:'s', u:.62, v:.90, z:1.2, lock:'three', title:{ fr:'Analyse & graphiques', en:'Analysis & charts' }, body:{ fr:'Nettoyage, corrélations, 8 graphiques.', en:'Cleaning, correlations, 8 charts.' }, chips:['Pandas','Matplotlib','Excel VBA'] },
     ],
   },
+  payfit: {
+    scene: 'tower', light: true,
+    locks: ['audit', 'road'],
+    hint: { fr: 'Clique sur les IA : mon audit regarde si PayFit est cité dans leurs réponses', en: 'Click the AIs: my audit checks whether PayFit is cited in their answers' },
+    hint2: { fr: 'Reclique : je transforme l’audit en roadmap GEO · ouvre « notre projet »', en: 'Click again: I turn the audit into a GEO roadmap · open “our project”' },
+    hint3: { fr: 'Audit + roadmap livrés · récupère les trésors', en: 'Audit + roadmap delivered · collect the treasures' },
+    kicker: { fr: 'Hackathon SEO for PayFit · vainqueur · 6 mars 2026', en: 'SEO for PayFit hackathon · winner · 6 March 2026' },
+    title: { fr: 'La tour de contrôle de la visibilité IA', en: 'The AI-visibility control tower' },
+    project: { color: '#3a6ff7', title: { fr: 'Un pipeline qui mesure si les IA citent PayFit', en: 'A pipeline that measures whether AIs cite PayFit' },
+      body: { fr: '20 requêtes réelles → posées à 3 IA → cartographie consensus / divergences / angles morts → plan GEO 0-3-6-12 mois. Dashboard propulsé par Dust.', en: '20 real queries → asked to 3 AIs → mapping of consensus / divergence / blind spots → GEO plan 0-3-6-12 months. Dashboard powered by Dust.' },
+      img: '6%20Projets/HACKATHON%20PAYFIT/dashboard%20images/Image1dashboardsPayFit.png', chips: ['Dust', 'Make', 'ChatGPT'],
+      gained: { fr: ['GEO (visibilité dans les IA)', 'Prompt engineering', 'Stratégie LLM', 'Gagner devant un jury'], en: ['GEO (visibility in AIs)', 'Prompt engineering', 'LLM strategy', 'Winning in front of a jury'] },
+      links: [[{ fr: 'Livrable', en: 'Deliverable' }, 'https://drive.google.com/file/d/16NWPC7bmb6JkOXP1vo-QRFbco4U_ce3N/view'], [{ fr: 'Agent GEO (YAML)', en: 'GEO agent (YAML)' }, '6%20Projets/HACKATHON%20PAYFIT/%C3%A9tapes%20agents%20IA/GEO_Analyst_agent.yaml']] },
+    treasures: [
+      { t:'l', u:.58, v:.24, z:.7,  title:{ fr:'La question', en:'The question' }, body:{ fr:'Quand on demande à une IA « quel logiciel de paie ? », PayFit apparaît-il ? La visibilité ne se joue plus seulement sur Google.', en:'When you ask an AI “which payroll software?”, does PayFit show up? Visibility is no longer just Google.' } },
+      { t:'n', u:.36, v:.5, z:.7,  title:{ fr:'#1 · Vainqueur', en:'#1 · Winner' }, body:{ fr:'Hackathon SEO for PayFit, 6 mars 2026. Jury : PayFit, Dust, Make, Eugenia School.', en:'SEO for PayFit hackathon, 6 March 2026. Jury: PayFit, Dust, Make, Eugenia School.' }, img:'6%20Projets/HACKATHON%20PAYFIT/Photos/Image%201.webp', links:[[{ fr:'Certificat', en:'Certificate' }, 'https://drive.google.com/file/d/1Cy-Ej1fx2KlC5eNf0Gl1TFg6lPISyhKU/view']] },
+      { t:'k', u:.36, v:.92, z:1.1, title:{ fr:'Livrable + agent', en:'Deliverable + agent' }, body:{ fr:'Le rapport du hackathon et mon agent GEO Analyst.', en:'The hackathon report and my GEO Analyst agent.' }, links:[[{ fr:'Livrable', en:'Deliverable' }, 'https://drive.google.com/file/d/16NWPC7bmb6JkOXP1vo-QRFbco4U_ce3N/view'], [{ fr:'Agent (YAML)', en:'Agent (YAML)' }, '6%20Projets/HACKATHON%20PAYFIT/%C3%A9tapes%20agents%20IA/GEO_Analyst_agent.yaml']] },
+      { t:'k', u:.70, v:.92, z:1.1, title:{ fr:'Fiche complète', en:'Full sheet' }, body:{ fr:'Tous les écrans du dashboard et les photos.', en:'All dashboard screens and photos.' }, action:'sheet' },
+      { t:'n', u:.30, v:.66, z:1,   lock:'audit', title:{ fr:'20 requêtes auditées', en:'20 queries audited' }, body:{ fr:'Des questions que posent vraiment les employeurs : logiciel de paie, fiche de paie, SIRH…', en:'Questions employers really ask: payroll software, payslips, HRIS…' } },
+      { t:'n', u:.50, v:.58, z:.7,  lock:'audit', title:{ fr:'3 IA comparées', en:'3 AIs compared' }, body:{ fr:'Les mêmes questions posées à plusieurs moteurs, pour voir qui cite PayFit.', en:'The same questions asked to several engines, to see who cites PayFit.' } },
+      { t:'l', u:.76, v:.62, z:.8,  lock:'audit', title:{ fr:'Consensus, divergences, angles morts', en:'Consensus, divergence, blind spots' }, body:{ fr:'Là où toutes les IA citent PayFit, là où elles se contredisent, et là où personne ne le cite.', en:'Where all AIs cite PayFit, where they disagree, and where none does.' }, img:'6%20Projets/HACKATHON%20PAYFIT/dashboard%20images/Image3dashboardsPayFit.png' },
+      { t:'l', u:.62, v:.72, z:1,   lock:'audit', title:{ fr:'Mon dashboard', en:'My dashboard' }, body:{ fr:'SEO, visibilité IA, social et simulateurs, en un coup d’œil.', en:'SEO, AI visibility, social and simulators, at a glance.' }, img:'6%20Projets/HACKATHON%20PAYFIT/dashboard%20images/Image1dashboardsPayFit.png' },
+      { t:'l', u:.52, v:.80, z:1.1, lock:'road', title:{ fr:'Plan GEO 0-3-6-12 mois', en:'GEO plan 0-3-6-12 months' }, body:{ fr:'Quoi corriger tout de suite, quoi publier ensuite, comment s’imposer dans les réponses des IA.', en:'What to fix now, what to publish next, how to lead in AI answers.' } },
+      { t:'s', u:.22, v:.36, z:.7,  lock:'skills', title:{ fr:'Prompt engineering', en:'Prompt engineering' }, body:{ fr:'Un pipeline de prompts reproductible pour interroger les IA.', en:'A reproducible prompt pipeline to query AIs.' }, chips:['ChatGPT','Dust'] },
+      { t:'s', u:.40, v:.34, z:.7,  lock:'skills', title:{ fr:'Automatisation', en:'Automation' }, body:{ fr:'Les étapes enchaînées automatiquement.', en:'Steps chained automatically.' }, chips:['Make','Dust'] },
+      { t:'s', u:.80, v:.36, z:.7,  lock:'skills', title:{ fr:'GEO & reporting', en:'GEO & reporting' }, body:{ fr:'Traduire des résultats d’IA en plan d’action lisible.', en:'Turning AI results into a readable action plan.' } },
+    ],
+  },
   mirakl: {
     scene: 'market', light: true,
     locks: ['c1', 'none'],
@@ -2168,6 +2196,18 @@ const Worlds = (() => {
   for (let i = 0; i < 34; i++){ const w = { ph: Math.random() * 7, c: ['#e94f8a', '#2f7fe0', '#3aa37a', '#e0a22b', '#ef5b5b', '#2b2b33', '#2bb5c9', '#8a6a4a'][i % 8], sk: ['#f1c7a0', '#c98e62', '#8d5a3b', '#5a3a26', '#f4d3b8'][i % 5] }; newShopper(w); w.x = rnd(7, 16); w.y = rnd(7, 16); walkers.push(w); }
   const agentW = { agent: true, ph: 0, c: '#7c6cf0', sk: '#d9d2ff', x: 8, y: 8, st: 'visit', tgt: 0, wait: 0, sp: 2.2 };
   walkers.push(agentW);
+  function showProjectG(){
+    const fr = lang === 'fr', Pj = cur.project; panel.style.setProperty('--c', Pj.color || 'var(--violet)');
+    $('.ty', panel).textContent = fr ? 'Notre projet · l’architecture' : 'Our project · the architecture';
+    $('h4', panel).textContent = L(Pj.title); $('p', panel).textContent = L(Pj.body);
+    const oldImg = $('.shot', panel); if (oldImg) oldImg.parentElement.remove(); [...panel.querySelectorAll('.ty')].slice(1).forEach(n => n.remove());
+    if (Pj.img) $('p', panel).insertAdjacentHTML('afterend', `<a href="${Pj.img}" target="_blank" rel="noopener"><img class="shot" src="${Pj.img}" alt=""></a>`);
+    $('.chips2', panel).innerHTML = Pj.chips.map(n => `<span>${LOGOS[n] ? `<img src="${LOGOS[n]}" alt="">` : ''}${n}</span>`).join('') + L(Pj.gained).map(n => `<span>${n}</span>`).join('');
+    $('.chips2', panel).insertAdjacentHTML('beforebegin', `<div class="ty" style="margin-top:14px">${fr ? 'Compétences gagnées sur ce hackathon' : 'Skills gained in this hackathon'}</div>`);
+    $('.ax', panel).innerHTML = Pj.links.map(([lb, href]) => `<a class="act" href="${href}" target="_blank" rel="noopener">${esc(L(lb))} ↗</a>`).join(' ');
+    showImg = false; projOpen = true; panel.classList.add('on');
+    burst('skills', PR.x + PR.w / 2, PR.y);
+  }
   function showProject(){
     const fr = lang === 'fr'; panel.style.setProperty('--c', 'var(--violet)');
     $('.ty', panel).textContent = fr ? 'Notre projet · l’architecture' : 'Our project · the architecture';
@@ -2489,6 +2529,120 @@ const Worlds = (() => {
     place();
   }
   const HUB = { x: 0, y: 0 };
+  /* ── Tour de contrôle (PayFit) : les gens posent leurs questions aux IA ; mon audit regarde si PayFit est cité dans les réponses ── */
+  const QS = { fr: ['Quel logiciel de paie pour ma PME ?', 'Comment faire une fiche de paie ?', 'Bulletin de paie en ligne ?', 'Meilleur logiciel RH ?', 'Un SIRH pour startup ?', 'Simulateur brut → net ?', 'Logiciel de paie simple ?', 'Paie : quel outil choisir ?'],
+               en: ['Which payroll software for my SME?', 'How to make a payslip?', 'Online payslip?', 'Best HR software?', 'An HRIS for a startup?', 'Gross → net simulator?', 'Simple payroll software?', 'Payroll: which tool?'] };
+  const ENGS = ['ChatGPT', 'Llama', 'Mistral'];
+  const MAT = Array.from({ length: 20 }, (_, r) => ENGS.map((_, c) => ((r * 7 + c * 5 + (r % 4) * 3) % 10) < (r % 5 === 0 ? 0 : r % 3 === 0 ? 10 : 6) ? 1 : 0));
+  let audit = null, auditN = 0, cellT = new Array(60).fill(-1), roadT = -1, tCards = [], users = [], tNextQ = 0;
+  for (let i = 0; i < 9; i++) users.push({ u: .27 + i * .022 + (i % 2) * .006, v: .8 + (i % 3) * .035, ph: Math.random() * 7, c: ['#3a6ff7', '#ff8a5c', '#2ee6a6', '#ffc35a', '#a78bfa', '#ef5b5b', '#2bb5c9', '#2b2b33', '#e94f8a'][i], say: null });
+  function runAudit(){
+    if (audit || auditN >= 2) return; const now = performance.now(); audit = { t0: now, n: auditN + 1 };
+    if (auditN === 0){ cellT.fill(-1); for (let r = 0; r < 20; r++) for (let c = 0; c < 3; c++) cellT[r * 3 + c] = now + 600 + r * 120 + c * 40; for (let r = 0; r < 20; r++) tCards.push({ t0: now + r * 120, r }); }
+    else roadT = now;
+  }
+  function tower(now){
+    const t = now / 1000, fr = lang === 'fr';
+    smx = lerp(smx, mx, .06); smy = lerp(smy, my, .06); pan = lerp(pan, panT, .09);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.save();
+    ctx.translate(W / 2, H / 2); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H / 2);
+    let g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#eef3ff'); g.addColorStop(1, '#dfe8ff');
+    ctx.fillStyle = g; ctx.fillRect(-W, -H, W * 3, H * 3);
+    // grandes baies vitrées sur la ville (salle de contrôle)
+    for (let i = 0; i < 9; i++){ const x0 = X(.1 + i * .1, .3), x1 = X(.18 + i * .1, .3); g = ctx.createLinearGradient(0, H * .08, 0, H * .62); g.addColorStop(0, 'rgba(120,150,230,.18)'); g.addColorStop(1, 'rgba(120,150,230,.05)'); ctx.fillStyle = g; ctx.fillRect(x0, H * .08, x1 - x0, H * .54);
+      for (let k = 0; k < 6; k++){ const bh = H * (.08 + ((i * 3 + k * 7) % 9) * .02), bx = x0 + (x1 - x0) * k / 6; ctx.fillStyle = 'rgba(90,120,200,.12)'; ctx.fillRect(bx, H * .62 - bh, (x1 - x0) / 7, bh); } }
+    ctx.fillStyle = '#f7f9ff'; ctx.fillRect(-W, H * .62, W * 3, H); ctx.strokeStyle = 'rgba(58,111,247,.08)';
+    for (let i = 0; i < 40; i++){ const x = X(i / 40, 1); ctx.beginPath(); ctx.moveTo(X(.5, .3) + (x - X(.5, 1)) * .25, H * .62); ctx.lineTo(x, H * 1.05); ctx.stroke(); }
+    const ex = X(.5, .7), ey = Y(.42, .7), ER = Math.min(H * .07, W * .06);
+    const engX = i => ex + (i - 1) * ER * 3.1;
+    // les trois IA
+    ENGS.forEach((nm, i) => {
+      const x = engX(i), y = ey + Math.sin(t * 1.5 + i) * 4, act = audit && audit.n === 1;
+      g = ctx.createRadialGradient(x, y, 0, x, y, ER * 2.4); g.addColorStop(0, `rgba(58,111,247,${act ? .35 : .18})`); g.addColorStop(1, 'rgba(58,111,247,0)'); ctx.fillStyle = g; ctx.fillRect(x - ER * 3, y - ER * 3, ER * 6, ER * 6);
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#3a6ff7'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, ER, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.save(); ctx.translate(x, y); ctx.rotate(t * (act ? 2 : .6) + i); ctx.strokeStyle = 'rgba(58,111,247,.45)'; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.arc(0, 0, ER * 1.25, 0, 7); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+      ctx.fillStyle = '#1b2a5c'; ctx.font = `700 ${Math.max(11, ER * .26)}px "Inter Tight",sans-serif`; ctx.textAlign = 'center'; ctx.fillText(nm, x, y + 5);
+      ctx.fillStyle = 'rgba(27,42,92,.55)'; ctx.font = '600 9px "JetBrains Mono",monospace'; ctx.fillText(fr ? 'MOTEUR IA' : 'AI ENGINE', x, y + ER + 18); ctx.textAlign = 'left';
+    });
+    ctx.fillStyle = '#3a6ff7'; ctx.font = '700 11px "JetBrains Mono",monospace'; ctx.textAlign = 'center';
+    ctx.fillText(audit ? (audit.n === 1 ? (fr ? 'AUDIT EN COURS…' : 'AUDIT RUNNING…') : (fr ? 'ROADMAP EN CONSTRUCTION…' : 'BUILDING THE ROADMAP…')) : auditN === 0 ? (fr ? '▶ CLIQUE SUR LES IA : LANCER MON AUDIT' : '▶ CLICK THE AIs: RUN MY AUDIT') : auditN === 1 ? (fr ? '▶ RECLIQUE : CONSTRUIRE LA ROADMAP GEO' : '▶ CLICK AGAIN: BUILD THE GEO ROADMAP') : (fr ? 'AUDIT + ROADMAP LIVRÉS ✓' : 'AUDIT + ROADMAP DELIVERED ✓'), ex, ey - ER - 26); ctx.textAlign = 'left';
+    ENG.x = ex; ENG.y = ey; ENG.r = ER * 4.2;
+    // les utilisateurs posent leurs questions
+    const admire = hoverProj || (projOpen && panel.classList.contains('on')); beamA = lerp(beamA, admire ? 1 : 0, .06);
+    if (now > tNextQ && !admire){ tNextQ = now + 900; const us = users[(Math.random() * users.length) | 0]; us.say = { txt: QS[fr ? 'fr' : 'en'][(Math.random() * 8) | 0], t0: now }; tCards.push({ t0: now, fromU: us, q: true }); }
+    users.forEach(us => {
+      const px = X(us.u, 1), py = Y(us.v, 1), s = H / 900, bob = admire ? 0 : Math.abs(Math.sin(t * 2 + us.ph)) * 2;
+      ctx.fillStyle = 'rgba(30,40,80,.12)'; ctx.beginPath(); ctx.ellipse(px, py, 10 * s, 3.5 * s, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = us.c; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(px - 7 * s, py - 34 * s - bob, 14 * s, 26 * s, 5 * s) : ctx.rect(px - 7 * s, py - 34 * s - bob, 14 * s, 26 * s); ctx.fill();
+      ctx.fillStyle = '#f1c7a0'; ctx.beginPath(); ctx.arc(px, py - 41 * s - bob, 6 * s, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#3b3340'; ctx.lineWidth = 2.5 * s; ctx.beginPath(); ctx.moveTo(px - 3 * s, py - 8 * s); ctx.lineTo(px - 3 * s, py); ctx.moveTo(px + 3 * s, py - 8 * s); ctx.lineTo(px + 3 * s, py); ctx.stroke();
+      if (admire){ ctx.fillStyle = '#e0a22b'; ctx.font = '700 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('✦', px, py - 56 * s); ctx.textAlign = 'left'; }
+      else if (us.say && now - us.say.t0 < 2200){ ctx.font = '600 11px "Inter Tight",sans-serif'; const tw = ctx.measureText(us.say.txt).width + 16, bx = px - tw / 2, by = py - 80 * s; ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(27,42,92,.15)'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, tw, 22, 11) : ctx.rect(bx, by, tw, 22); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#1b2a5c'; ctx.textAlign = 'center'; ctx.fillText(us.say.txt, px, by + 15); ctx.textAlign = 'left'; }
+      us.sx = px; us.sy = py - 60 * s;
+    });
+    const [lx, ly] = [X(.36, 1), Y(.95, 1)]; ctx.fillStyle = '#ff8a5c'; ctx.font = '800 11px "JetBrains Mono",monospace'; ctx.textAlign = 'center'; ctx.fillText(fr ? '🧑‍💼 DES EMPLOYEURS QUI CHERCHENT UN OUTIL DE PAIE' : '🧑‍💼 EMPLOYERS LOOKING FOR A PAYROLL TOOL', lx, ly); ctx.textAlign = 'left';
+    // la matrice de mon audit : 20 requêtes × 3 moteurs
+    const mx0 = X(.66, .8), my0 = Y(.18, .8), cw = Math.min(W * .02, 22), chh = Math.min(H * .021, 15), mw = cw * 3 + 140, mh = chh * 20 + 70;
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = 'rgba(58,111,247,.35)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(mx0 - 14, my0 - 34, mw, mh, 12) : ctx.rect(mx0 - 14, my0 - 34, mw, mh); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#3a6ff7'; ctx.font = '700 9px "JetBrains Mono",monospace'; ctx.fillText(fr ? 'MON AUDIT · 20 REQUÊTES × 3 IA' : 'MY AUDIT · 20 QUERIES × 3 AIs', mx0, my0 - 18);
+    ENGS.forEach((nm, c) => { ctx.fillStyle = 'rgba(27,42,92,.6)'; ctx.font = '600 8px "JetBrains Mono",monospace'; ctx.save(); ctx.translate(mx0 + c * cw + cw / 2, my0 - 4); ctx.fillText(nm.slice(0, 4), -10, 0); ctx.restore(); });
+    let cons = 0, div = 0, blind = 0;
+    for (let r = 0; r < 20; r++){
+      const row = MAT[r], done = row.every((_, c) => cellT[r * 3 + c] >= 0 && now > cellT[r * 3 + c]);
+      row.forEach((v, c) => { const k = cellT[r * 3 + c], on = k >= 0 && now > k; ctx.fillStyle = !on ? 'rgba(27,42,92,.06)' : v ? '#2ec27e' : '#d7dbe6'; ctx.fillRect(mx0 + c * cw + 1, my0 + r * chh + 1, cw - 2, chh - 2); });
+      if (done){ const sum = row.reduce((a, b) => a + b, 0), tag = sum === 3 ? ['#2ec27e', fr ? 'consensus' : 'consensus'] : sum === 0 ? ['#ef5b5b', fr ? 'angle mort' : 'blind spot'] : ['#e0a22b', fr ? 'divergence' : 'divergence']; if (sum === 3) cons++; else if (sum === 0) blind++; else div++;
+        ctx.fillStyle = tag[0]; ctx.font = '600 8.5px "Inter Tight",sans-serif'; ctx.fillText(tag[1], mx0 + cw * 3 + 8, my0 + r * chh + chh - 4); }
+    }
+    ctx.fillStyle = 'rgba(27,42,92,.45)'; ctx.font = '500 8px "JetBrains Mono",monospace'; ctx.fillText(fr ? '■ PayFit cité  □ absent · schéma illustratif' : '■ PayFit cited  □ absent · illustrative', mx0, my0 + 20 * chh + 16);
+    if (cons + div + blind){ ctx.fillStyle = '#1b2a5c'; ctx.font = '700 10px "Inter Tight",sans-serif'; ctx.fillText(`${cons} ${fr ? 'consensus' : 'consensus'} · ${div} ${fr ? 'divergences' : 'divergences'} · ${blind} ${fr ? 'angles morts' : 'blind spots'}`, mx0, my0 + 20 * chh + 30); }
+    // cartes qui volent : question → IA → matrice
+    for (let i = tCards.length - 1; i >= 0; i--){
+      const c = tCards[i], q = (now - c.t0) / (c.q ? 1400 : 900); if (q < 0) continue; if (q > 1){ tCards.splice(i, 1); continue; }
+      let x0, y0, x1, y1;
+      if (c.q){ x0 = c.fromU.sx; y0 = c.fromU.sy; const e = engX((c.t0 | 0) % 3); x1 = e; y1 = ey; }
+      else { x0 = ex; y0 = ey; x1 = mx0 + cw * 1.5; y1 = my0 + c.r * chh + chh / 2; }
+      const x = lerp(x0, x1, q), y = lerp(y0, y1, q) - Math.sin(q * Math.PI) * 50;
+      ctx.globalAlpha = q < .1 ? q * 10 : q > .9 ? (1 - q) * 10 : 1;
+      ctx.fillStyle = c.q ? '#ffffff' : '#3a6ff7'; ctx.strokeStyle = '#3a6ff7'; ctx.lineWidth = 1; ctx.fillRect(x - 8, y - 6, 16, 12); ctx.strokeRect(x - 8, y - 6, 16, 12);
+      ctx.fillStyle = c.q ? '#3a6ff7' : '#fff'; ctx.font = '700 8px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(c.q ? '?' : 'P', x, y + 3); ctx.textAlign = 'left'; ctx.globalAlpha = 1;
+    }
+    // la route : mon plan GEO 0-3 / 3-6 / 6-12 mois
+    const rx0 = X(.4, 1), rx1 = X(.62, 1), ry = Y(.86, 1), rk = roadT < 0 ? 0 : clamp((now - roadT) / 1800);
+    ctx.strokeStyle = '#cdd6ee'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(rx0, ry); ctx.lineTo(rx1, ry); ctx.stroke();
+    if (rk > 0){ ctx.strokeStyle = '#3a6ff7'; ctx.beginPath(); ctx.moveTo(rx0, ry); ctx.lineTo(lerp(rx0, rx1, rk), ry); ctx.stroke(); }
+    ctx.lineCap = 'butt';
+    const MS = fr ? [['0–3 mois', 'corriger'], ['3–6 mois', 'publier'], ['6–12 mois', 'dominer']] : [['0–3 mo', 'fix'], ['3–6 mo', 'publish'], ['6–12 mo', 'lead']];
+    MS.forEach(([a, b], i) => { const x = lerp(rx0, rx1, i / 2), on = rk >= i / 2 - .001 && rk > 0; ctx.fillStyle = on ? '#3a6ff7' : '#fff'; ctx.strokeStyle = '#3a6ff7'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, ry, 11, 0, 7); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1b2a5c'; ctx.font = '700 10px "Inter Tight",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(a, x, ry - 18); ctx.fillStyle = 'rgba(27,42,92,.55)'; ctx.font = '500 9px "Inter Tight",sans-serif'; ctx.fillText(b, x, ry + 26); ctx.textAlign = 'left'; });
+    ctx.fillStyle = '#3a6ff7'; ctx.font = '700 9px "JetBrains Mono",monospace'; ctx.fillText(fr ? 'MA ROADMAP GEO' : 'MY GEO ROADMAP', rx0 - 10, ry - 40);
+    // le trophée : vainqueur
+    const tx = X(.3, .7), ty = Y(.47, .7);
+    ctx.fillStyle = '#ffc35a'; ctx.beginPath(); ctx.moveTo(tx - 16, ty - 12); ctx.lineTo(tx + 16, ty - 12); ctx.quadraticCurveTo(tx + 14, ty + 10, tx, ty + 12); ctx.quadraticCurveTo(tx - 14, ty + 10, tx - 16, ty - 12); ctx.fill(); ctx.fillRect(tx - 3, ty + 12, 6, 8); ctx.fillRect(tx - 10, ty + 20, 20, 5);
+    ctx.fillStyle = '#1b2a5c'; ctx.font = '800 11px "JetBrains Mono",monospace'; ctx.textAlign = 'center'; ctx.fillText(fr ? '#1 · VAINQUEUR DU HACKATHON' : '#1 · HACKATHON WINNER', tx, ty + 42); ctx.textAlign = 'left';
+    // NOTRE PROJET : mon pipeline de prompts (survol = tout s'arrête, lumière ; clic = architecture)
+    {
+      const bw = Math.min(W * .3, 400, W - 32), bh = bw * .4, x0 = clamp(X(.3, .7) - bw / 2, 16, W - bw - 16), y0 = Y(.2, .7);
+      Object.assign(PR, { x: x0, y: y0, w: bw, h: bh });
+      if (beamA > .01){ ctx.fillStyle = `rgba(20,30,70,${.3 * beamA})`; ctx.fillRect(-W, -H, W * 3, H * 3);
+        const bx = x0 + bw / 2, by = y0 + bh / 2; g = ctx.createLinearGradient(0, 0, 0, by); g.addColorStop(0, `rgba(255,236,180,${.05 * beamA})`); g.addColorStop(1, `rgba(255,236,180,${.8 * beamA})`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(bx - 30, -20); ctx.lineTo(bx + 30, -20); ctx.lineTo(bx + 220, by + 40); ctx.lineTo(bx - 220, by + 40); ctx.closePath(); ctx.fill(); }
+      const glow = .5 + .5 * Math.sin(t * 2.4);
+      ctx.save(); ctx.shadowColor = `rgba(255,200,90,${.35 + .4 * Math.max(glow, beamA)})`; ctx.shadowBlur = 30 + 20 * beamA; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y0, bw, bh, 12) : ctx.rect(x0, y0, bw, bh); ctx.fill(); ctx.restore();
+      ctx.strokeStyle = `rgba(58,111,247,${hoverProj || projOpen ? .9 : .45})`; ctx.lineWidth = hoverProj || projOpen ? 2 : 1.2; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y0, bw, bh, 12) : ctx.rect(x0, y0, bw, bh); ctx.stroke();
+      ctx.fillStyle = '#3a6ff7'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0 + bw / 2 - 118, y0 - 13, 236, 26, 13) : ctx.rect(x0 + bw / 2 - 118, y0 - 13, 236, 26); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 10.5px "JetBrains Mono",monospace'; ctx.textAlign = 'center'; ctx.fillText(projOpen ? (fr ? '✦ NOTRE PROJET · ouvert ✦' : '✦ OUR PROJECT · open ✦') : (fr ? '✦ NOTRE PROJET · clique ✦' : '✦ OUR PROJECT · click ✦'), x0 + bw / 2, y0 + 4); ctx.textAlign = 'left';
+      ctx.fillStyle = '#3a6ff7'; ctx.font = '600 8.5px "JetBrains Mono",monospace'; ctx.fillText(fr ? 'MON PIPELINE DE PROMPTS — L’ARCHITECTURE' : 'MY PROMPT PIPELINE — THE ARCHITECTURE', x0 + 12, y0 + 26);
+      const L5 = fr ? ['20 requêtes', '3 IA', 'Cartographie', 'Plan GEO'] : ['20 queries', '3 AIs', 'Mapping', 'GEO plan'];
+      const ny = y0 + bh * .6, xs = L5.map((_, i) => x0 + bw * (.12 + i * .25));
+      ctx.strokeStyle = 'rgba(58,111,247,.45)'; ctx.setLineDash([4, 4]); ctx.lineDashOffset = -t * 20; ctx.beginPath(); ctx.moveTo(xs[0], ny); ctx.lineTo(xs[3], ny); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0;
+      const q = (t * .35) % 1; ctx.fillStyle = '#ff8a5c'; ctx.beginPath(); ctx.arc(lerp(xs[0], xs[3], q), ny, 3.2, 0, 7); ctx.fill();
+      L5.forEach((lb, i) => { ctx.fillStyle = i === 2 ? '#2ec27e' : '#3a6ff7'; ctx.beginPath(); ctx.arc(xs[i], ny, 7, 0, 7); ctx.fill(); ctx.fillStyle = '#1b2a5c'; ctx.font = '600 9px "Inter Tight",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(lb, xs[i], ny + 20); ctx.textAlign = 'left'; });
+    }
+    if (audit && now - audit.t0 > (audit.n === 1 ? 3600 : 2000)){ auditN = audit.n; audit = null; release(ex, ey); }
+    ctx.restore();
+    place();
+  }
+
 
 
 
@@ -2522,7 +2676,7 @@ const Worlds = (() => {
     for (const s of sparks){ s.x += s.vx; s.y += s.vy; rx.globalAlpha = s.l; rx.fillStyle = s.c < .33 ? '#c9b0ff' : s.c < .66 ? '#9ef0ff' : '#ffc9a0'; rx.fillRect(s.x, s.y, 2, 2); }
     rx.globalAlpha = 1;
   }
-  function loop(now){ raf = requestAnimationFrame(loop); if (W_.classList.contains('on')) ({ hangar, vault, arena, market }[cur.scene])(now); portal(now); if (!W_.classList.contains('on') && !sparks.length && !P.anim){ cancelAnimationFrame(raf); raf = 0; } }
+  function loop(now){ raf = requestAnimationFrame(loop); if (W_.classList.contains('on')) ({ hangar, vault, arena, market, tower }[cur.scene])(now); portal(now); if (!W_.classList.contains('on') && !sparks.length && !P.anim){ cancelAnimationFrame(raf); raf = 0; } }
   function build(id){
     cur = WORLDS[id]; got = 0;
     texts(); W_.classList.toggle('light', !!cur.light);
@@ -2556,7 +2710,7 @@ const Worlds = (() => {
   let curId = null;
   function open(id, el){
     if (!WORLDS[id]) return openSheet(id, el);
-    curId = id; fromEl = el || null; Game.visit(id); lit = 0; stage = 0; made = 0; campN = 0; camp = null; env.length = 0; buildT.fill(-1); build(id); size(); panT = pan = (WW - W) / 2;
+    curId = id; fromEl = el || null; Game.visit(id); lit = 0; stage = 0; made = 0; campN = 0; camp = null; env.length = 0; buildT.fill(-1); audit = null; auditN = 0; cellT.fill(-1); roadT = -1; tCards.length = 0; projOpen = false; hoverProj = false; build(id); size(); panT = pan = (WW - W) / 2;
     const r = fromEl ? fromEl.getBoundingClientRect() : { left: W / 2, top: H / 2, width: 0, height: 0 };
     P.cx = r.left + r.width / 2; P.cy = r.top + Math.min(r.height, 200) / 2;
     W_.classList.add('on'); W_.setAttribute('aria-hidden', 'false'); document.body.classList.add('locked');
@@ -2580,7 +2734,7 @@ const Worlds = (() => {
   let drag = null;
   W_.addEventListener('pointerdown', e => { if (e.target.closest('.wg,#w-panel,.w-hud button')) return; drag = { x: e.clientX, p: panT, moved: 0 }; W_.classList.add('drag'); try { W_.setPointerCapture(e.pointerId); } catch(_){} });
   W_.addEventListener('pointermove', e => { mx = (e.clientX / W - .5) * 2; my = (e.clientY / H - .5) * 2; if (drag){ const d = e.clientX - drag.x; drag.moved = Math.max(drag.moved, Math.abs(d)); panT = clamp(drag.p - d * 1.4, 0, WW - W); } });
-  W_.addEventListener('pointerup', e => { if (drag && drag.moved < 6 && inProj(e.clientX, e.clientY)){ if (projOpen && panel.classList.contains('on')){ panel.classList.remove('on'); projOpen = false; } else showProject(); drag = null; W_.classList.remove('drag'); return; }
+  W_.addEventListener('pointerup', e => { if (drag && drag.moved < 6 && inProj(e.clientX, e.clientY)){ if (projOpen && panel.classList.contains('on')){ panel.classList.remove('on'); projOpen = false; } else (cur.project ? showProjectG() : showProject()); drag = null; W_.classList.remove('drag'); return; }
     if (drag && drag.moved < 6 && cur.scene === 'market' && hoverHit && !e.target.closest('.wg,#w-panel')){
       const h = hoverHit; pulse = { x: (h.x0 + h.x1) / 2, y: h.y1 - 6, t0: performance.now() };
       if (h.k === 'stall' && h.live){ walkers.filter(w => w.on && !w.agent && (w.st === 'leave' || w.st === 'shop')).slice(0, 3).forEach(w => { w.st = 'shop'; w.tgt = h.i; }); }
@@ -2588,8 +2742,8 @@ const Worlds = (() => {
       else if (h.k === 'truck') h.tr.boost = performance.now() + 1500;
       drag = null; W_.classList.remove('drag'); return;
     }
-    if (drag && drag.moved < 6 && Math.hypot(e.clientX - ENG.x, e.clientY - ENG.y) < ENG.r * zoom) { fanBoost = 4.5; doorBoost = 6; lit = 0; if (cur.scene === 'arena') shoot(); if (cur.scene === 'market') campaign(); } drag = null; W_.classList.remove('drag'); });
-  const inProj = (x, y) => cur && cur.scene === 'market' && x > PR.x && x < PR.x + PR.w && y > PR.y - 14 && y < PR.y + PR.h;
+    if (drag && drag.moved < 6 && Math.hypot(e.clientX - ENG.x, e.clientY - ENG.y) < ENG.r * zoom) { fanBoost = 4.5; doorBoost = 6; lit = 0; if (cur.scene === 'arena') shoot(); if (cur.scene === 'market') campaign(); if (cur.scene === 'tower') runAudit(); } drag = null; W_.classList.remove('drag'); });
+  const inProj = (x, y) => cur && (cur.scene === 'market' || cur.project) && x > PR.x && x < PR.x + PR.w && y > PR.y - 14 && y < PR.y + PR.h;
   W_.addEventListener('pointermove', e => { mX = e.clientX; mY = e.clientY; hoverProj = !drag && inProj(e.clientX, e.clientY); });
   W_.addEventListener('pointerleave', () => { hoverProj = false; mX = mY = -1; });
   W_.addEventListener('wheel', e => { panT = clamp(panT + e.deltaY + e.deltaX, 0, WW - W); }, { passive: true });
