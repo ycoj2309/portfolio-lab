@@ -27,6 +27,39 @@ test('v2 : entrée de nuit (maintenir), aucun texte brut, aucune erreur', async 
   expect(errs).toEqual([]);
 });
 
+/* compte les pixels dessinés dans la boucle de fond */
+const inked = (page) => page.evaluate(() => { const c = document.getElementById('horizon'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 16) if (d[i] > 0) n++; return n; });
+
+test('v2 : boucle de fond — discrète, sans texte, vivante, sans gêner les boutons', async ({ page }) => {
+  const errs = failOn(page);
+  await page.goto(URL + '?nointro');
+  await expect(page.locator('body')).toHaveClass(/entered/, { timeout: 6000 });
+  const c = page.locator('#horizon');
+  await expect(c).toHaveAttribute('aria-hidden', 'true');
+  expect(await c.evaluate(e => getComputedStyle(e).pointerEvents)).toBe('none');
+  expect(await inked(page)).toBeGreaterThan(500);
+  /* elle bouge : deux images à 1,5 s d'écart diffèrent */
+  const snap = () => page.evaluate(() => document.getElementById('horizon').toDataURL());
+  const a1 = await snap(); await page.waitForTimeout(1500); const a2 = await snap();
+  expect(a1 === a2).toBe(false);
+  /* les boutons du haut de page restent cliquables par-dessus */
+  await expect(page.locator('#cta-proj')).toBeVisible();
+  expect(await page.evaluate(() => { const b = document.getElementById('cta-proj').getBoundingClientRect(); return document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2).closest('#cta-proj') !== null; })).toBe(true);
+  expect(errs).toEqual([]);
+});
+
+test('v2 : boucle de fond figée quand le visiteur demande moins d’animations', async ({ page }) => {
+  const errs = failOn(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(URL + '?nointro');
+  await expect(page.locator('body')).toHaveClass(/entered/, { timeout: 6000 });
+  expect(await inked(page)).toBeGreaterThan(500);
+  const snap = () => page.evaluate(() => document.getElementById('horizon').toDataURL());
+  const a1 = await snap(); await page.waitForTimeout(1500); const a2 = await snap();
+  expect(a1 === a2).toBe(true);
+  expect(errs).toEqual([]);
+});
+
 test('v2 : les 7 projets s’ouvrent, avec précédent / suivant', async ({ page }) => {
   const errs = failOn(page);
   await page.goto(URL + '?nointro');
