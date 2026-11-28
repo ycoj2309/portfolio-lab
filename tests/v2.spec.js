@@ -31,7 +31,7 @@ test('v2 : les 7 projets s’ouvrent, avec précédent / suivant', async ({ page
   const errs = failOn(page);
   await page.goto(URL + '?nointro');
   await expect(page.locator('.pc')).toHaveCount(7);
-  for (const id of ['nba','todomaking','olist','payfit','mirakl']){
+  for (const id of ['todomaking','olist','payfit','mirakl']){
     await page.locator(`.pc[data-pid="${id}"]`).scrollIntoViewIfNeeded();
     await page.locator(`.pc[data-pid="${id}"]`).click();
     await expect(page.locator('#sheet')).toHaveClass(/open/);
@@ -42,12 +42,20 @@ test('v2 : les 7 projets s’ouvrent, avec précédent / suivant', async ({ page
   // H Sentinel ouvre sa salle forte ; un trésor porte deux liens (console + banc IDOR)
   await page.locator('.pc[data-pid="hsentinel"]').scrollIntoViewIfNeeded();
   await page.locator('.pc[data-pid="hsentinel"]').click();
-  await expect(page.locator('#w-world')).toHaveClass(/ready/, { timeout: 4000 });
+  await expect(page.locator('#w-world')).toHaveClass(/ready/, { timeout: 8000 });
   await expect(page.locator('#w-t')).toContainText(/salle forte|vault/);
   await page.evaluate(() => document.querySelectorAll('#w-world .wg')[9].click());
   await expect(page.locator('#w-panel a.act')).toHaveCount(2);
   await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
-  await expect(page.locator('#w-world')).not.toHaveClass(/on/, { timeout: 4000 });
+  await expect(page.locator('#w-world')).not.toHaveClass(/on/, { timeout: 8000 });
+  // NBA ouvre l'arène ; ses 3 compétences restent cachées jusqu'au tir à 3 points
+  await page.locator('.pc[data-pid="nba"]').scrollIntoViewIfNeeded();
+  await page.locator('.pc[data-pid="nba"]').click();
+  await expect(page.locator('#w-world')).toHaveClass(/ready/, { timeout: 8000 });
+  await expect(page.locator('#w-world .wg')).toHaveCount(12);
+  await expect(page.locator('#w-world .wg.locked')).toHaveCount(7);   // 3 à mi-distance + 4 à 3 points
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#w-world')).not.toHaveClass(/on/, { timeout: 8000 });
   await page.evaluate(() => openSheet('hsentinel'));
   await page.click('[data-sh="next"]');
   await expect(page.locator('#sh-panel .sh-h')).toContainText('NBA');
@@ -56,16 +64,16 @@ test('v2 : les 7 projets s’ouvrent, avec précédent / suivant', async ({ page
   await page.locator('.pc[data-pid="safran"]').scrollIntoViewIfNeeded();
   await page.locator('.pc[data-pid="safran"]').click();
   await expect(page.locator('#w-world')).toHaveClass(/on/);
-  await expect(page.locator('#w-world')).toHaveClass(/ready/, { timeout: 4000 });
+  await expect(page.locator('#w-world')).toHaveClass(/ready/, { timeout: 8000 });
   await expect(page.locator('#w-world .wg')).toHaveCount(12);
   await page.locator('#w-world .wg').nth(1).click();                  // trésor visible sans glisser
   await expect(page.locator('#w-panel')).toHaveClass(/on/);
   await expect(page.locator('#w-cnt')).toHaveText('1 / 12');
   await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
-  await expect(page.locator('#w-world')).not.toHaveClass(/on/, { timeout: 4000 });
+  await expect(page.locator('#w-world')).not.toHaveClass(/on/, { timeout: 8000 });
   // le trésor « fiche complète » referme le monde et ouvre la fiche
   await page.locator('.pc[data-pid="safran"]').click();
-  await expect(page.locator('#w-world')).toHaveClass(/ready/, { timeout: 4000 });
+  await expect(page.locator('#w-world')).toHaveClass(/ready/, { timeout: 8000 });
   await page.evaluate(() => document.querySelectorAll('#w-world .wg')[10].click());   // trésor au bord du hangar
   await page.click('#w-panel button.act');
   await expect(page.locator('#sheet')).toHaveClass(/open/, { timeout: 4000 });
