@@ -31,14 +31,21 @@ test('v2 : les 7 projets s’ouvrent, avec précédent / suivant', async ({ page
   const errs = failOn(page);
   await page.goto(URL + '?nointro');
   await expect(page.locator('.pc')).toHaveCount(7);
-  for (const id of ['todomaking']){
-    await page.locator(`.pc[data-pid="${id}"]`).scrollIntoViewIfNeeded();
-    await page.locator(`.pc[data-pid="${id}"]`).click();
+  // les 7 fiches s'ouvrent toujours (depuis le trésor « fiche » ou directement)
+  for (const id of ['hsentinel','nba','todomaking','olist','payfit','mirakl','safran']){
+    await page.evaluate(i => openSheet(i), id);
     await expect(page.locator('#sheet')).toHaveClass(/open/);
     await expect(page.locator('#sh-panel .sh-h')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('#sheet')).not.toHaveClass(/open/);
   }
+  // @Todomaking ouvre le bureau de tri
+  await page.locator('.pc[data-pid="todomaking"]').scrollIntoViewIfNeeded();
+  await page.locator('.pc[data-pid="todomaking"]').click();
+  await expect(page.locator('#w-world')).toHaveClass(/ready/, { timeout: 8000 });
+  await expect(page.locator('#w-world .wg.locked')).toHaveCount(8);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#w-world')).not.toHaveClass(/on/, { timeout: 8000 });
   // H Sentinel ouvre sa salle forte ; un trésor porte deux liens (console + banc IDOR)
   await page.locator('.pc[data-pid="hsentinel"]').scrollIntoViewIfNeeded();
   await page.locator('.pc[data-pid="hsentinel"]').click();

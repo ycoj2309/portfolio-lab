@@ -1742,31 +1742,59 @@ const WORLDS = {
       { t:'s', u:.62, v:.90, z:1.2, lock:'three', title:{ fr:'Analyse & graphiques', en:'Analysis & charts' }, body:{ fr:'Nettoyage, corrélations, 8 graphiques.', en:'Cleaning, correlations, 8 charts.' }, chips:['Pandas','Matplotlib','Excel VBA'] },
     ],
   },
+  todomaking: {
+    scene: 'desk', light: true,
+    locks: ['inbox', 'plan'],
+    hint: { fr: 'Clique sur mon agent : il lit les e-mails et en sort chaque tâche', en: 'Click my agent: it reads the e-mails and pulls out every task' },
+    hint2: { fr: 'Reclique : les tâches se planifient · ouvre « notre projet »', en: 'Click again: the tasks get scheduled · open “our project”' },
+    hint3: { fr: 'Boîte triée, semaine planifiée · récupère les trésors', en: 'Inbox sorted, week planned · collect the treasures' },
+    kicker: { fr: 'Agent IA · automatisation', en: 'AI agent · automation' },
+    title: { fr: 'Le bureau de tri des tâches', en: 'The task sorting office' },
+    project: { color: '#7e64d6', title: { fr: 'Un agent qui lit tout et n’oublie aucune tâche', en: 'An agent that reads everything and misses no task' },
+      body: { fr: 'E-mails, comptes rendus, rapports → mon agent Dust (lecture du sens, pas de mots-clés) → un tableau de tâches prêt à importer → Gantt et suivi.', en: 'E-mails, minutes, reports → my Dust agent (reads meaning, not keywords) → a task table ready to import → Gantt and tracking.' },
+      img: '6%20Projets/Todomaking/2.Diagramme%20de%20Gantt%20-%20T%C3%A2ches%20Emails/Image%201.png', chips: ['Dust'],
+      gained: { fr: ['Conception d’agent', 'Prompt engineering', 'Traitement du langage', 'Fiabilité (zéro invention)'], en: ['Agent design', 'Prompt engineering', 'Language processing', 'Reliability (zero made-up output)'] },
+      links: [[{ fr: 'Présentation', en: 'Presentation' }, '6%20Projets/Todomaking/Presentation_Todomaking.pdf'], [{ fr: 'Gantt (PDF)', en: 'Gantt (PDF)' }, '6%20Projets/Todomaking/GanttTachesEmails.pdf']] },
+    treasures: [
+      { t:'l', u:.58, v:.22, z:.7,  title:{ fr:'La question', en:'The question' }, body:{ fr:'Les tâches se perdent dans les e-mails, comptes rendus et rapports. Les trier à la main prend du temps et on en oublie.', en:'Tasks get lost in e-mails, minutes and reports. Sorting them by hand takes time and some get missed.' } },
+      { t:'n', u:.36, v:.48, z:.8,  title:{ fr:'−2h30 par semaine', en:'−2h30 a week' }, body:{ fr:'Le temps rendu à chaque personne, chaque semaine.', en:'The time given back to each person, every week.' } },
+      { t:'k', u:.40, v:.94, z:1.1, title:{ fr:'Présentation', en:'Presentation' }, body:{ fr:'La présentation du projet et les plannings.', en:'The project presentation and the plannings.' }, links:[[{ fr:'Présentation', en:'Presentation' }, '6%20Projets/Todomaking/Presentation_Todomaking.pdf'], [{ fr:'Progression', en:'Progress' }, '6%20Projets/Todomaking/ProgressionComparative.pdf']] },
+      { t:'k', u:.70, v:.94, z:1.1, title:{ fr:'Fiche complète', en:'Full sheet' }, body:{ fr:'Tous les écrans : Gantt, progression, mini-Gantt.', en:'Every screen: Gantt, progress, mini-Gantt.' }, action:'sheet' },
+      { t:'n', u:.30, v:.70, z:.9,  lock:'inbox', title:{ fr:'100 % des tâches captées', en:'100% of tasks captured' }, body:{ fr:'Chaque action à faire est repérée, même noyée dans un long texte.', en:'Every action item is spotted, even buried in a long text.' } },
+      { t:'l', u:.44, v:.56, z:.9,  lock:'inbox', title:{ fr:'Zéro invention', en:'Zero made-up tasks' }, body:{ fr:'L’agent ne crée rien qui n’est pas dans le texte : des sorties vérifiables.', en:'The agent creates nothing that isn’t in the text: verifiable outputs.' } },
+      { t:'l', u:.52, v:.74, z:.9,  lock:'inbox', title:{ fr:'Prêt à importer', en:'Ready to import' }, body:{ fr:'Une sortie en tableau, directement utilisable dans un outil de gestion.', en:'A table output, directly usable in a management tool.' } },
+      { t:'n', u:.66, v:.30, z:.8,  lock:'inbox', title:{ fr:'Le Gantt des e-mails', en:'The e-mail Gantt' }, body:{ fr:'Les tâches extraites, classées par priorité et placées dans le temps.', en:'Extracted tasks, ranked by priority and placed in time.' }, img:'6%20Projets/Todomaking/2.Diagramme%20de%20Gantt%20-%20T%C3%A2ches%20Emails/Image%201.png' },
+      { t:'n', u:.76, v:.62, z:.8,  lock:'plan', title:{ fr:'+8 % en une journée', en:'+8% in one day' }, body:{ fr:'La progression comparative d’un jour à l’autre, par catégorie.', en:'Day-to-day progress comparison, by category.' }, img:'6%20Projets/Todomaking/1.Progression%20comparative/Image%201.png' },
+      { t:'l', u:.62, v:.66, z:.8,  lock:'plan', title:{ fr:'Mini-Gantt', en:'Mini-Gantt' }, body:{ fr:'Une vue compacte pour suivre les tâches au quotidien.', en:'A compact view to follow tasks day to day.' }, img:'6%20Projets/Todomaking/3.%20Mini%20GANTT%20-%20Gestion%20des%20t%C3%A2ches/Image%201%20.png' },
+      { t:'s', u:.20, v:.40, z:.8,  lock:'skills', title:{ fr:'Conception d’agent', en:'Agent design' }, body:{ fr:'Un agent fiable, qui lit le sens et reste vérifiable.', en:'A reliable agent that reads meaning and stays verifiable.' }, chips:['Dust'] },
+      { t:'s', u:.82, v:.24, z:.7,  lock:'skills', title:{ fr:'Prompt engineering', en:'Prompt engineering' }, body:{ fr:'Des consignes précises pour des sorties sans invention, dans Dust.', en:'Precise instructions for outputs without made-up content, in Dust.' }, chips:['Dust'] },
+    ],
+  },
   olist: {
     scene: 'brazil', light: true,
     locks: ['model', 'insight'],
-    hint: { fr: 'Clique sur la carte : je joins mes 3 tables en un modèle SQL', en: 'Click the map: I join my 3 tables into one SQL model' },
+    hint: { fr: 'Clique sur la carte : je relie mes 3 tables dans Tableau', en: 'Click the map: I relate my 3 tables in Tableau' },
     hint2: { fr: 'Reclique : les données parlent (paiements par État, tunnel) · ouvre « notre projet »', en: 'Click again: the data talks (payments by state, funnel) · open “our project”' },
     hint3: { fr: 'Dashboard publié · récupère les trésors', en: 'Dashboard published · collect the treasures' },
     kicker: { fr: 'Business case · e-commerce brésilien', en: 'Business case · Brazilian e-commerce' },
     title: { fr: 'Le Brésil des commandes', en: 'Brazil, order by order' },
     project: { color: '#0d7a5f', title: { fr: 'Un dashboard qui montre où le tunnel fuit', en: 'A dashboard that shows where the funnel leaks' },
-      body: { fr: '3 tables brutes (clients, commandes, paiements) → mon modèle SQL multi-tables → nettoyage Python → 4 vues Tableau publiées en ligne.', en: '3 raw tables (customers, orders, payments) → my multi-table SQL model → Python cleaning → 4 Tableau views published online.' },
-      img: '6%20Projets/Olist%20Dashboard/Images/olist_4.jpg', chips: ['SQL', 'Python', 'Pandas', 'Tableau'],
-      gained: { fr: ['Modélisation de données', 'Analyse de tunnel', 'Business intelligence', 'Raconter avec des données'], en: ['Data modelling', 'Funnel analysis', 'Business intelligence', 'Data storytelling'] },
+      body: { fr: '3 tables brutes (clients, commandes, paiements) → reliées dans Tableau → indicateurs calculés → 4 vues publiées en ligne. Tout est fait dans Tableau.', en: '3 raw tables (customers, orders, payments) → related in Tableau → computed KPIs → 4 views published online. Everything is done in Tableau.' },
+      img: '6%20Projets/Olist%20Dashboard/Images/olist_4.jpg', chips: ['Tableau'],
+      gained: { fr: ['Relier des tables', 'Analyse de tunnel', 'Business intelligence', 'Raconter avec des données'], en: ['Relating tables', 'Funnel analysis', 'Business intelligence', 'Data storytelling'] },
       links: [[{ fr: 'Dashboard en ligne', en: 'Live dashboard' }, 'https://public.tableau.com/app/profile/jahdiel.kinvi/viz/Business_Case_Olist/DashboardOlist?publish=yes'], [{ fr: 'PDF', en: 'PDF' }, '6%20Projets/Olist%20Dashboard/Assets/Business_Case_Olist.pdf']] },
     treasures: [
       { t:'l', u:.60, v:.22, z:.7,  title:{ fr:'La question', en:'The question' }, body:{ fr:'Où le tunnel de vente d’une marketplace perd-il des clients : paiement, livraison ?', en:'Where does a marketplace funnel lose customers: payment, delivery?' } },
       { t:'n', u:.36, v:.76, z:.9,  title:{ fr:'99 441 commandes', en:'99,441 orders' }, body:{ fr:'Toutes les commandes du jeu de données public Olist, analysées.', en:'Every order in the public Olist dataset, analysed.' } },
       { t:'k', u:.40, v:.92, z:1.1, title:{ fr:'Dashboard en ligne', en:'Live dashboard' }, body:{ fr:'Le dashboard Tableau publié, à manipuler.', en:'The published Tableau dashboard, to play with.' }, links:[[{ fr:'Tableau Public', en:'Tableau Public' }, 'https://public.tableau.com/app/profile/jahdiel.kinvi/viz/Business_Case_Olist/DashboardOlist?publish=yes']] },
       { t:'k', u:.66, v:.92, z:1.1, title:{ fr:'Fiche complète', en:'Full sheet' }, body:{ fr:'Les 4 vues du dashboard.', en:'The 4 dashboard views.' }, action:'sheet' },
-      { t:'l', u:.24, v:.66, z:.9,  lock:'model', title:{ fr:'3 tables jointes', en:'3 tables joined' }, body:{ fr:'Clients, commandes et paiements reliés par leurs identifiants.', en:'Customers, orders and payments linked by their IDs.' } },
-      { t:'l', u:.38, v:.62, z:.9,  lock:'model', title:{ fr:'Mon modèle SQL', en:'My SQL model' }, body:{ fr:'Un modèle multi-tables qui rend chaque chiffre traçable.', en:'A multi-table model that makes every figure traceable.' } },
+      { t:'l', u:.24, v:.66, z:.9,  lock:'model', title:{ fr:'3 tables reliées', en:'3 tables related' }, body:{ fr:'Clients, commandes et paiements reliés par leurs identifiants, dans Tableau.', en:'Customers, orders and payments linked by their IDs, in Tableau.' } },
+      { t:'l', u:.38, v:.62, z:.9,  lock:'model', title:{ fr:'Mon modèle Tableau', en:'My Tableau model' }, body:{ fr:'Un modèle relationnel qui rend chaque chiffre traçable.', en:'A relational model that makes every figure traceable.' } },
       { t:'n', u:.50, v:.40, z:.75, lock:'model', title:{ fr:'Commandes par État', en:'Orders by state' }, body:{ fr:'São Paulo domine : jusqu’à 41 621 commandes.', en:'São Paulo leads: up to 41,621 orders.' }, img:'6%20Projets/Olist%20Dashboard/Images/olist_1.jpg' },
       { t:'n', u:.62, v:.66, z:.9,  lock:'model', title:{ fr:'Évolution mensuelle', en:'Monthly trend' }, body:{ fr:'Une forte croissance en 2017, puis un plateau autour de 6 000 à 7 000 commandes par mois.', en:'Strong growth in 2017, then a plateau around 6,000–7,000 orders a month.' }, img:'6%20Projets/Olist%20Dashboard/Images/olist_3.jpg' },
       { t:'n', u:.72, v:.40, z:.75, lock:'insight', title:{ fr:'Paiements par État', en:'Payments by state' }, body:{ fr:'São Paulo pèse près de R$ 6 M de paiements, loin devant Rio et Minas Gerais.', en:'São Paulo accounts for almost R$ 6M in payments, far ahead of Rio and Minas Gerais.' }, img:'6%20Projets/Olist%20Dashboard/Images/olist_4.jpg' },
       { t:'l', u:.78, v:.70, z:.9,  lock:'insight', title:{ fr:'Où ça fuit', en:'Where it leaks' }, body:{ fr:'La très grande majorité des commandes est livrée : les frictions se cachent dans les statuts restants.', en:'The vast majority of orders are delivered: friction hides in the remaining statuses.' }, img:'6%20Projets/Olist%20Dashboard/Images/olist_2.jpg' },
-      { t:'s', u:.18, v:.40, z:.8,  lock:'skills', title:{ fr:'SQL & Python', en:'SQL & Python' }, body:{ fr:'Modéliser, joindre, nettoyer.', en:'Model, join, clean.' }, chips:['SQL','Python','Pandas'] },
+      { t:'s', u:.18, v:.40, z:.8,  lock:'skills', title:{ fr:'Préparer les données', en:'Data preparation' }, body:{ fr:'Relier et préparer les tables, dans Tableau.', en:'Relate and prepare tables, in Tableau.' }, chips:['Tableau'] },
       { t:'s', u:.82, v:.24, z:.7,  lock:'skills', title:{ fr:'Business intelligence', en:'Business intelligence' }, body:{ fr:'Un dashboard qui aide à décider.', en:'A dashboard that helps decide.' }, chips:['Tableau'] },
     ],
   },
@@ -2670,7 +2698,7 @@ const Worlds = (() => {
     ctx.restore();
     place();
   }
-  /* ── Le Brésil des commandes (Olist) : 3 tables brutes → mon modèle SQL → la carte et le tunnel s'allument ── */
+  /* ── Le Brésil des commandes (Olist) : 3 tables brutes → reliées dans Tableau → la carte et le tunnel s'allument ── */
   const BR = [[-60,5],[-52,4],[-50,1],[-48,-1],[-44,-2.5],[-40,-3],[-35,-5.5],[-35,-9],[-39,-13],[-39.5,-18],[-41,-22],[-44.5,-23.2],[-48.5,-26],[-49,-29],[-53.4,-33.7],[-57.6,-30.2],[-54,-26],[-54.6,-25.5],[-58,-22],[-58,-17.5],[-60,-15],[-65,-11],[-70,-11],[-73.9,-7.5],[-70,-4],[-69.5,0],[-67,2],[-64,4]];
   // valeur des paiements par État (dashboard Tableau) : seules les 3 plus fortes sont étiquetées
   const ST = [['SP',-48.5,-22.3,5998227],['RJ',-42.9,-22.6,2144380],['MG',-44.6,-18.5,1872257],['RS',-53.2,-29.8,890899],['PR',-51.5,-24.6,811156],['SC',-50.5,-27.3,623086],['BA',-41.7,-12.5,616646],['GO',-49.6,-15.9,350092],['ES',-40.6,-19.6,325968],['PE',-37.9,-8.4,324850],['PA',-52.5,-4,218296],['MT',-55.9,-12.6,187029],['MA',-45.3,-5.2,152523],['MS',-54.6,-20.5,137535],['CE',-39.5,-5.2,108524],['RN',-36.6,-5.8,102718],['TO',-48.3,-10.2,61485],['RO',-62.8,-10.9,60866],['AM',-64.6,-4,27967],['AC',-70.3,-9,19681],['AP',-51.8,1.4,16263],['RR',-61.4,2.1,10065]];
@@ -2707,15 +2735,15 @@ const Worlds = (() => {
       else if (k2 > .4){ ctx.fillStyle = 'rgba(13,79,63,.55)'; ctx.font = '600 8px "JetBrains Mono",monospace'; ctx.textAlign = 'center'; ctx.fillText(nm, x, y + 3); ctx.textAlign = 'left'; } });
     ENG.x = cx; ENG.y = my0 + mH / 2; ENG.r = mH * .45;
     ctx.fillStyle = '#0d7a5f'; ctx.font = '700 11px "JetBrains Mono",monospace'; ctx.textAlign = 'center';
-    ctx.fillText(bz ? (bz.n === 1 ? (fr ? 'JOINTURE DES TABLES…' : 'JOINING THE TABLES…') : (fr ? 'CALCUL DES INDICATEURS…' : 'COMPUTING THE KPIs…')) : bzN === 0 ? (fr ? '▶ CLIQUE SUR LA CARTE : JOINDRE MES 3 TABLES' : '▶ CLICK THE MAP: JOIN MY 3 TABLES') : bzN === 1 ? (fr ? '▶ RECLIQUE : FAIRE PARLER LES DONNÉES' : '▶ CLICK AGAIN: MAKE THE DATA TALK') : (fr ? 'DASHBOARD PUBLIÉ ✓' : 'DASHBOARD PUBLISHED ✓'), cx, my0 + mH + 26); ctx.textAlign = 'left';
-    // les 3 tables brutes → mon modèle SQL
+    ctx.fillText(bz ? (bz.n === 1 ? (fr ? 'RELATION DES TABLES…' : 'RELATING THE TABLES…') : (fr ? 'CALCUL DES INDICATEURS…' : 'COMPUTING THE KPIs…')) : bzN === 0 ? (fr ? '▶ CLIQUE SUR LA CARTE : RELIER MES 3 TABLES' : '▶ CLICK THE MAP: RELATE MY 3 TABLES') : bzN === 1 ? (fr ? '▶ RECLIQUE : FAIRE PARLER LES DONNÉES' : '▶ CLICK AGAIN: MAKE THE DATA TALK') : (fr ? 'DASHBOARD PUBLIÉ ✓' : 'DASHBOARD PUBLISHED ✓'), cx, my0 + mH + 26); ctx.textAlign = 'left';
+    // les 3 tables brutes → reliées dans Tableau
     const tx = X(.27, .9), ty = Y(.5, .9), names = fr ? ['clients', 'commandes', 'paiements'] : ['customers', 'orders', 'payments'], mdX = X(.38, .9), mdY = ty + 40;
     names.forEach((nm, i) => { const y = ty + i * 52, x = tx - 60;
       ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#2c8f72'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(x, y - 12, 26, 7, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillRect(x - 26, y - 12, 52, 26); ctx.beginPath(); ctx.moveTo(x - 26, y - 12); ctx.lineTo(x - 26, y + 14); ctx.moveTo(x + 26, y - 12); ctx.lineTo(x + 26, y + 14); ctx.stroke(); ctx.beginPath(); ctx.ellipse(x, y + 14, 26, 7, 0, 0, Math.PI); ctx.stroke();
       ctx.fillStyle = '#0d4f3f'; ctx.font = '700 9px "JetBrains Mono",monospace'; ctx.textAlign = 'center'; ctx.fillText(nm, x, y + 5); ctx.fillStyle = 'rgba(13,79,63,.5)'; ctx.font = '500 7.5px "JetBrains Mono",monospace'; ctx.fillText('.csv', x, y - 14); ctx.textAlign = 'left';
       if (k1 > 0){ ctx.strokeStyle = `rgba(44,143,114,${.8})`; ctx.setLineDash([5, 4]); ctx.lineDashOffset = -t * 30; ctx.beginPath(); ctx.moveTo(x + 26, y); ctx.lineTo(lerp(x + 26, mdX - 40, k1), lerp(y, mdY, k1)); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0; } });
     if (k1 > .5){ ctx.globalAlpha = clamp((k1 - .5) * 2); ctx.fillStyle = '#0d7a5f'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(mdX - 40, mdY - 22, 96, 44, 10) : ctx.rect(mdX - 40, mdY - 22, 96, 44); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.font = '800 10px "JetBrains Mono",monospace'; ctx.textAlign = 'center'; ctx.fillText(fr ? 'MON MODÈLE' : 'MY MODEL', mdX + 8, mdY - 3); ctx.font = '600 9px "JetBrains Mono",monospace'; ctx.fillText('SQL · JOIN', mdX + 8, mdY + 12); ctx.textAlign = 'left'; ctx.globalAlpha = 1; }
+      ctx.fillStyle = '#fff'; ctx.font = '800 10px "JetBrains Mono",monospace'; ctx.textAlign = 'center'; ctx.fillText(fr ? 'MON MODÈLE' : 'MY MODEL', mdX + 8, mdY - 3); ctx.font = '600 9px "JetBrains Mono",monospace'; ctx.fillText('TABLEAU', mdX + 8, mdY + 12); ctx.textAlign = 'left'; ctx.globalAlpha = 1; }
     // compteur
     const cnt = Math.round(99441 * easeB(k1));
     ctx.fillStyle = '#0d4f3f'; ctx.font = `800 ${Math.round(H * .045)}px "Inter Tight",sans-serif`; ctx.textAlign = 'center'; ctx.fillText(cnt.toLocaleString(fr ? 'fr-FR' : 'en-US'), X(.3, .9), Y(.8, .9)); ctx.font = '600 10px "JetBrains Mono",monospace'; ctx.fillText(fr ? 'COMMANDES ANALYSÉES' : 'ORDERS ANALYSED', X(.3, .9), Y(.8, .9) + 18); ctx.textAlign = 'left';
@@ -2741,14 +2769,107 @@ const Worlds = (() => {
       ctx.strokeStyle = `rgba(13,122,95,${hoverProj || projOpen ? .9 : .45})`; ctx.lineWidth = hoverProj || projOpen ? 2 : 1.2; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y0, bw, bh, 12) : ctx.rect(x0, y0, bw, bh); ctx.stroke();
       ctx.fillStyle = '#0d7a5f'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0 + bw / 2 - 118, y0 - 13, 236, 26, 13) : ctx.rect(x0 + bw / 2 - 118, y0 - 13, 236, 26); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.font = '800 10.5px "JetBrains Mono",monospace'; ctx.textAlign = 'center'; ctx.fillText(projOpen ? (fr ? '✦ NOTRE PROJET · ouvert ✦' : '✦ OUR PROJECT · open ✦') : (fr ? '✦ NOTRE PROJET · clique ✦' : '✦ OUR PROJECT · click ✦'), x0 + bw / 2, y0 + 4); ctx.textAlign = 'left';
-      ctx.fillStyle = '#0d7a5f'; ctx.font = '600 8.5px "JetBrains Mono",monospace'; ctx.fillText(fr ? 'MON DASHBOARD — L’ARCHITECTURE' : 'MY DASHBOARD — THE ARCHITECTURE', x0 + 12, y0 + 26);
-      const L5 = fr ? ['3 tables CSV', 'Modèle SQL', 'Python', '4 vues Tableau'] : ['3 CSV tables', 'SQL model', 'Python', '4 Tableau views'];
+      ctx.fillStyle = '#0d7a5f'; ctx.font = '600 8.5px "JetBrains Mono",monospace'; ctx.fillText(fr ? 'MON DASHBOARD TABLEAU — L’ARCHITECTURE' : 'MY TABLEAU DASHBOARD — THE ARCHITECTURE', x0 + 12, y0 + 26);
+      const L5 = fr ? ['3 tables CSV', 'Relations', 'Indicateurs', '4 vues'] : ['3 CSV tables', 'Relations', 'KPIs', '4 views'];
       const ny = y0 + bh * .6, xs = L5.map((_, i) => x0 + bw * (.12 + i * .25));
       ctx.strokeStyle = 'rgba(13,122,95,.45)'; ctx.setLineDash([4, 4]); ctx.lineDashOffset = -t * 20; ctx.beginPath(); ctx.moveTo(xs[0], ny); ctx.lineTo(xs[3], ny); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0;
       const q = (t * .35) % 1; ctx.fillStyle = '#e0a22b'; ctx.beginPath(); ctx.arc(lerp(xs[0], xs[3], q), ny, 3.2, 0, 7); ctx.fill();
       L5.forEach((lb, i) => { ctx.fillStyle = i === 3 ? '#e0a22b' : '#0d7a5f'; ctx.beginPath(); ctx.arc(xs[i], ny, 7, 0, 7); ctx.fill(); ctx.fillStyle = '#0d4f3f'; ctx.font = '600 9px "Inter Tight",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(lb, xs[i], ny + 20); ctx.textAlign = 'left'; });
     }
     if (bz && now - bz.t0 > (bz.n === 1 ? 2800 : 2400)){ bzN = bz.n; bz = null; release(ENG.x, ENG.y); }
+    ctx.restore();
+    place();
+  }
+  /* ── Le bureau de tri (@Todomaking) : e-mails, CR et rapports arrivent sur un tapis ; mon agent les lit ; les tâches partent sur le planning ── */
+  const easeD = t => 1 - Math.pow(1 - t, 3);
+  const TASKS = { fr: [['Tester Claude Code', 'Moyenne', '#e0883a'], ['Optimiser le SEO du site', 'Basse', '#5b7ff0'], ['Répondre à l’enquête Webflow Conf', 'Basse', '#5b7ff0'], ['Rendez-vous networking', 'Moyenne', '#e0883a']],
+                  en: [['Test Claude Code', 'Medium', '#e0883a'], ['Optimise the site SEO', 'Low', '#5b7ff0'], ['Answer the Webflow Conf survey', 'Low', '#5b7ff0'], ['Networking meeting', 'Medium', '#e0883a']] };
+  let dk = null, dkN = 0, dkT = [-1, -1], belt = [], nextDoc = 0, flying = [];
+  function sortMail(){ if (dk || dkN >= 2) return; dk = { t0: performance.now(), n: dkN + 1 }; dkT[dkN] = performance.now(); }
+  function desk(now){
+    const t = now / 1000, fr = lang === 'fr';
+    smx = lerp(smx, mx, .06); smy = lerp(smy, my, .06); pan = lerp(pan, panT, .09);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.save();
+    ctx.translate(W / 2, H / 2); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H / 2);
+    let g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#f6f2ff'); g.addColorStop(1, '#ece4ff');
+    ctx.fillStyle = g; ctx.fillRect(-W, -H, W * 3, H * 3);
+    const k1 = dkT[0] < 0 ? 0 : clamp((now - dkT[0]) / 3000), k2 = dkT[1] < 0 ? 0 : clamp((now - dkT[1]) / 2400);
+    // le tapis roulant
+    const by = Y(.62, .9), bx0 = X(.22, .9), bx1 = X(.55, .9);
+    ctx.fillStyle = '#d8ccf5'; ctx.fillRect(bx0, by, bx1 - bx0, 18); ctx.strokeStyle = '#a58be8'; ctx.lineWidth = 1;
+    for (let x = bx0 + ((t * 60) % 24); x < bx1; x += 24){ ctx.beginPath(); ctx.moveTo(x, by + 2); ctx.lineTo(x, by + 16); ctx.stroke(); }
+    ctx.fillStyle = '#7e64d6'; ctx.beginPath(); ctx.arc(bx0, by + 9, 11, 0, 7); ctx.arc(bx1, by + 9, 11, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(58,40,120,.55)'; ctx.font = '700 9px "JetBrains Mono",monospace'; ctx.fillText(fr ? 'E-MAILS · COMPTES RENDUS · RAPPORTS' : 'E-MAILS · MINUTES · REPORTS', bx0, by + 40);
+    // documents qui arrivent ; quand l'agent tourne, il les lit et en sort des tâches
+    const busy = dk && dk.n === 1;
+    if (now > nextDoc){ nextDoc = now + (busy ? 420 : 1100); belt.push({ x: 0, kind: (Math.random() * 3) | 0, t0: now, read: false }); }
+    const sx = X(.47, .9);
+    for (let i = belt.length - 1; i >= 0; i--){
+      const d = belt[i]; d.x += (busy ? 90 : 40) * (1 / 60); const x = bx0 + d.x * 3, y = by - 14;
+      if (x > bx1){ belt.splice(i, 1); continue; }
+      if (!d.read && x > sx - 6 && (busy || k1 >= 1)){ d.read = true; flying.push({ t0: now, x, y, k: (Math.random() * 4) | 0 }); }
+      ctx.fillStyle = d.read ? 'rgba(255,255,255,.5)' : '#ffffff'; ctx.strokeStyle = '#7e64d6'; ctx.lineWidth = 1;
+      if (d.kind === 0){ ctx.fillRect(x - 11, y - 8, 22, 15); ctx.strokeRect(x - 11, y - 8, 22, 15); ctx.beginPath(); ctx.moveTo(x - 11, y - 8); ctx.lineTo(x, y); ctx.lineTo(x + 11, y - 8); ctx.stroke(); }
+      else { ctx.fillRect(x - 8, y - 12, 16, 20); ctx.strokeRect(x - 8, y - 12, 16, 20); for (let j = 0; j < 3; j++){ ctx.beginPath(); ctx.moveTo(x - 5, y - 7 + j * 5); ctx.lineTo(x + 5, y - 7 + j * 5); ctx.stroke(); } }
+    }
+    // l'agent : un scanner qui lit (cliquable)
+    const ar = Math.min(H * .07, 60), ay = by - ar * 1.6;
+    g = ctx.createRadialGradient(sx, ay, 0, sx, ay, ar * 3); g.addColorStop(0, `rgba(126,100,214,${busy ? .4 : .2})`); g.addColorStop(1, 'rgba(126,100,214,0)'); ctx.fillStyle = g; ctx.fillRect(sx - ar * 3, ay - ar * 3, ar * 6, ar * 6);
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#7e64d6'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(sx - ar, ay - ar * .7, ar * 2, ar * 1.2, 14) : ctx.rect(sx - ar, ay - ar * .7, ar * 2, ar * 1.2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#7e64d6'; ctx.beginPath(); ctx.arc(sx - ar * .35, ay - ar * .1, 5, 0, 7); ctx.arc(sx + ar * .35, ay - ar * .1, 5, 0, 7); ctx.fill();
+    const sc = (t * (busy ? 2.2 : .8)) % 1; ctx.fillStyle = `rgba(126,100,214,${.25 + .25 * Math.sin(t * 6)})`; ctx.beginPath(); ctx.moveTo(sx - ar * .6, ay + ar * .5); ctx.lineTo(sx + ar * .6, ay + ar * .5); ctx.lineTo(sx + ar * (.2 + sc * .6), by - 4); ctx.lineTo(sx - ar * (.2 + sc * .6), by - 4); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#3a2878'; ctx.font = '800 10px "JetBrains Mono",monospace'; ctx.textAlign = 'center'; ctx.fillText(fr ? 'MON AGENT' : 'MY AGENT', sx, ay - ar * .7 - 10);
+    ctx.fillStyle = '#7e64d6'; ctx.font = '700 11px "JetBrains Mono",monospace';
+    ctx.fillText(dk ? (dk.n === 1 ? (fr ? 'LECTURE ET EXTRACTION…' : 'READING AND EXTRACTING…') : (fr ? 'PLANIFICATION…' : 'SCHEDULING…')) : dkN === 0 ? (fr ? '▶ CLIQUE SUR MON AGENT : TRIER LA BOÎTE' : '▶ CLICK MY AGENT: SORT THE INBOX') : dkN === 1 ? (fr ? '▶ RECLIQUE : PLANIFIER LES TÂCHES' : '▶ CLICK AGAIN: SCHEDULE THE TASKS') : (fr ? 'BOÎTE TRIÉE, SEMAINE PLANIFIÉE ✓' : 'INBOX SORTED, WEEK PLANNED ✓'), sx, by + 66); ctx.textAlign = 'left';
+    ENG.x = sx; ENG.y = ay; ENG.r = ar * 1.8;
+    // le planning : les tâches extraites arrivent ici
+    const px0 = X(.6, .8), py0 = Y(.3, .8), pw = Math.min(W * .3, 420), rowH = 40;
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = 'rgba(126,100,214,.35)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(px0 - 14, py0 - 40, pw + 28, rowH * 4 + 90, 12) : ctx.rect(px0 - 14, py0 - 40, pw + 28, rowH * 4 + 90); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#7e64d6'; ctx.font = '700 9px "JetBrains Mono",monospace'; ctx.fillText(fr ? 'MON PLANNING · TÂCHES EXTRAITES' : 'MY PLANNING · EXTRACTED TASKS', px0, py0 - 22);
+    const T4 = TASKS[fr ? 'fr' : 'en'];
+    T4.forEach(([nm, pr, col], i) => {
+      const y = py0 + i * rowH, on = k1 > (i + 1) / 5;
+      ctx.globalAlpha = on ? 1 : .25; ctx.fillStyle = '#1d1640'; ctx.font = '700 10.5px "Inter Tight",sans-serif'; ctx.fillText(nm, px0, y + 8);
+      ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(px0, y + 14, 52, 15, 7) : ctx.rect(px0, y + 14, 52, 15); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '700 8px "Inter Tight",sans-serif'; ctx.fillText(pr, px0 + 6, y + 25);
+      ctx.fillStyle = '#ece7f8'; ctx.fillRect(px0 + pw * .46, y + 4, pw * .54, 18);
+      if (k2 > 0){ const st = [.02, .08, .14, .0][i], len = [.12, .22, .9, .1][i] * easeD(clamp(k2 * 1.4 - i * .1)); ctx.fillStyle = col; ctx.fillRect(px0 + pw * (.46 + st * .54), y + 4, pw * .54 * len, 18); }
+      ctx.globalAlpha = 1;
+    });
+    const mo = fr ? ['mai', 'juin', 'juil.', 'août', 'sept.'] : ['May', 'Jun', 'Jul', 'Aug', 'Sep']; mo.forEach((m, i) => { ctx.fillStyle = 'rgba(29,22,64,.45)'; ctx.font = '600 8px "JetBrains Mono",monospace'; ctx.fillText(m, px0 + pw * (.46 + i * .108), py0 - 6); });
+    if (k2 > .5){ ctx.fillStyle = '#2ec27e'; ctx.font = '800 12px "Inter Tight",sans-serif'; ctx.fillText(fr ? '↗ +8 % de progression en une journée' : '↗ +8% progress in one day', px0, py0 + rowH * 4 + 26); }
+    // les tâches qui volent du scanner vers le planning
+    for (let i = flying.length - 1; i >= 0; i--){
+      const f = flying[i], q = (now - f.t0) / 1000; if (q > 1){ flying.splice(i, 1); continue; }
+      const tx = px0 + 30, ty = py0 + f.k * rowH + 10, x = lerp(f.x, tx, easeD(q)), y = lerp(f.y - 30, ty, easeD(q)) - Math.sin(q * Math.PI) * 60;
+      ctx.fillStyle = T4[f.k][2]; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - 14, y - 7, 28, 14, 4) : ctx.rect(x - 14, y - 7, 28, 14); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('✓', x, y + 3); ctx.textAlign = 'left';
+    }
+    // l'horloge : le temps rendu
+    { const cx = X(.36, .8), cy = Y(.3, .8), r = Math.min(H * .07, 58), back = clamp(k1 * 1.2) * 150;
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = '#7e64d6'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill(); ctx.stroke();
+      if (back > 0){ ctx.fillStyle = 'rgba(46,194,126,.25)'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r - 4, -Math.PI / 2, -Math.PI / 2 + back / 720 * Math.PI * 2 * 2); ctx.closePath(); ctx.fill(); }
+      const a = -Math.PI / 2 - (t * (k1 > 0 && k1 < 1 ? 3 : .1)); ctx.strokeStyle = '#3a2878'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * r * .65, cy + Math.sin(a) * r * .65); ctx.stroke();
+      ctx.fillStyle = '#2ec27e'; ctx.font = `800 ${Math.round(r * .42)}px "Inter Tight",sans-serif`; ctx.textAlign = 'center'; ctx.fillText(k1 > .6 ? '−2h30' : '', cx, cy + r + 30); ctx.fillStyle = 'rgba(29,22,64,.6)'; ctx.font = '600 9px "JetBrains Mono",monospace'; ctx.fillText(fr ? 'RENDUES PAR SEMAINE ET PAR PERSONNE' : 'GIVEN BACK PER WEEK AND PER PERSON', cx, cy + r + 46); ctx.textAlign = 'left'; }
+    // NOTRE PROJET : l'agent Dust
+    {
+      const bw = Math.min(W * .3, 400, W - 32), bh = bw * .4, x0 = clamp(X(.3, .7) - bw / 2, 16, W - bw - 16), y0 = Y(.72, .7);
+      Object.assign(PR, { x: x0, y: y0, w: bw, h: bh });
+      const admire = hoverProj || (projOpen && panel.classList.contains('on')); beamA = lerp(beamA, admire ? 1 : 0, .06);
+      if (beamA > .01){ ctx.fillStyle = `rgba(30,20,70,${.3 * beamA})`; ctx.fillRect(-W, -H, W * 3, H * 3);
+        const bx = x0 + bw / 2, by2 = y0 + bh / 2; g = ctx.createLinearGradient(0, 0, 0, by2); g.addColorStop(0, `rgba(255,236,180,${.05 * beamA})`); g.addColorStop(1, `rgba(255,236,180,${.8 * beamA})`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(bx - 30, -20); ctx.lineTo(bx + 30, -20); ctx.lineTo(bx + 220, by2 + 40); ctx.lineTo(bx - 220, by2 + 40); ctx.closePath(); ctx.fill(); }
+      const glow = .5 + .5 * Math.sin(t * 2.4);
+      ctx.save(); ctx.shadowColor = `rgba(255,200,90,${.35 + .4 * Math.max(glow, beamA)})`; ctx.shadowBlur = 30 + 20 * beamA; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y0, bw, bh, 12) : ctx.rect(x0, y0, bw, bh); ctx.fill(); ctx.restore();
+      ctx.strokeStyle = `rgba(126,100,214,${hoverProj || projOpen ? .9 : .45})`; ctx.lineWidth = hoverProj || projOpen ? 2 : 1.2; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y0, bw, bh, 12) : ctx.rect(x0, y0, bw, bh); ctx.stroke();
+      ctx.fillStyle = '#7e64d6'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0 + bw / 2 - 118, y0 - 13, 236, 26, 13) : ctx.rect(x0 + bw / 2 - 118, y0 - 13, 236, 26); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '800 10.5px "JetBrains Mono",monospace'; ctx.textAlign = 'center'; ctx.fillText(projOpen ? (fr ? '✦ NOTRE PROJET · ouvert ✦' : '✦ OUR PROJECT · open ✦') : (fr ? '✦ NOTRE PROJET · clique ✦' : '✦ OUR PROJECT · click ✦'), x0 + bw / 2, y0 + 4); ctx.textAlign = 'left';
+      ctx.fillStyle = '#7e64d6'; ctx.font = '600 8.5px "JetBrains Mono",monospace'; ctx.fillText(fr ? 'MON AGENT DUST — L’ARCHITECTURE' : 'MY DUST AGENT — THE ARCHITECTURE', x0 + 12, y0 + 26);
+      const L5 = fr ? ['Texte brut', 'Agent Dust', 'Tableau de tâches', 'Gantt & suivi'] : ['Raw text', 'Dust agent', 'Task table', 'Gantt & tracking'];
+      const ny = y0 + bh * .6, xs = L5.map((_, i) => x0 + bw * (.12 + i * .25));
+      ctx.strokeStyle = 'rgba(126,100,214,.45)'; ctx.setLineDash([4, 4]); ctx.lineDashOffset = -t * 20; ctx.beginPath(); ctx.moveTo(xs[0], ny); ctx.lineTo(xs[3], ny); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset = 0;
+      const q = (t * .35) % 1; ctx.fillStyle = '#e0883a'; ctx.beginPath(); ctx.arc(lerp(xs[0], xs[3], q), ny, 3.2, 0, 7); ctx.fill();
+      L5.forEach((lb, i) => { ctx.fillStyle = i === 1 ? '#2ec27e' : '#7e64d6'; ctx.beginPath(); ctx.arc(xs[i], ny, 7, 0, 7); ctx.fill(); ctx.fillStyle = '#1d1640'; ctx.font = '600 9px "Inter Tight",sans-serif'; ctx.textAlign = 'center'; ctx.fillText(lb, xs[i], ny + 20); ctx.textAlign = 'left'; });
+    }
+    if (dk && now - dk.t0 > (dk.n === 1 ? 3200 : 2600)){ dkN = dk.n; dk = null; release(ENG.x, ENG.y); }
     ctx.restore();
     place();
   }
@@ -2786,7 +2907,7 @@ const Worlds = (() => {
     for (const s of sparks){ s.x += s.vx; s.y += s.vy; rx.globalAlpha = s.l; rx.fillStyle = s.c < .33 ? '#c9b0ff' : s.c < .66 ? '#9ef0ff' : '#ffc9a0'; rx.fillRect(s.x, s.y, 2, 2); }
     rx.globalAlpha = 1;
   }
-  function loop(now){ raf = requestAnimationFrame(loop); if (W_.classList.contains('on')) ({ hangar, vault, arena, market, tower, brazil }[cur.scene])(now); portal(now); if (!W_.classList.contains('on') && !sparks.length && !P.anim){ cancelAnimationFrame(raf); raf = 0; } }
+  function loop(now){ raf = requestAnimationFrame(loop); if (W_.classList.contains('on')) ({ hangar, vault, arena, market, tower, brazil, desk }[cur.scene])(now); portal(now); if (!W_.classList.contains('on') && !sparks.length && !P.anim){ cancelAnimationFrame(raf); raf = 0; } }
   function build(id){
     cur = WORLDS[id]; got = 0;
     texts(); W_.classList.toggle('light', !!cur.light);
@@ -2820,7 +2941,7 @@ const Worlds = (() => {
   let curId = null;
   function open(id, el){
     if (!WORLDS[id]) return openSheet(id, el);
-    curId = id; fromEl = el || null; Game.visit(id); lit = 0; stage = 0; made = 0; campN = 0; camp = null; env.length = 0; buildT.fill(-1); audit = null; auditN = 0; cellT.fill(-1); roadT = -1; tCards.length = 0; bz = null; bzN = 0; bzT = [-1, -1]; orders.length = 0; projOpen = false; hoverProj = false; build(id); size(); panT = pan = (WW - W) / 2;
+    curId = id; fromEl = el || null; Game.visit(id); lit = 0; stage = 0; made = 0; campN = 0; camp = null; env.length = 0; buildT.fill(-1); audit = null; auditN = 0; cellT.fill(-1); roadT = -1; tCards.length = 0; bz = null; bzN = 0; bzT = [-1, -1]; orders.length = 0; dk = null; dkN = 0; dkT = [-1, -1]; belt.length = 0; flying.length = 0; projOpen = false; hoverProj = false; build(id); size(); panT = pan = (WW - W) / 2;
     const r = fromEl ? fromEl.getBoundingClientRect() : { left: W / 2, top: H / 2, width: 0, height: 0 };
     P.cx = r.left + r.width / 2; P.cy = r.top + Math.min(r.height, 200) / 2;
     W_.classList.add('on'); W_.setAttribute('aria-hidden', 'false'); document.body.classList.add('locked');
@@ -2852,7 +2973,7 @@ const Worlds = (() => {
       else if (h.k === 'truck') h.tr.boost = performance.now() + 1500;
       drag = null; W_.classList.remove('drag'); return;
     }
-    if (drag && drag.moved < 6 && Math.hypot(e.clientX - ENG.x, e.clientY - ENG.y) < ENG.r * zoom) { fanBoost = 4.5; doorBoost = 6; lit = 0; if (cur.scene === 'arena') shoot(); if (cur.scene === 'market') campaign(); if (cur.scene === 'tower') runAudit(); if (cur.scene === 'brazil') analyse(); } drag = null; W_.classList.remove('drag'); });
+    if (drag && drag.moved < 6 && Math.hypot(e.clientX - ENG.x, e.clientY - ENG.y) < ENG.r * zoom) { fanBoost = 4.5; doorBoost = 6; lit = 0; if (cur.scene === 'arena') shoot(); if (cur.scene === 'market') campaign(); if (cur.scene === 'tower') runAudit(); if (cur.scene === 'brazil') analyse(); if (cur.scene === 'desk') sortMail(); } drag = null; W_.classList.remove('drag'); });
   const inProj = (x, y) => cur && (cur.scene === 'market' || cur.project) && x > PR.x && x < PR.x + PR.w && y > PR.y - 14 && y < PR.y + PR.h;
   W_.addEventListener('pointermove', e => { mX = e.clientX; mY = e.clientY; hoverProj = !drag && inProj(e.clientX, e.clientY); });
   W_.addEventListener('pointerleave', () => { hoverProj = false; mX = mY = -1; });
