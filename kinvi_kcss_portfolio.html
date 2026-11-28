@@ -1087,6 +1087,8 @@ html,body{background:var(--bg-0)}
 .sp-used .su-proj{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;padding:7px 10px;border:1px solid var(--pc);color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 22%,transparent),transparent);cursor:pointer;transition:transform .2s var(--e-spring),box-shadow .2s}
 .sp-used .su-proj:hover{transform:translateY(-2px);box-shadow:0 0 16px var(--pc)}
 .sp-used .su-none{font-size:9.5px;letter-spacing:.08em;color:var(--ink-soft);font-style:italic}
+#back-v2{text-decoration:none}
+@media (max-width:760px){#back-v2 [data-i18n]{display:none}}
 </style>
 </head>
 <body>
@@ -1136,6 +1138,10 @@ html,body{background:var(--bg-0)}
       </span>
       <span data-i18n="quick_label">QUICK VIEW</span>
     </button>
+    <a id="back-v2" class="pill" href="portfolio_v2.html?nointro" aria-label="Back to the portfolio">
+      <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke-linejoin="round"/></svg></span>
+      <span data-i18n="back_v2">PORTFOLIO</span>
+    </a>
     <button id="autopilot-toggle" class="pill pill-auto" aria-pressed="false" aria-label="Autopilot: an AI agent browses the portfolio for you">
       <span class="icon" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" stroke-linejoin="round"/></svg>
@@ -1390,7 +1396,7 @@ html,body{background:var(--bg-0)}
       <div class="r-meta" id="research-meta">MODULE ID · NODE 01</div>
       <a class="research-btn" id="research-github" href="#" target="_blank" rel="noopener">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.55 9.55 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg></span>
-        <span data-i18n="research_github">GITHUB ACCESS</span>
+        <span data-i18n="research_world">◎ ENTER THE WORLD</span>
       </a>
     </div>
   </div>
@@ -1653,7 +1659,7 @@ if (ASSETS.emblem){
    ════════════════════════════════════════════════════════════════════════════ */
 const STATE = {
   phase: 'idle',
-  lang: 'en',
+  lang: (() => { try { return localStorage.getItem('jcss_lang') || 'fr'; } catch(e){ return 'fr'; } })(),
   soundOn: !/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent),
   audioReady: false,
   cinematic: false,
@@ -1707,13 +1713,13 @@ const I18N = {
     hud_projects: '⊞ PROJECTS',
     hud_analytics: '◎ MISSIONS',
     shelf_title: '◈ QUICK VIEW — 7 RESEARCH NODES',
-    shelf_who: '<strong>Jahdiel Kinvi</strong> · Data Analyst &amp; AI Project Coordinator · MSc AI Applied to Business<br><span class="win">★ Winner — Hackathon SEO for PayFit (March 2026)</span>',
+    shelf_who: '<strong>Jahdiel Kinvi</strong> · Data Analyst &amp; AI Project Coordinator · MSc AI Applied to Business<br><span class="win">★ Winner — Hackathon SEO for PayFit (March 2026) · 2nd — Mirakl hackathon</span>',
     shelf_cv: '⬇ DOWNLOAD CV',
     an_title: '◎ MISSION LOG', an_time: 'TIME ON STATION', an_explored: 'MODULES EXPLORED',
     an_visited: 'PROJECTS VISITED', an_crate: 'CRATE OPENED', an_profile: 'PROFILE SCANNED', an_lang: 'LANGUAGE', an_yes: '✓ YES',
     sp_close: '◈ CLOSE',
     prof_track_lbl: 'TRACK RECORD',
-    prof_track_val: 'Winner — Hackathon SEO for PayFit',
+    prof_track_val: 'Winner — PayFit SEO hackathon · 2nd — Mirakl hackathon',
     prof_track_sub: ' · March 2026 · computer-use agents with H Company · 7 projects shipped',
     status_winner: '★ HACKATHON WINNER',
     r_highlight: 'HIGHLIGHT', r_kpis: 'KEY FIGURES',
@@ -1780,6 +1786,8 @@ const I18N = {
     ring_4: 'COGNITIVE ABILITIES',
     /* Research modal misc */
     research_github: 'GITHUB ACCESS',
+    research_world: '◎ ENTER THIS PROJECT’S WORLD',
+    back_v2: 'PORTFOLIO',
   },
   fr: {
     brand_id: 'JAHDIEL · NŒUD COGNITIF 01',
@@ -1821,13 +1829,15 @@ const I18N = {
     hud_projects: '⊞ PROJETS',
     hud_analytics: '◎ MISSIONS',
     shelf_title: '◈ ACCÈS RAPIDE — 7 NŒUDS DE RECHERCHE',
-    shelf_who: '<strong>Jahdiel Kinvi</strong> · Data Analyst &amp; Coordinateur de projets IA · MSc IA appliquée au business<br><span class="win">★ Vainqueur — Hackathon SEO for PayFit (mars 2026)</span>',
+    shelf_who: '<strong>Jahdiel Kinvi</strong> · Data Analyst &amp; Coordinateur de projets IA · MSc IA appliquée au business<br><span class="win">★ Vainqueur — Hackathon SEO for PayFit (mars 2026) · 2ᵉ — hackathon Mirakl</span>',
     shelf_cv: '⬇ TÉLÉCHARGER LE CV',
     an_title: '◎ JOURNAL DE MISSION', an_time: 'TEMPS EN STATION', an_explored: 'MODULES EXPLORÉS',
     an_visited: 'PROJETS VISITÉS', an_crate: 'CAISSE OUVERTE', an_profile: 'PROFIL SCANNÉ', an_lang: 'LANGUE', an_yes: '✓ OUI',
     sp_close: '◈ FERMER',
     prof_track_lbl: 'FAITS MARQUANTS',
-    prof_track_val: 'Vainqueur — Hackathon SEO for PayFit',
+    research_world: '◎ ENTRER DANS LE MONDE DU PROJET',
+    back_v2: 'PORTFOLIO',
+    prof_track_val: 'Vainqueur — hackathon SEO PayFit · 2ᵉ — hackathon Mirakl',
     prof_track_sub: ' · mars 2026 · agents computer-use avec H Company · 7 projets livrés',
     status_winner: '★ VAINQUEUR DU HACKATHON',
     r_highlight: 'POINT FORT', r_kpis: 'CHIFFRES CLÉS',
@@ -5620,6 +5630,7 @@ function restartExperience(){
 document.getElementById('lang-toggle').addEventListener('click', (e) => {
   e.stopPropagation();
   STATE.lang = STATE.lang === 'en' ? 'fr' : 'en';
+  try { localStorage.setItem('jcss_lang', STATE.lang); } catch(e){}
   document.body.classList.add('i18n-swap');
   setTimeout(() => {
     applyI18n();
@@ -6616,9 +6627,9 @@ function openResearch(projectId){
     ${filesHtml}
   `;
 
-  /* Hide the bottom GitHub button since files now appear in the section */
+  /* The bottom button now leads to this project's world in the portfolio */
   const footBtn = document.getElementById('research-github');
-  if (footBtn) footBtn.style.display = 'none';
+  if (footBtn){ footBtn.style.display = ''; footBtn.href = 'portfolio_v2.html?nointro#w=' + projectId; footBtn.target = '_self'; const ic = footBtn.querySelector('.icon'); if (ic) ic.style.display = 'none'; }
 
   dataEl.scrollTop = 0;
   dataEl.querySelectorAll('.k-val').forEach((el, i) => countUp(el, 900 + i * 70));

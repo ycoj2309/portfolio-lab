@@ -3321,6 +3321,7 @@ function init(){
   onScroll();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { [$('#g-seg'), $('#p-seg'), $('#sk-seg')].forEach(knob); Skills.layout(); tabKnob(); });
   const h = location.hash.match(/^#p=(\w+)/); if (h && P(h[1])) setTimeout(() => openSheet(h[1]), 600);
+  const hw = location.hash.match(/^#w=(\w+)/); if (hw && WORLDS[hw[1]]) setTimeout(() => { const c = document.querySelector(`.pc[data-pid="${hw[1]}"]`); Worlds.open(hw[1], c); }, 700);
 }
 init();
 </script>

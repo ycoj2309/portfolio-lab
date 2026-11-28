@@ -7,13 +7,13 @@ const URL = 'kinvi_kcss_portfolio.html';
 const PROJECT_IDS = ['hsentinel', 'nba', 'todomaking', 'olist', 'payfit', 'mirakl', 'safran'];
 
 /* ── helpers ─────────────────────────────────────────────────────────── */
-async function boot(page){
+async function boot(page, lang = 'en'){
   const errors = [];
   page.on('pageerror', e => errors.push('pageerror: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   page.on('requestfailed', r => errors.push('requête échouée: ' + r.url()));
   page.on('response', r => { if (r.status() >= 400 && r.url().startsWith('http://127.0.0.1')) errors.push(`HTTP ${r.status()}: ${r.url()}`); });
-  await page.addInitScript(() => { try { localStorage.removeItem('jcss_game_v1'); sessionStorage.clear(); } catch(e) {} });
+  await page.addInitScript((l) => { try { localStorage.removeItem('jcss_game_v1'); sessionStorage.clear(); if (l) localStorage.setItem('jcss_lang', l); else localStorage.removeItem('jcss_lang'); } catch(e) {} }, lang);
   await page.goto(URL);
   await expect(page.locator('#loading-screen')).toHaveCount(0, { timeout: 20_000 });
   /* son coupé : la synthèse vocale ralentit les tests et n'est pas testée ici */
@@ -85,7 +85,7 @@ test('portail : chargement propre, emblème et titre à l’écran', async ({ pa
   const title = await page.locator('#prompt .title').boundingBox();
   expect(title.y, 'le titre ne chevauche pas l’emblème').toBeGreaterThan(em.y + em.height - 2);
   /* les boutons du haut restent dans l'écran */
-  for (const id of ['xp-chip', 'quick-toggle', 'autopilot-toggle', 'lang-toggle', 'sound-toggle']){
+  for (const id of ['back-v2', 'xp-chip', 'quick-toggle', 'autopilot-toggle', 'lang-toggle', 'sound-toggle']){
     const b = await page.locator('#' + id).boundingBox();
     expect(b.x + b.width, `#${id} déborde à droite`).toBeLessThanOrEqual(vp.width + 1);
   }
@@ -110,6 +110,15 @@ test('accès rapide : les 7 projets s’ouvrent, se ferment et ramènent au port
   }
   /* aucun clic d'interface ne doit avoir lancé la cinématique */
   expect(await page.evaluate(() => CINE.active || STATE.cinematic)).toBe(false);
+  failOn(errors);
+});
+
+test('langue : un nouveau visiteur arrive en français, comme sur le portfolio ; la station mène aux mondes', async ({ page }) => {
+  const errors = await boot(page, null);
+  expect(await page.evaluate(() => STATE.lang)).toBe('fr');
+  await expect(page.locator('[data-i18n="subtitle"]')).toHaveText(/intelligence est conçue/);
+  await page.evaluate(() => openResearch('safran'));
+  await expect(page.locator('#research-github')).toHaveAttribute('href', 'portfolio_v2.html?nointro#w=safran');
   failOn(errors);
 });
 
