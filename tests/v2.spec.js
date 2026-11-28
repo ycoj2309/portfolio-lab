@@ -31,7 +31,7 @@ test('v2 : les 7 projets s’ouvrent, avec précédent / suivant', async ({ page
   const errs = failOn(page);
   await page.goto(URL + '?nointro');
   await expect(page.locator('.pc')).toHaveCount(7);
-  for (const id of ['todomaking','olist','payfit','mirakl']){
+  for (const id of ['todomaking','olist','payfit']){
     await page.locator(`.pc[data-pid="${id}"]`).scrollIntoViewIfNeeded();
     await page.locator(`.pc[data-pid="${id}"]`).click();
     await expect(page.locator('#sheet')).toHaveClass(/open/);
@@ -54,6 +54,13 @@ test('v2 : les 7 projets s’ouvrent, avec précédent / suivant', async ({ page
   await expect(page.locator('#w-world')).toHaveClass(/ready/, { timeout: 8000 });
   await expect(page.locator('#w-world .wg')).toHaveCount(12);
   await expect(page.locator('#w-world .wg.locked')).toHaveCount(7);   // 3 à mi-distance + 4 à 3 points
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#w-world')).not.toHaveClass(/on/, { timeout: 8000 });
+  // Mirakl ouvre le marché ; 7 trésors attendent les 2 campagnes
+  await page.locator('.pc[data-pid="mirakl"]').scrollIntoViewIfNeeded();
+  await page.locator('.pc[data-pid="mirakl"]').click();
+  await expect(page.locator('#w-world')).toHaveClass(/ready/, { timeout: 8000 });
+  await expect(page.locator('#w-world .wg.locked')).toHaveCount(7);
   await page.keyboard.press('Escape');
   await expect(page.locator('#w-world')).not.toHaveClass(/on/, { timeout: 8000 });
   await page.evaluate(() => openSheet('hsentinel'));
