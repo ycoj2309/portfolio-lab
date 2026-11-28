@@ -60,6 +60,20 @@ test('v2 : boucle de fond figée quand le visiteur demande moins d’animations'
   expect(errs).toEqual([]);
 });
 
+test('v2 : cartes PayFit et Mirakl en widget photo, images présentes et texte lisible', async ({ page }) => {
+  const errs = failOn(page);
+  await page.goto(URL + '?nointro');
+  const cards = page.locator('#bento .t.photo');
+  await expect(cards).toHaveCount(2);
+  expect(await cards.evaluateAll(els => els.map(e => e.dataset.pid))).toEqual(['payfit', 'mirakl']);
+  for (const src of ['img/carte_payfit.jpg', 'img/carte_mirakl.jpg']){
+    const r = await page.request.get('/' + src); expect(r.status(), src).toBe(200);
+  }
+  /* le chiffre reste blanc sur la photo, même en thème clair */
+  expect(await page.locator('#bento .t.photo .big').first().evaluate(e => getComputedStyle(e).color)).toBe('rgb(255, 255, 255)');
+  expect(errs).toEqual([]);
+});
+
 test('v2 : les 7 projets s’ouvrent, avec précédent / suivant', async ({ page }) => {
   const errs = failOn(page);
   await page.goto(URL + '?nointro');

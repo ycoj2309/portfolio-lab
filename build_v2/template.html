@@ -317,6 +317,22 @@ body.entered #id-box{opacity:1;transform:none}
 .t{position:relative;border-radius:var(--r);padding:22px;background:linear-gradient(180deg,var(--tile2),var(--tile));border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:16px;cursor:pointer;overflow:hidden;text-align:left}
 .t:hover{--ty:-3px;border-color:var(--line2)}
 .t.xl{grid-column:span 2;grid-row:span 2}
+/* cartes-widgets : la photo d'ensemble de l'événement remplit la carte, un voile garde le texte lisible */
+.t.photo{--ink:#f4f2f9;--ink2:rgba(244,242,249,.78);--ink3:rgba(244,242,249,.72);--ink4:rgba(244,242,249,.3);color:#fff;border-color:rgba(255,255,255,.12);background:#0b0a10}
+.t.photo .ph{position:absolute;inset:0;z-index:0;background-size:cover;background-repeat:no-repeat;transform:scale(1.02);transition:transform 1.4s var(--silk);filter:saturate(.92)}
+.t.photo::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,5,12,.72) 0%,rgba(6,5,12,.18) 26%,rgba(6,5,12,.12) 50%,rgba(6,5,12,.55) 72%,rgba(6,5,12,.9) 100%)}
+.t.photo .viz{visibility:hidden}   /* la photo est le visuel : le petit schéma passerait sur les visages */
+.t.photo .tag{color:rgba(255,255,255,.88)}
+.t.photo>:not(.ph){position:relative;z-index:1}
+.t.photo:hover .ph{transform:scale(1.07)}
+.t.photo .big{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.t.photo .lbl{color:rgba(244,242,249,.8)}
+:root[data-theme="light"] .t.photo{box-shadow:0 22px 46px -26px rgba(20,16,40,.55)}
+:root[data-theme="light"] .t.photo .viz text{fill:rgba(244,242,249,.82)}
+:root[data-theme="light"] .t.photo .viz [stroke^="rgba(255,255,255"]{stroke:rgba(255,255,255,.22)}
+:root[data-theme="light"] .t.photo .viz [fill="#0b0a10"]{fill:rgba(11,10,16,.55)}
+:root[data-theme="light"] .t.photo .viz [fill="#fff"]{fill:#fff}
+:root[data-theme="light"] .t.photo .big{color:#fff}
 .t.wide{grid-column:span 2}
 .t .tag{display:flex;align-items:center;justify-content:space-between;font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
 .t .tag b{display:flex;align-items:center;gap:8px;font-weight:500}
@@ -1255,8 +1271,8 @@ const Globe = (() => {
 /* ═════════ BENTO — proof tiles with explanatory micro-visuals ═════════ */
 const BENTO = [
   { pid:'hsentinel', k:0, cls:'xl', viz:'matrix' }, { pid:'hsentinel', k:2, cls:'wide', viz:'live' },
-  { pid:'payfit', k:0, viz:'ring' }, { pid:'olist', k:0, viz:'funnel' }, { pid:'nba', k:2, viz:'scatter' },
-  { pid:'todomaking', k:0, viz:'clock' }, { pid:'mirakl', k:0, viz:'pipe' }, { pid:'safran', k:0, viz:'grid' },
+  { pid:'payfit', k:0, viz:'ring', photo:'img/carte_payfit.jpg', pos:'60% 45%' }, { pid:'olist', k:0, viz:'funnel' }, { pid:'nba', k:2, viz:'scatter' },
+  { pid:'todomaking', k:0, viz:'clock' }, { pid:'mirakl', k:0, viz:'pipe', photo:'img/carte_mirakl.jpg', pos:'4% 35%' }, { pid:'safran', k:0, viz:'grid' },
 ];
 function vizHtml(v){
   if (v === 'matrix') return `<div style="width:100%"><div class="mx">${Array.from({ length: 60 }, (_, i) => `<i class="${i < 59 ? 'on' : 'miss'}" style="--i:${i}" title="${i < 59 ? 'IDOR #' + (i + 1) : ''}"></i>`).join('')}</div><div class="legend"><span><i></i>${lang === 'fr' ? 'prouvée' : 'proven'}</span><span><i class="o"></i>${lang === 'fr' ? 'non prouvée' : 'not proven'}</span><span>0 ${lang === 'fr' ? 'faux positif' : 'false positive'}</span></div></div>`;
@@ -1272,7 +1288,8 @@ function vizHtml(v){
 function renderBento(){
   $('#bento').innerHTML = BENTO.map((b, i) => {
     const d = MODULE_DETAILS[b.pid], kp = d.kpis[b.k];
-    return `<button class="t edge spot tilt ${b.cls || ''}" data-rv style="--c:${d.color};--d:${i * 70}" data-pid="${b.pid}">
+    return `<button class="t edge spot tilt ${b.cls || ''}${b.photo ? ' photo' : ''}" data-rv style="--c:${d.color};--d:${i * 70}" data-pid="${b.pid}">
+      ${b.photo ? `<span class="ph" aria-hidden="true" style="background-image:url('${b.photo}');background-position:${b.pos || 'center'}"></span>` : ''}
       <div class="tag"><b>${SHORT[b.pid]}</b>${b.viz === 'live' ? `<span class="live">LIVE</span>` : ICON.arrow}</div>
       <div class="viz">${vizHtml(b.viz)}</div>
       <div><div class="big" data-big="${esc(fmtN(kp[0]))}">${esc(fmtN(kp[0]))}</div><div class="lbl">${esc(fmtN(L(kp[1])))}</div></div>
