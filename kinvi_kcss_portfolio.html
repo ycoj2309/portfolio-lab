@@ -1088,6 +1088,50 @@ html,body{background:var(--bg-0)}
 .sp-used .su-proj:hover{transform:translateY(-2px);box-shadow:0 0 16px var(--pc)}
 .sp-used .su-none{font-size:9.5px;letter-spacing:.08em;color:var(--ink-soft);font-style:italic}
 #back-v2{text-decoration:none;background:linear-gradient(135deg,rgba(155,107,255,.55),rgba(74,227,255,.35));border-color:rgba(200,185,255,.8);color:#fff}
+#world-gate{position:fixed;inset:0;z-index:400;pointer-events:none;opacity:0;display:grid;place-items:center;--gc:#4ae3ff}
+#world-gate.go{pointer-events:auto;animation:wgFade 1.6s ease forwards}
+#world-gate .wg-rift{position:absolute;inset:0;background:radial-gradient(ellipse at center,#fff 0%,var(--gc) 22%,rgba(5,3,11,.96) 70%);clip-path:polygon(50% 0,50.4% 20%,49.6% 40%,50.5% 60%,49.7% 80%,50% 100%,50% 100%,49.7% 80%,50.5% 60%,49.6% 40%,50.4% 20%,50% 0)}
+#world-gate.go .wg-rift{animation:wgRift 1.5s cubic-bezier(.7,0,.2,1) forwards}
+#world-gate .wg-txt{position:relative;text-align:center;color:#fff;opacity:0;transform:scale(.9);text-shadow:0 2px 24px rgba(0,0,0,.6)}
+#world-gate.go .wg-txt{animation:wgTxt 1.5s ease forwards}
+#world-gate .wg-k{font-family:var(--mono);font-size:11px;letter-spacing:.32em;opacity:.85}
+#world-gate .wg-t{font-size:clamp(28px,5vw,56px);font-weight:600;letter-spacing:-.01em;margin:10px 0 6px}
+#world-gate .wg-s{font-family:var(--mono);font-size:11px;letter-spacing:.2em;opacity:.75}
+@keyframes wgFade{0%{opacity:0}8%{opacity:1}100%{opacity:1}}
+@keyframes wgRift{0%{clip-path:polygon(50% 0,50.4% 20%,49.6% 40%,50.5% 60%,49.7% 80%,50% 100%,50% 100%,49.7% 80%,50.5% 60%,49.6% 40%,50.4% 20%,50% 0)}
+  35%{clip-path:polygon(49% 0,53% 20%,46% 40%,54% 60%,47% 80%,50% 100%,50% 100%,53% 80%,46% 60%,54% 40%,47% 20%,51% 0)}
+  100%{clip-path:polygon(-40% 0,-30% 20%,-50% 40%,-30% 60%,-45% 80%,-40% 100%,140% 100%,145% 80%,130% 60%,150% 40%,130% 20%,140% 0)}}
+@keyframes wgTxt{0%,30%{opacity:0;transform:scale(.9)}60%,100%{opacity:1;transform:scale(1)}}
+#hall-time{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:56;display:flex;align-items:flex-start;gap:0;padding:10px 14px 8px;border-radius:16px;border:1px solid rgba(120,180,240,.28);background:rgba(6,12,26,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .6s}
+#hall-time.on{opacity:1;pointer-events:auto}
+#hall-time button{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:92px;padding:0 4px;background:none;border:0;color:rgba(220,236,255,.6);cursor:pointer;font-family:var(--mono)}
+#hall-time button::before{content:'';position:absolute;top:7px;left:-50%;width:100%;height:1px;background:rgba(140,190,240,.3);z-index:-1}
+#hall-time button:first-child::before{display:none}
+#hall-time .ht-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--pc);background:rgba(6,12,26,.9);transition:transform .3s,background .3s,box-shadow .3s}
+#hall-time .ht-d{font-size:8.5px;letter-spacing:.14em}
+#hall-time .ht-n{font-size:10.5px;letter-spacing:.06em;color:#fff;white-space:nowrap}
+#hall-time .ht-go{font-size:8.5px;letter-spacing:.16em;color:var(--pc);opacity:0;height:10px}
+#hall-time button.cur{color:#fff}
+#hall-time button.cur .ht-dot{background:var(--pc);transform:scale(1.25);box-shadow:0 0 14px var(--pc)}
+#hall-time button.cur .ht-go{opacity:1}
+#hall-time button:hover .ht-dot{transform:scale(1.2)}
+#hall-agent{position:fixed;z-index:57;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:none}
+#hall-agent.on{display:block}
+#hall-say{position:fixed;z-index:57;max-width:300px;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:0;padding:10px 13px;border-radius:12px 12px 12px 3px;border:1px solid rgba(74,227,255,.5);background:rgba(6,14,30,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#e8f6ff;font-size:12.5px;line-height:1.45;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;pointer-events:none;cursor:pointer}
+#hall-say.on{opacity:1;transform:none;pointer-events:auto}
+#hall-say b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:#4ae3ff;margin-bottom:3px}
+@media (max-width:640px){
+  #hall-time{bottom:128px;padding:8px 8px 6px;max-width:94vw}
+  #hall-time button{min-width:0;width:13vw;max-width:50px}
+  #hall-time .ht-n,#hall-time .ht-go{display:none}
+  #hall-time button.cur .ht-n{display:block;position:absolute;top:-22px;font-size:10px}
+  #hall-time .ht-d{font-size:7px;letter-spacing:.04em}
+  #hall-say{max-width:230px;font-size:11.5px}
+  body.hall-on .future-trigger{display:none!important}
+}
+#hall-tip{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:55;padding:9px 16px;border-radius:99px;border:1px solid rgba(74,227,255,.45);background:rgba(8,14,30,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#dff6ff;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;white-space:nowrap;opacity:0;transition:opacity .6s;pointer-events:none}
+#hall-tip.on{opacity:1}
+@media (max-width:640px){#hall-tip{top:64px;font-size:9px;white-space:normal;width:86vw;text-align:center}}
 #back-home{position:fixed;left:18px;bottom:46px;z-index:60;display:flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border-radius:99px;border:1px solid rgba(200,185,255,.7);background:linear-gradient(135deg,rgba(90,60,200,.85),rgba(30,90,160,.85));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-decoration:none;box-shadow:0 10px 30px rgba(20,10,60,.45);transition:transform .3s,box-shadow .3s}
 #back-home:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(90,60,200,.55)}
 #back-home svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2}
@@ -1146,6 +1190,11 @@ html,body{background:var(--bg-0)}
       <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke-linejoin="round"/></svg></span>
       <span data-i18n="back_v2">PORTFOLIO</span>
     </a>
+    <nav id="hall-time" aria-label="Projects in time order"></nav>
+    <button id="hall-agent" type="button" aria-label="JCSS, the hall agent"></button>
+    <div id="hall-say" role="status" aria-live="polite"><b>JCSS</b><span></span></div>
+    <div id="hall-tip" data-i18n="hall_tip">◎ WORLDS HALL — EACH HOLOGRAM IS A DOOR TO ITS PROJECT’S WORLD</div>
+    <div id="world-gate" aria-hidden="true"><div class="wg-rift"></div><div class="wg-txt"><div class="wg-k"></div><div class="wg-t"></div><div class="wg-s"></div></div></div>
     <a id="back-home" href="portfolio_v2.html?nointro" aria-label="Back to the main portfolio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span data-i18n="back_home">BACK TO THE PORTFOLIO</span></a>
     <button id="autopilot-toggle" class="pill pill-auto" aria-pressed="false" aria-label="Autopilot: an AI agent browses the portfolio for you">
       <span class="icon" aria-hidden="true">
@@ -1260,7 +1309,7 @@ html,body{background:var(--bg-0)}
 <!-- Room HUD (shows once inside) -->
 <div class="room-hud" id="room-hud">
   <div class="corner tl">
-    <span data-i18n="room_loc">LOCATION:</span><span class="v" data-i18n="room_loc_v">COGNITIVE CHAMBER</span><br>
+    <span data-i18n="room_loc">LOCATION:</span><span class="v" data-i18n="room_loc_v">WORLDS HALL</span><br>
     <span data-i18n="room_temp">TEMP:</span><span class="v">21.4°C</span><br>
     <span data-i18n="room_pres">PRESSURE:</span><span class="v">1.012 ATM</span>
   </div>
@@ -1271,7 +1320,7 @@ html,body{background:var(--bg-0)}
   </div>
 </div>
 
-<div class="cabin-hint" id="cabin-hint" data-i18n="cabin_hint">▸ TAP THE IDENTIFICATION UNIT TO BEGIN SCAN</div>
+<div class="cabin-hint" id="cabin-hint" data-i18n="cabin_hint">▸ TAP THE TERMINAL TO OPEN THE WORLDS HALL</div>
 
 <!-- Skill Matrix is in-room (cargo crate at floor) — no external launcher needed -->
 
@@ -1753,11 +1802,12 @@ const I18N = {
     cap_corr: ['PRESSURIZED CORRIDOR','APPROACHING INSIDE — STAND BY'],
     cap_arrival: ['COGNITIVE CHAMBER','SECTOR 01 — ENTERING'],
     /* room HUD */
-    room_loc: 'LOCATION:', room_loc_v: 'COGNITIVE CHAMBER',
+    room_loc: 'LOCATION:', room_loc_v: 'WORLDS HALL',
+    hall_tip: '◎ WORLDS HALL — EACH HOLOGRAM IS A DOOR TO ITS PROJECT’S WORLD',
     room_temp: 'TEMP:', room_pres: 'PRESSURE:',
     room_core: 'CORE:', room_core_v: 'ONLINE',
     room_mods: 'MODULES:', room_link: 'LINK:',
-    cabin_hint: '▸ TAP THE IDENTIFICATION UNIT TO BEGIN SCAN',
+    cabin_hint: '▸ TAP THE TERMINAL TO OPEN THE WORLDS HALL',
     /* profile */
     profile_scan: 'HOLOGRAPHIC SCAN ACTIVE',
     profile_meta: 'SECURE READ · NODE 01',
@@ -1872,11 +1922,12 @@ const I18N = {
     cap_grant: ['ACCÈS AUTORISÉ','NOYAU COGNITIF — OUVERTURE'],
     cap_corr: ['COULOIR PRESSURISÉ','APPROCHE INSIDE — VEUILLEZ PATIENTER'],
     cap_arrival: ['SALLE COGNITIVE','SECTEUR 01 — ENTRÉE'],
-    room_loc: 'LIEU :', room_loc_v: 'SALLE COGNITIVE',
+    room_loc: 'LIEU :', room_loc_v: 'HALL DES MONDES',
+    hall_tip: '◎ HALL DES MONDES — CHAQUE HOLOGRAMME EST UNE PORTE VERS LE MONDE DU PROJET',
     room_temp: 'TEMP :', room_pres: 'PRESSION :',
     room_core: 'NOYAU :', room_core_v: 'EN LIGNE',
     room_mods: 'MODULES :', room_link: 'LIEN :',
-    cabin_hint: "▸ TAPEZ L'UNITÉ D'IDENTIFICATION POUR LANCER LE SCAN",
+    cabin_hint: '▸ TOUCHEZ LA BORNE POUR OUVRIR LE HALL DES MONDES',
     profile_scan: 'SCAN HOLOGRAPHIQUE ACTIF',
     profile_meta: 'LECTURE SÉCURISÉE · NŒUD 01',
     profile_nodeid: 'NŒUD COGNITIF ACTIF',
@@ -3563,7 +3614,26 @@ function buildHoloBeam(door){
 }
 
 /* One hologram per project */
-const DOOR_SPECS = PROJECTS.map((p, i) => ({
+/* Chronological order — dates read from the project files (screenshots, PDF creation dates, fiches) */
+const HALL_ORDER = ['safran', 'nba', 'payfit', 'mirakl', 'todomaking', 'olist', 'hsentinel'];
+const HALL_DATES = {
+  safran:     { fr: '2025 · STAGE', en: '2025 · INTERNSHIP' },
+  nba:        { fr: 'FÉV. 2026',    en: 'FEB. 2026' },
+  payfit:     { fr: 'MARS 2026',    en: 'MAR. 2026' },
+  mirakl:     { fr: 'AVR. 2026',    en: 'APR. 2026' },
+  todomaking: { fr: 'MAI 2026',     en: 'MAY 2026' },
+  olist:      { fr: 'MAI 2026',     en: 'MAY 2026' },
+  hsentinel:  { fr: 'NOV. 2026',    en: 'NOV. 2026' },
+};
+const HALL_SHORT = { safran: 'Safran', nba: 'NBA', payfit: 'PayFit', mirakl: 'Mirakl', todomaking: '@Todomaking', olist: 'Olist', hsentinel: 'H Sentinel' };
+/* Threads = tools really shared between two projects (from the fiches' tags and stacks) */
+const HALL_LINKS = [
+  ['payfit', 'mirakl', 'Dust · LLM'],
+  ['payfit', 'todomaking', 'Dust · LLM · prompts'],
+  ['mirakl', 'todomaking', 'Dust · LLM'],
+  ['mirakl', 'hsentinel', 'n8n'],
+];
+const DOOR_SPECS = HALL_ORDER.map(id => PROJECTS.find(p => p.id === id)).filter(Boolean).map((p, i) => ({
   project: p,
   action: 'research',
   color: getProjectColor(p),
@@ -3649,6 +3719,34 @@ const GlyphNav = (() => {
     group.add(anchor);
     return { d, c, anchor, members: [] };
   });
+  /* threads between projects that share a tool: an arc above the sphere, a light travelling along it, a label */
+  const links = HALL_LINKS.map(([a, b, label]) => {
+    const na = nodes.find(n => n.anchor.userData.spec.project.id === a), nb = nodes.find(n => n.anchor.userData.spec.project.id === b);
+    if (!na || !nb) return null;
+    const pts = [];
+    for (let s = 0; s <= 40; s++){
+      const t = s / 40, v = na.d.clone().lerp(nb.d, t).normalize();
+      pts.push(v.multiplyScalar(R * (1.02 + 0.1 * Math.sin(Math.PI * t))));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const colr = na.c.clone().lerp(nb.c, 0.5);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, 0.028, 6, false),
+      new THREE.MeshBasicMaterial({ color: colr, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+    group.add(tube);
+    const spark = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
+    group.add(spark);
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 96;
+    const x = cv.getContext('2d');
+    x.font = '600 34px "JetBrains Mono", ui-monospace, monospace'; const w = Math.min(500, x.measureText(label).width + 44);
+    x.fillStyle = 'rgba(6,14,30,.82)'; x.strokeStyle = '#' + colr.getHexString(); x.lineWidth = 3;
+    x.beginPath(); x.roundRect ? x.roundRect((512 - w) / 2, 14, w, 66, 33) : x.rect((512 - w) / 2, 14, w, 66); x.fill(); x.stroke();
+    x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(label, 256, 49);
+    const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, opacity: 0, depthWrite: false, depthTest: false }));
+    tag.scale.set(2.7, 0.51, 1); tag.position.copy(curve.getPoint(0.5)).multiplyScalar(1.05);
+    group.add(tag);
+    return { a, b, label, curve, tube, spark, tag, ka: nodes.indexOf(na), kb: nodes.indexOf(nb) };
+  }).filter(Boolean);
+  const _lw = new THREE.Vector3(), _gw = new THREE.Vector3(), _cv = new THREE.Vector3();
   const nodeOf = new Int8Array(N).fill(-1);
   dirs.forEach((d, i) => {
     let best = -1, bestDot = Math.cos(0.24);
@@ -3766,7 +3864,7 @@ const GlyphNav = (() => {
     Audio.blip(1800, 0.08, 'sine', 0.16);
     pulse = 1;
     STATE.camFocus = nodes[focus].anchor;
-    setTimeout(() => openResearch(spec.project.id), 650);
+    setTimeout(() => enterWorld(spec.project.id), 650);
   }
   /* tap/click on the sphere (not a drag) opens the project in front */
   function handleClick(x, y){
@@ -3805,6 +3903,17 @@ const GlyphNav = (() => {
       n.members.forEach(i => { col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; size[i] = (isF ? 0.3 : 0.22) * (1 + pulse * 0.8); });
     });
     geom.attributes.aColor.needsUpdate = true; geom.attributes.aSize.needsUpdate = true;
+    /* threads: the ones touching the project in front light up and show their label; the others stay faint */
+    group.getWorldPosition(_gw); _cv.copy(camera.position).sub(_gw).normalize();
+    links.forEach((l, j) => {
+      const on = active() && (l.ka === focus || l.kb === focus);
+      l.tube.material.opacity = ep * (on ? 0.7 : 0.16);
+      const tt = ((now * 0.25 + j * 0.31) % 1);
+      l.spark.position.copy(l.curve.getPoint(on && l.kb === focus ? 1 - tt : tt));
+      l.spark.material.opacity = ep * (on ? 1 : 0.35);
+      l.tag.getWorldPosition(_lw); const facing = Math.max(0, _lw.sub(_gw).normalize().dot(_cv));
+      l.tag.material.opacity = ep * (on ? 1 : 0) * Math.min(1, facing * 2.2);
+    });
   }
   function reset(){ focus = 0; attract = true; aimed = false; group.quaternion.identity(); qTarget.identity(); lastInteract = 0; }
   setTimeout(() => setFocus(0, false), 0);
@@ -3815,6 +3924,9 @@ const GlyphNav = (() => {
     current: () => focus,
     anchor: (pid) => { const n = nodes.find(n => n.anchor.userData.spec.project.id === pid); return n ? n.anchor : null; },
     reticleTarget: () => (active() && cognitiveCore.userData.activated) ? nodes[focus].anchor : null,
+    links: () => links.map(l => ({ a: l.a, b: l.b, label: l.label })),
+    attracting: () => attract,
+    center: (v) => group.getWorldPosition(v),
     screenCircle,
   };
 })();
@@ -4139,6 +4251,13 @@ function startCIUDescent(){
   setTimeout(() => { Audio.blip(180, 0.3, 'square', 0.14); /* magnetic lock */ }, 1450);
 }
 
+function openHall(){
+  if (CIU_STATE.phase !== 'active' || CIU_STATE.hasActivatedGlobe) return;
+  CIU_STATE.hasActivatedGlobe = true;
+  cabinHintEl.classList.remove('show');
+  if (window.Game) Game.award('hall');
+  setTimeout(() => startCIURetraction(), 250);
+}
 function startCIURetraction(){
   CIU_STATE.phase = 'retracting';
   CIU_STATE.retractStart = performance.now() / 1000;
@@ -5209,7 +5328,7 @@ function checkRoomHover(){
     if (foundContactIdx >= 0){
       const c = CONTACTS[foundContactIdx];
       const info = document.getElementById('module-info');
-      info.innerHTML = `<div class="mtitle">${c.label}</div><div class="mdesc">${c.value}</div><div class="mtags"><span class="mtag" style="border-color:#${c.color.toString(16).padStart(6,'0')};color:#${c.color.toString(16).padStart(6,'0')}">${STATE.lang === 'fr' ? '▸ CLIQUEZ POUR OUVRIR' : '▸ CLICK TO OPEN'}</span></div>`;
+      info.innerHTML = `<div class="mtitle">${c.label}</div><div class="mdesc">${c.value}</div><div class="mtags"><span class="mtag" style="border-color:#${c.color.toString(16).padStart(6,'0')};color:#${c.color.toString(16).padStart(6,'0')}">${STATE.lang === 'fr' ? '◎ CLIQUEZ POUR ENTRER DANS SON MONDE' : '◎ CLICK TO ENTER ITS WORLD'}</span></div>`;
       info.classList.add('show');
       Audio.blip(1300, 0.04, 'sine', 0.05);
     } else if (!foundDoor && !foundCrystal){
@@ -5264,7 +5383,7 @@ function onSceneClick(e){
     const hits = targets.length ? raycaster.intersectObjects(targets, false) : [];
     if (hits.length){
       const obj = hits[0].object;
-      if (obj.userData.isCabin){ openProfile(); e.stopPropagation(); return; }
+      if (obj.userData.isCabin){ openHall(); e.stopPropagation(); return; }
       if (obj.userData.isCrateButton){ toggleCrate(); e.stopPropagation(); return; }
       if (obj.userData.isCrystal || (obj.userData.crystalRef && obj.userData.crystalRef.userData.isCrystal)){
         const crystal = obj.userData.crystalRef || obj;
@@ -5289,7 +5408,7 @@ function onSceneClick(e){
         STATE.camFocus = door;          /* camera starts flying in while the node opens */
         document.getElementById('module-info').classList.remove('show');
         openDoor(door);
-        setTimeout(() => openResearch(spec.project.id), 750);
+        setTimeout(() => enterWorld(spec.project.id), 750);
         return;
       }
     }
@@ -5794,7 +5913,6 @@ async function revealProfileTyped(){
 function openProfile(){
   PROFILE_SCANNED = true;
   renderPath();
-  setTimeout(() => window.Game && Game.award('scan'), 3200);
   profileEl.classList.add('show');
   enterModalPhase('profile_open');
   /* Reset rows to empty so the typewriter can re-write each time */
@@ -6754,6 +6872,123 @@ function countUp(el, delay){
 }
 
 /* Single-image fallback (kept for projects without gallery yet) */
+/* ── HALL DES MONDES : la frise du temps et l'agent JCSS qui fait ses rondes ── */
+const HALL_SAY = {
+  welcome: { fr: 'Salut, je suis JCSS. Ici chaque projet est une porte vers son monde, rangé dans l’ordre du temps. Les fils montrent les outils passés d’un projet à l’autre. Clique sur moi pour me poser une question.',
+             en: 'Hi, I’m JCSS. Here every project is a door to its world, in time order. The threads show the tools passed from one project to the next. Click me to ask a question.' },
+  safran:     { fr: '2025, le stage chez Safran : le point de départ. Aucun outil en commun avec la suite, c’est un monde à part.', en: '2025, the Safran internship: the starting point. No tool shared with what came next, it’s a world of its own.' },
+  nba:        { fr: 'Février 2026 : Python et le scraping, sur 508 joueurs NBA. Aucun fil vers les autres projets.', en: 'February 2026: Python and scraping, on 508 NBA players. No thread to the other projects.' },
+  payfit:     { fr: 'Mars 2026 : le hackathon PayFit, gagné. C’est le premier projet du hall avec Dust et les LLM. On les retrouve ensuite chez Mirakl et @Todomaking.', en: 'March 2026: the PayFit hackathon, won. It’s the first project in the hall with Dust and LLMs. They show up again at Mirakl and @Todomaking.' },
+  mirakl:     { fr: 'Avril 2026 : 2ᵉ au hackathon Mirakl. Dust et les LLM arrivent de PayFit, et n8n repartira vers H Sentinel.', en: 'April 2026: 2nd at the Mirakl hackathon. Dust and LLMs come from PayFit, and n8n will go on to H Sentinel.' },
+  todomaking: { fr: 'Mai 2026 : un agent Dust qui sort les tâches des e-mails. Dust, les LLM et le travail des prompts viennent de PayFit et Mirakl.', en: 'May 2026: a Dust agent that pulls tasks out of e-mails. Dust, LLMs and prompt work come from PayFit and Mirakl.' },
+  olist:      { fr: 'Mai 2026 : tout est fait dans Tableau. Un projet à part, sans outil commun avec les autres.', en: 'May 2026: everything is done in Tableau. A project of its own, with no tool shared with the others.' },
+  hsentinel:  { fr: 'Novembre 2026 : le plus récent. n8n revient, déjà utilisé chez Mirakl.', en: 'November 2026: the most recent. n8n is back, already used at Mirakl.' },
+};
+const HallAgent = (() => {
+  const fr = () => STATE.lang === 'fr';
+  /* the drone: a bright core, a turning ring and a soft halo */
+  const drone = new THREE.Group(); drone.visible = false; scene.add(drone);
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 24), new THREE.MeshBasicMaterial({ color: 0xdff8ff }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.025, 8, 48), new THREE.MeshBasicMaterial({ color: 0x4ae3ff, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.012, 8, 64), new THREE.MeshBasicMaterial({ color: 0x9b6bff, transparent: true, opacity: 0.7, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const hc = document.createElement('canvas'); hc.width = hc.height = 128;
+  const hx = hc.getContext('2d'), hg = hx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  hg.addColorStop(0, 'rgba(120,230,255,.9)'); hg.addColorStop(.35, 'rgba(74,227,255,.3)'); hg.addColorStop(1, 'rgba(74,227,255,0)');
+  hx.fillStyle = hg; hx.fillRect(0, 0, 128, 128);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(hc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  halo.scale.setScalar(1.6);
+  const light = new THREE.PointLight(0x4ae3ff, 0.9, 6);
+  drone.add(core, ring, ring2, halo, light);
+
+  const timeEl = document.getElementById('hall-time'), hit = document.getElementById('hall-agent'), say = document.getElementById('hall-say'), sayTxt = say.querySelector('span');
+  let awake = false, wokeAt = 0, lastFocus = -1, sayUntil = 0, built = '';
+  const _c = new THREE.Vector3(), _p = new THREE.Vector3();
+
+  function buildTime(){
+    const key = STATE.lang; if (built === key) return; built = key;
+    timeEl.innerHTML = DOOR_SPECS.map((s, k) => {
+      const id = s.project.id, c = '#' + s.color.toString(16).padStart(6, '0');
+      return `<button type="button" data-k="${k}" data-pid="${id}" style="--pc:${c}"><span class="ht-dot"></span><span class="ht-d">${HALL_DATES[id][key]}</span><span class="ht-n">${HALL_SHORT[id]}</span><span class="ht-go">${fr() ? '◎ ENTRER' : '◎ ENTER'}</span></button>`;
+    }).join('');
+  }
+  timeEl.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return; e.stopPropagation();
+    const k = +b.dataset.k;
+    if (k === GlyphNav.current()) enterWorld(b.dataset.pid); else GlyphNav.focus(k);
+  });
+  function talk(text, ms){ sayTxt.textContent = text; say.classList.add('on'); sayUntil = performance.now() + (ms || 7000); }
+  function openChat(e){ if (e) e.stopPropagation(); if (window.Game) Game.award('agent'); Copilot.open(); say.classList.remove('on'); }
+  hit.addEventListener('click', openChat);
+  say.addEventListener('click', openChat);
+
+  function wake(){ awake = true; wokeAt = performance.now(); lastFocus = -1; setTimeout(() => { if (awake) talk(HALL_SAY.welcome[STATE.lang], 9000); }, 1600); }
+  function sleep(){ document.body.classList.remove('hall-on'); awake = false; drone.visible = false; say.classList.remove('on'); hit.classList.remove('on'); timeEl.classList.remove('on'); }
+
+  function tick(){
+    requestAnimationFrame(tick);
+    const inHall = awake && STATE.phase === 'room' && cognitiveCore.userData.activated;
+    const modal = document.querySelector('.research.show, .profile.show, .proj-shelf.show, #chat.open, #world-gate.go, .future-modal.show');
+    if (!inHall){ if (drone.visible || timeEl.classList.contains('on')) sleep(); if (STATE.phase !== 'room') awake = false; return; }
+    drone.visible = true;
+    buildTime();
+    timeEl.classList.toggle('on', !modal);
+    document.body.classList.toggle('hall-on', !modal);
+    const f = GlyphNav.current();
+    [...timeEl.children].forEach((b, k) => b.classList.toggle('cur', k === f));
+    /* a new project in front: JCSS tells what the card doesn't say (after the welcome) */
+    if (f !== lastFocus){ lastFocus = f; if (!GlyphNav.attracting() && performance.now() - wokeAt > 2500){ const id = DOOR_SPECS[f].project.id; talk(HALL_SAY[id][STATE.lang], 7500); } }
+    if (performance.now() > sayUntil || modal) say.classList.remove('on');
+    /* the round: JCSS circles the sphere, bobbing gently, and swings in front of it */
+    const t = performance.now() / 1000, portrait = innerWidth < innerHeight, r = portrait ? 2.3 : 4.3;
+    GlyphNav.center(_c);
+    const a = t * 0.32;
+    drone.position.set(_c.x + Math.cos(a) * r, _c.y + 1.5 + Math.sin(t * 1.4) * 0.22, _c.z + Math.sin(a) * r * 0.55 + 0.6);
+    ring.rotation.set(t * 1.3, t * 0.9, 0); ring2.rotation.set(-t * 0.6, 0.4, t * 0.8);
+    const sc = 1 + Math.sin(t * 3) * 0.06; core.scale.setScalar(sc);
+    /* follow it on screen: click target + speech bubble */
+    _p.copy(drone.position).project(camera);
+    const sx = (_p.x + 1) / 2 * innerWidth, sy = (1 - _p.y) / 2 * innerHeight, front = _p.z < 1 && drone.position.z > _c.z - 0.6;
+    hit.classList.toggle('on', front && !modal);
+    hit.style.left = sx + 'px'; hit.style.top = sy + 'px';
+    const bw = say.offsetWidth || 260, bh = say.offsetHeight || 80;
+    say.style.left = Math.max(12, Math.min(innerWidth - bw - 12, sx + 26)) + 'px';
+    say.style.top = Math.max(70, Math.min(innerHeight - bh - 150, sy - bh - 10)) + 'px';
+  }
+  requestAnimationFrame(tick);
+  return { wake, sleep, talk, drone, isAwake: () => awake };
+})();
+window.HallAgent = HallAgent;
+
+/* ── HALL DES MONDES : chaque projet est une porte vers son monde dans le portfolio ── */
+const WORLD_NAMES = {
+  safran:     { fr: 'Le hangar de maintenance', en: 'The maintenance hangar' },
+  hsentinel:  { fr: 'La salle des coffres',     en: 'The vault room' },
+  nba:        { fr: 'L’arène',                  en: 'The arena' },
+  mirakl:     { fr: 'La ville marketplace',     en: 'The marketplace city' },
+  payfit:     { fr: 'La tour des réponses',     en: 'The answer tower' },
+  olist:      { fr: 'Le Brésil des commandes',  en: 'The Brazil of orders' },
+  todomaking: { fr: 'Le bureau de tri',         en: 'The sorting office' },
+};
+function enterWorld(projectId){
+  const proj = PROJECTS.find(p => p.id === projectId);
+  if (!proj) return openResearch(projectId);
+  const fr = STATE.lang === 'fr', det = MODULE_DETAILS[projectId] || {};
+  const col = det.color || '#4ae3ff';
+  const g = document.getElementById('world-gate');
+  g.style.setProperty('--gc', col);
+  g.querySelector('.wg-k').textContent = fr ? 'ENTRÉE DANS LE MONDE' : 'ENTERING THE WORLD';
+  g.querySelector('.wg-t').textContent = (WORLD_NAMES[projectId] || {})[fr ? 'fr' : 'en'] || proj.title;
+  g.querySelector('.wg-s').textContent = proj.title.split(' — ')[0];
+  g.classList.remove('go'); void g.offsetWidth; g.classList.add('go');
+  try { Audio.blip(520, 0.5, 'sine', 0.12); setTimeout(() => Audio.blip(1400, 0.25, 'sine', 0.1), 380); } catch(e){}
+  trackProjectVisit(projectId);
+  setTimeout(() => window.hallGo('portfolio_v2.html?nointro#w=' + projectId), 1500);
+}
+window.enterWorld = enterWorld;
+window.hallGo = (u) => { location.href = u; };
+/* retour arrière depuis le monde : on retrouve le hall propre */
+window.addEventListener('pageshow', () => { const g = document.getElementById('world-gate'); if (g) g.classList.remove('go'); STATE.camFocus = null; });
+
 function realVisFallback(projectId){
   return (ASSETS.visuals || {})[projectId] || null;
 }
@@ -6881,7 +7116,7 @@ function buildProjectShelf(){
     `;
     card.addEventListener('click', () => {
       closeProjShelf();
-      setTimeout(() => openResearch(proj.id), 120);
+      setTimeout(() => enterWorld(proj.id), 120);
     });
     grid.appendChild(card);
   });
@@ -7162,8 +7397,8 @@ function updateReticle(){
     if (reticleEl._for !== d){
       reticleEl._for = d; const p = d.userData.spec.project;
       reticleEl.style.setProperty('--rc', '#' + d.userData.spec.color.toString(16).padStart(6, '0'));
-      reticleEl.querySelector('.rt-lbl').textContent = d.userData.spec.roman + ' / VII · ' + p.title.split(' — ')[0].toUpperCase();
-      reticleEl.querySelector('.rt-sub').textContent = STATE.lang === 'fr' ? 'CLIQUEZ POUR OUVRIR · GLISSEZ POUR EXPLORER' : 'CLICK TO OPEN · DRAG TO EXPLORE';
+      reticleEl.querySelector('.rt-lbl').textContent = ((HALL_DATES[p.id] || {})[STATE.lang] || d.userData.spec.roman) + ' · ' + p.title.split(' — ')[0].toUpperCase();
+      reticleEl.querySelector('.rt-sub').textContent = STATE.lang === 'fr' ? 'CLIQUEZ POUR ENTRER DANS SON MONDE · GLISSEZ POUR EXPLORER' : 'CLICK TO ENTER ITS WORLD · DRAG TO EXPLORE';
       reticleEl.classList.remove('on'); void reticleEl.offsetWidth;
     }
     reticleEl.classList.add('on');
@@ -7182,8 +7417,8 @@ function updateReticle(){
     reticleEl._for = d;
     const p = d.userData.spec.project;
     reticleEl.style.setProperty('--rc', '#' + d.userData.spec.color.toString(16).padStart(6, '0'));
-    reticleEl.querySelector('.rt-lbl').textContent = d.userData.spec.roman + ' / VII · ' + p.title.split(' — ')[0].toUpperCase();
-    reticleEl.querySelector('.rt-sub').textContent = STATE.lang === 'fr' ? 'CLIQUEZ POUR OUVRIR · GLISSEZ POUR EXPLORER' : 'CLICK TO OPEN · DRAG TO EXPLORE';
+    reticleEl.querySelector('.rt-lbl').textContent = ((HALL_DATES[p.id] || {})[STATE.lang] || d.userData.spec.roman) + ' · ' + p.title.split(' — ')[0].toUpperCase();
+    reticleEl.querySelector('.rt-sub').textContent = STATE.lang === 'fr' ? 'CLIQUEZ POUR ENTRER DANS SON MONDE · GLISSEZ POUR EXPLORER' : 'CLICK TO ENTER ITS WORLD · DRAG TO EXPLORE';
     reticleEl.classList.remove('on'); void reticleEl.offsetWidth;
   }
   reticleEl.classList.add('on');
@@ -7438,10 +7673,8 @@ function tick(){
         Audio.chirp(180, 720, 1.4, 0.22);
         setTimeout(() => Audio.voice(t('voice_core')), 200);
         /* Reveal crate + contacts in same dramatic flow */
-        crateGroup.userData.activated = true;
-        crateGroup.userData.activationTime = now + 1.0;
-        contactGroup.userData.activated = true;
-        contactGroup.userData.activationTime = now + 1.4;
+        /* skills crate and contact boxes stay hidden: the portfolio already shows them */
+        if (window.HallAgent) HallAgent.wake();
         /* Reveal HUD aux buttons: ◆ FUTURE chamber appears now;
            ★ MISSION appears after first project visited (via trackProjectVisit) */
         setTimeout(() => { if (STATE.roomEntered) revealHudAux(); }, 1800);
@@ -7733,7 +7966,8 @@ const Autopilot = (() => {
     }
     const card = [...document.querySelectorAll('.proj-card')].find(c => c.dataset.pid === id);
     await moveTo(card, msg);
-    await click(card);
+    cur.classList.add('clicking'); await wait(160); cur.classList.remove('clicking');
+    closeProjShelf(); openResearch(id);
     await wait(500);
     const next = document.getElementById('gal-next');
     if (next && next.offsetParent){ await moveTo(next, L('checking the evidence', 'je vérifie les preuves')); await click(next); }
@@ -7900,7 +8134,7 @@ const Copilot = (() => {
     else if (code === 'linkedin') window.open('https://www.linkedin.com/in/jahdiel-k', '_blank', 'noopener');
     else if (code === 'shelf'){ close(); openProjShelf(); }
     else if (code === 'profile'){ close(); openProfile(); }
-    else if (code.startsWith('open:')){ close(); openResearch(code.slice(5)); }
+    else if (code.startsWith('open:')){ close(); enterWorld(code.slice(5)); }
     else if (code.startsWith('url:')) window.open(code.slice(4), '_blank', 'noopener');
     if (['cv', 'mail', 'linkedin'].includes(code) && window.Game) Game.award('channel');
   }
@@ -7961,9 +8195,9 @@ const Game = (() => {
   const L = (en, fr) => STATE.lang === 'fr' ? fr : en;
   const MISSIONS = [
     { id: 'enter',    xp: 100, en: 'Enter the station',                 fr: 'Entrer dans la station' },
-    { id: 'scan',     xp: 100, en: 'Scan the identification unit',     fr: "Scanner l'unité d'identification" },
-    { id: 'crate',    xp: 100, en: 'Unlock the skills crate',          fr: 'Déverrouiller la caisse de compétences' },
-    { id: 'projects', xp: 0,   en: 'Explore the research nodes',       fr: 'Explorer les nœuds de recherche', per: 50 },
+    { id: 'hall',     xp: 100, en: 'Open the worlds hall',             fr: 'Ouvrir le hall des mondes' },
+    { id: 'agent',    xp: 100, en: 'Talk to JCSS, the hall agent',     fr: "Parler à JCSS, l'agent du hall" },
+    { id: 'projects', xp: 0,   en: 'Enter the project worlds',         fr: 'Entrer dans les mondes des projets', per: 50 },
     { id: 'quick',    xp: 50,  en: 'Use Quick View or Autopilot',      fr: "Utiliser l'accès rapide ou le pilote auto" },
     { id: 'egg',      xp: 150, en: 'Find the hidden signal',           fr: 'Trouver le signal caché', hint: { en: 'the emblem top-left reacts to insistence', fr: "l'emblème en haut à gauche réagit à l'insistance" } },
     { id: 'channel',  xp: 150, en: 'Open a channel (CV or contact)',   fr: 'Ouvrir un canal (CV ou contact)' },
