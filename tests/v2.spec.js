@@ -74,6 +74,41 @@ test('v2 : cartes PayFit et Mirakl en widget photo, images présentes et texte l
   expect(errs).toEqual([]);
 });
 
+test('v2 : le film « Voir où je vais » — s’ouvre, raconte la journée, se ferme', async ({ page }) => {
+  const errs = failOn(page);
+  await page.addInitScript(() => { try { localStorage.setItem('jcss_lang', 'fr'); } catch(e){} });
+  await page.goto(URL + '?nointro');
+  await expect(page.locator('#film-b')).toContainText('Voir où je vais');
+  await expect(page.locator('#film-b')).toContainText('une journée type');
+  await expect(page.locator('#film')).toBeHidden();
+  await page.locator('#film-b').click();
+  await expect(page.locator('#film')).toBeVisible();
+  await expect(page.locator('#film .fl-sub')).toHaveText('Le matin, je travaille.', { timeout: 6000 });
+  await expect(page.locator('#film .fl-stage .sh')).toHaveCount(9);
+  /* l'horloge de la journée type démarre à l'aube */
+  await expect(page.locator('#film .fl-clock b')).toHaveText(/^0[67]:\d\d$/);
+  for (const n of ['01_aube', '02_bureau', '03_actuariat', '04_maintenance', '05_business', '06_fermer', '07_chevaux', '08_cheval', '09_domaine']){
+    const r = await page.request.get('/img/film/' + n + '.jpg'); expect(r.status(), n).toBe(200);
+  }
+  /* pause, puis on se place aux moments clés */
+  await page.locator('#film .fl-pp').click();
+  await expect(page.locator('#film')).toHaveClass(/paused/);
+  await page.evaluate(() => { Film.t = 29.5; });
+  await expect(page.locator('#film .fl-net')).toHaveClass(/on/);
+  await expect(page.locator('#film .fl-sub')).toHaveText('Une seule marque.');
+  await page.evaluate(() => { Film.t = 40; });
+  await expect(page.locator('#film .fl-sub')).toHaveText('L’après-midi, je m’occupe du ranch.');
+  await page.evaluate(() => { Film.t = 54; });
+  await expect(page.locator('#film .fl-clock b')).toHaveText(/^19:\d\d$/);
+  await expect(page.locator('#film .fl-clock span')).toHaveText('Soir');
+  await expect(page.locator('#film .fl-title')).toHaveClass(/on/);
+  await expect(page.locator('#film .fl-title')).toContainText('ingénieur libéral');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#film')).toBeHidden();
+  expect(await page.evaluate(() => document.body.classList.contains('locked'))).toBe(false);
+  expect(errs).toEqual([]);
+});
+
 test('v2 : les 7 projets s’ouvrent, avec précédent / suivant', async ({ page }) => {
   const errs = failOn(page);
   await page.goto(URL + '?nointro');
