@@ -204,16 +204,24 @@ test('redémarrage depuis la salle : retour propre au portail', async ({ page })
   failOn(errors);
 });
 
-test('pilote auto : il visite, puis rend la main au premier clic', async ({ page }) => {
-  const errors = await boot(page);
+test('visite guidée : JCSS ouvre le hall et présente les projets dans l’ordre, sans fiche', async ({ page }) => {
+  const errors = await boot(page, 'fr');
+  await expect(page.locator('#autopilot-toggle')).toContainText('VISITE GUIDÉE');
   await page.locator('#autopilot-toggle').click();
-  await expect(page.locator('#research-modal')).toHaveClass(/show/, { timeout: 15_000 });
-  await expect(page.locator('#research-title')).toContainText('H Sentinel');
+  /* il entre seul dans la station et ouvre le hall */
+  await expect.poll(() => page.evaluate(() => STATE.phase === 'room' && HallAgent.isAwake()), { timeout: 60_000 }).toBe(true);
+  await expect(page.locator('#hall-say')).toContainText('visite', { timeout: 15_000 });
+  /* puis il suit la frise : Safran (2025) d'abord, puis la NBA */
+  await expect(page.locator('#hall-say')).toContainText('Safran', { timeout: 15_000 });
+  expect(await page.evaluate(() => DOOR_SPECS[GlyphNav.current()].project.id)).toBe('safran');
+  await expect(page.locator('#hall-say')).toContainText('NBA', { timeout: 15_000 });
+  expect(await page.evaluate(() => DOOR_SPECS[GlyphNav.current()].project.id)).toBe('nba');
+  /* aucune fiche ouverte, on ne quitte pas la page */
+  await expect(page.locator('#research-modal')).not.toHaveClass(/show/);
+  expect(await page.evaluate(() => window.__went.length)).toBe(0);
+  /* un vrai clic rend la main */
   await page.mouse.click(5, 5);
   await expect.poll(() => page.evaluate(() => Autopilot.running)).toBe(false);
-  await page.keyboard.press('Escape');
-  await expect(page.locator('#research-modal')).not.toHaveClass(/show/);
-  expect(await page.evaluate(() => STATE.phase)).toBe('idle');
   failOn(errors);
 });
 
