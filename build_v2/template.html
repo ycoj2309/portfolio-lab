@@ -140,7 +140,7 @@ body{transition:background-color .8s var(--out),color .8s var(--out)}
 :root[data-theme="dark"] #theme-b .mo{transform:none;opacity:1}
 
 /* ── Mondes des projets : un portail se déchire, on entre dans l'univers du projet ── */
-.badge.wb{background:rgba(74,227,255,.12);border-color:rgba(74,227,255,.45);color:var(--cyan)}
+.badge.wb{background:linear-gradient(rgba(74,227,255,.14),rgba(74,227,255,.14)),var(--tile);border-color:rgba(74,227,255,.45);color:var(--cyan)}
 #w-world{position:fixed;inset:0;z-index:80;visibility:hidden;background:#04070c;cursor:grab;touch-action:none;color:#e9f6f8;--gold:#ffc35a;--cyan:#4ae3ff;--green:#2ee6a6;--violet:#b48cff}
 #w-world.on{visibility:visible}
 #w-world.light{background:#f3eee6;color:#1d1830}
@@ -358,7 +358,7 @@ body.entered #id-box{opacity:1;transform:none}
 .pc.hide{display:none}
 .pc.pop{animation:popIn .7s var(--spring) both;animation-delay:calc(var(--k) * 50ms)}
 @keyframes popIn{from{opacity:0;transform:scale(.94) translateY(10px);filter:blur(6px)}}
-.demo{position:relative;height:160px;border-radius:14px;background:radial-gradient(120% 100% at 50% 0%,color-mix(in srgb,var(--c) 10%,transparent),transparent 60%),#07060b;border:1px solid var(--line);margin-bottom:18px;overflow:hidden}
+.demo{position:relative;height:160px;border-radius:14px;background:radial-gradient(120% 100% at 50% 0%,color-mix(in srgb,var(--c) 10%,transparent),transparent 60%),#07060b;border:1px solid var(--line);margin-bottom:26px;overflow:hidden}
 .demo svg{position:absolute;inset:0;width:100%;height:100%}
 .demo text{font:500 9px var(--mono);fill:var(--ink3);letter-spacing:.04em}
 .demo .fr{fill:none;stroke:rgba(var(--fg),.14)}
@@ -376,7 +376,15 @@ body.entered #id-box{opacity:1;transform:none}
 .pc .foot span i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);transition:all .45s var(--spring)}
 .pc:hover .foot span i{background:var(--ink);color:var(--on);transform:rotate(-45deg)}
 .pc .foot svg{width:13px;height:13px}
-.badge{position:absolute;top:24px;right:24px;z-index:3;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:rgba(255,195,90,.12);border:1px solid rgba(255,195,90,.45);color:var(--gold);font:500 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.badge{position:absolute;top:165px;left:28px;z-index:3;display:flex;align-items:center;gap:7px;padding:5px 10px;border-radius:99px;background:linear-gradient(rgba(255,195,90,.14),rgba(255,195,90,.14)),var(--tile);border:1px solid rgba(255,195,90,.45);color:var(--gold);font:500 9.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+.badge::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+@media (min-width:821px){
+  .pgrid:not(:has(.pc.hide)) .pc:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:32px;padding:16px 28px 20px 16px}
+  .pgrid:not(:has(.pc.hide)) .pc:last-child:nth-child(odd) .demo{grid-column:1;grid-row:1/-1;height:auto;min-height:220px;margin:0}
+  .pgrid:not(:has(.pc.hide)) .pc:last-child:nth-child(odd)>:not(.demo):not(.badge){grid-column:2}
+  .pgrid:not(:has(.pc.hide)) .pc:last-child:nth-child(odd) .meta{margin-top:14px}
+  .pgrid:not(:has(.pc.hide)) .pc:last-child:nth-child(odd) .badge{top:auto;bottom:30px;left:30px}
+}
 .pc.visited .meta::after{content:'✓';color:var(--gold);margin-left:8px}
 
 /* demo keyframes (6s loops) */
@@ -657,6 +665,7 @@ body.entered #chat-launch{transform:none}
 #toasts{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:95;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 .toast{display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:16px;background:rgba(var(--glass),.92);border:1px solid rgba(255,195,90,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:toastIn .7s var(--spring),toastOut .5s var(--io) 3.4s forwards;font-size:13px}
 .toast i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,195,90,.15);color:var(--gold);font-style:normal}
+.toast i::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
 .toast b{display:block;font:500 9.5px var(--mono);letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
 @keyframes toastIn{from{opacity:0;transform:translateY(-14px) scale(.9)}}
 @keyframes toastOut{to{opacity:0;transform:translateY(-10px)}}
@@ -681,7 +690,8 @@ body.entered #chat-launch{transform:none}
   #signal{height:auto;padding:0}
   .hero-in{position:relative;height:auto;min-height:0;grid-template-columns:1fr;padding:96px var(--gut) 30px;gap:6px}
   #globe-box{width:100%;margin:0 auto 40px;padding:12px 12px 10px}
-  #id-box{order:-1;width:min(100%,300px);margin-bottom:10px}
+  #id-box{order:-1;width:min(56%,210px);margin-bottom:18px}
+  #id-box .idc-cap{display:none}
   .idc-cap b{font-size:18px}
   #globe{max-height:none}
   .gbar{flex-direction:column;align-items:stretch}
@@ -1132,7 +1142,7 @@ const Game = (() => {
   return { done, visit, render, visited: () => st.visited };
 })();
 function toast(title, body, ic = '✦'){
-  const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = `<i>${ic}</i><div><b>${esc(title)}</b>${esc(body)}</div>`;
+  const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = `<i aria-hidden="true"></i><div><b>${esc(title)}</b>${esc(body)}</div>`;
   $('#toasts').appendChild(t); setTimeout(() => t.remove(), 4100);
 }
 function sparks(x, y){
@@ -1309,7 +1319,7 @@ function renderProjects(){
   g.innerHTML = PROJECTS.map((p, i) => {
     const d = MODULE_DETAILS[p.id], s = STORIES[p.id] || {};
     return `<button class="pc edge spot tilt ${visited.includes(p.id) ? 'visited' : ''}" data-rv data-pid="${p.id}" data-dom="${p.domain}" style="--c:${d.color};--d:${(i % 3) * 90}">
-      ${WORLDS[p.id] ? `<span class="badge wb">◎ ${T('world')}</span>` : p.winner ? `<span class="badge">★ ${T('winner')}</span>` : p.id === 'mirakl' ? `<span class="badge">◆ ${T('second')}</span>` : ''}
+      ${WORLDS[p.id] ? `<span class="badge wb">${T('world')}</span>` : p.winner ? `<span class="badge">${T('winner')}</span>` : p.id === 'mirakl' ? `<span class="badge">${T('second')}</span>` : ''}
       <div class="demo">${demoSvg(p.id)}</div>
       <div class="meta"><b>${esc(L(d.domainLabel))}</b><span>${String(i + 1).padStart(2, '0')} / 07</span></div>
       <h3>${esc(SHORT[p.id])}</h3>
