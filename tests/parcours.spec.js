@@ -48,10 +48,8 @@ async function enterRoom(page){
   await page.locator('#initiate-btn').click();
   await expect.poll(() => page.evaluate(() => CINE.active), { timeout: 10_000 }).toBe(true);
   await page.locator('#skip-btn').click();
-  await expect.poll(() => page.evaluate(() => STATE.phase + '/' + CIU_STATE.phase), { timeout: 30_000 }).toBe('room/active');
-  await page.waitForTimeout(400);
-  /* la borne ouvre le hall des mondes directement */
-  await clickObject(page, 'ciuHitArea');
+  await expect.poll(() => page.evaluate(() => STATE.phase), { timeout: 30_000 }).toBe('room');
+  /* plus de borne à toucher : le hall s'ouvre tout seul à l'arrivée */
   await expect.poll(() => page.evaluate(() => modulesGroup.userData.activated && STATE.phase), { timeout: 15_000 }).toBe('room');
   await page.waitForTimeout(2800); /* les hologrammes finissent d'arriver */
   await settled(page);
@@ -115,8 +113,11 @@ test('langue : un nouveau visiteur arrive en français, comme sur le portfolio ;
   const errors = await boot(page, null);
   expect(await page.evaluate(() => STATE.lang)).toBe('fr');
   await expect(page.locator('[data-i18n="subtitle"]')).toHaveText(/intelligence est conçue/);
+  /* les anciennes fiches ont disparu : tout mène au monde du projet */
+  await expect(page.locator('#research-modal')).toHaveCount(0);
+  await expect(page.locator('#profile')).toHaveCount(0);
   await page.evaluate(() => openResearch('safran'));
-  await expect(page.locator('#research-github')).toHaveAttribute('href', 'portfolio_v2.html?nointro#w=safran');
+  await expect.poll(() => page.evaluate(() => window.__went.slice(-1)[0]), { timeout: 5_000 }).toBe('portfolio_v2.html?nointro#w=safran');
   failOn(errors);
 });
 
@@ -217,7 +218,6 @@ test('visite guidée : JCSS ouvre le hall et présente les projets dans l’ordr
   await expect(page.locator('#hall-say')).toContainText('NBA', { timeout: 15_000 });
   expect(await page.evaluate(() => DOOR_SPECS[GlyphNav.current()].project.id)).toBe('nba');
   /* aucune fiche ouverte, on ne quitte pas la page */
-  await expect(page.locator('#research-modal')).not.toHaveClass(/show/);
   expect(await page.evaluate(() => window.__went.length)).toBe(0);
   /* un vrai clic rend la main */
   await page.mouse.click(5, 5);
